@@ -815,6 +815,18 @@ function watchMotionButtons() {
   }));
 }
 
+/* The system's "reduce motion" setting can change while the page is open. Follow it the way the
+   page head does when a page loads: a choice the visitor made with the button comes first. */
+function watchSystemSetting() {
+  var query = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (!query || !query.addEventListener) { return; }
+  query.addEventListener('change', guarded(function (event) {
+    var saved = ALP.store.get('alp:motion');
+    if (saved === 'on' || saved === 'off') { return; }
+    if (!!event.matches !== motionIsOff()) { setMotion(!!event.matches, false); }
+  }));
+}
+
 /* ---------- start ---------- */
 
 function startMotion() {
@@ -825,11 +837,23 @@ function startMotion() {
   ALP.$$('[data-stack]').forEach(function (stack) { pieces.push(stackPiece(stack)); });
 
   labelMotionButtons();
-  if (motionIsOff()) { settleEverything(); } else { watchReveals(); }
+  if (motionIsOff()) {
+    settleEverything();
+  } else if (!root.classList.contains('anim')) {
+    /* Motion is wanted, but this script arrived so late that the page head gave up waiting and took
+       "anim" away, so the visitor is already looking at the whole page. Bring "anim" back the way
+       Play Motion does, with everything marked as arrived first: the ribbons, the marquee and the
+       button then agree with each other, and nothing on the page is hidden again. */
+    settleEverything();
+    root.classList.add('anim');
+  } else {
+    watchReveals();
+  }
   watchPieces();
   watchPointer();
   setUpFlags();
   watchMotionButtons();
+  watchSystemSetting();
 }
 
 if ('IntersectionObserver' in window && 'ResizeObserver' in window) {

@@ -2,6 +2,7 @@
 import os
 import re
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves this folder off the path
 from harness import Suite, scroll_to, scroll_into_view  # noqa: E402
@@ -113,7 +114,7 @@ RECORDER = r"""(() => {
   add.call(document, 'animationstart', (event) => rec.animations.push(event.animationName), true);
 })();"""
 
-ENTRANCES = ("reveal-up", "reveal-left", "reveal-right", "reveal-scale", "reveal-fade", "reveal-clip", "word-up")
+ENTRANCES = ("reveal-up", "reveal-left", "reveal-right", "reveal-scale", "reveal-fade", "word-up")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -257,6 +258,15 @@ def frames_asked(page, lines, ms=500):
     return activity(page, lines, ms)["frames"]
 
 
+def turning(page, lines, tries=10):
+    """True once the motion script is asking for frames steadily. A browser that shares a busy
+    computer can take a second to tell an observer what came into view, so this looks more than once."""
+    for _ in range(tries):
+        if frames_asked(page, lines) > 5:
+            return True
+    return False
+
+
 def record_and_reload(page):
     page.add_init_script(RECORDER)
     page.reload(wait_until="load")
@@ -380,6 +390,49 @@ def _(page):
     assert all(b["label"] == "Play Motion" and b["pressed"] == "true" for b in page.evaluate(TOGGLES))
 
 
+# Notes every value the class list of <html> takes, from before the page's own scripts run.
+CLASS_HISTORY = r"""(() => {
+  window.__classes = [];
+  new MutationObserver((changes) => changes.forEach((change) => {
+    if (change.target === document.documentElement) { window.__classes.push(document.documentElement.className); }
+  })).observe(document, { attributes: true, attributeFilter: ['class'], subtree: true });   // <html> itself does not exist yet
+})();"""
+
+
+@suite.test("a script that starts after the page head gave up waiting brings motion back whole and hides nothing")
+def _(page):
+    def late(route):
+        time.sleep(3.2)                                                    # the page head waits two and a half seconds
+        route.fallback()
+
+    page.add_init_script(RECORDER)
+    page.add_init_script(CLASS_HISTORY)
+    page.route("**/assets/site.js*", late)
+    page.reload(wait_until="load")
+    assert becomes_true(page, "() => window.ALP_READY === true")
+    history = [names.split() for names in page.evaluate("window.__classes")]
+    given_up = [n for n, names in enumerate(history) if "anim" not in names and "motion-off" not in names and "js" in names]
+    assert given_up, ("the page head never took anim away, so this was not a late start", history)
+    assert "anim" in history[-1] and "motion-off" not in history[-1], history
+    assert not any("motion-off" in names for names in history), history    # it was never mistaken for a visitor who wants less motion
+
+    assert page.evaluate(TOGGLES) == PLAYING, page.evaluate(TOGGLES)
+    assert page.evaluate("scrollY") == 0 and page.evaluate(WAITING) == []  # nothing waits to animate in: it was all on show already
+    hidden = hidden_now(page)
+    assert hidden == [], hidden
+    assert page.evaluate(UNLIT) == 0
+    assert becomes_true(page, "() => " + MARQUEE_ANIMATION + " === 'marquee'"), page.evaluate(MARQUEE_ANIMATION)
+    assert becomes_true(page, HAS_FLAG)
+    first = page.evaluate(FLAG)["sum"]
+    assert becomes_true(page, when(FLAG, "s.sum !== was"), first), "the ribbons are not moving"
+    page.wait_for_timeout(300)
+    hidden = hidden_now(page)
+    assert hidden == [], hidden
+    # reveal-fade is left out: while the script was awaited the hero's still stripes faded in, as they are meant to
+    played = [name for name in page.evaluate("window.__rec.animations") if name in ENTRANCES and name != "reveal-fade"]
+    assert not played, played                                              # what was already on show did not make an entrance
+
+
 # ---------------------------------------------------------------------------------------------
 # Reveals
 # ---------------------------------------------------------------------------------------------
@@ -500,6 +553,28 @@ def _(page):
     assert becomes_true(page, "() => getComputedStyle(document.querySelector('[data-test-tall]')).opacity === '1'"), "never became solid"
 
 
+def with_foot_note(html):
+    return html.replace("</body>", '<p data-reveal id="fixture-foot" style="margin:0">A Last Line</p></body>', 1)
+
+
+@suite.test("something short at the very foot of the page still arrives, though it can never climb the window")
+def _(page):
+    serve_changed(page, with_foot_note)
+    where = """() => {
+      const r = document.querySelector('#fixture-foot').getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, win: innerHeight, atEnd: scrollY + innerHeight >= document.documentElement.scrollHeight - 1 };
+    }"""
+    for _ in range(5):                                                     # a page can grow a little as its last parts settle
+        scroll_to(page, 10000000)
+        if page.evaluate(where)["atEnd"]:
+            break
+    foot = page.evaluate(where)
+    assert foot["atEnd"] and foot["bottom"] <= foot["win"] + 1, foot
+    assert foot["top"] > foot["win"] * 0.92, foot                          # all of it sits in the bottom strip that does not count as "in view"
+    assert becomes_true(page, "() => document.querySelector('#fixture-foot').classList.contains('is-in')"), "never marked as arrived"
+    assert becomes_true(page, "() => getComputedStyle(document.querySelector('#fixture-foot')).opacity === '1'"), "never became solid"
+
+
 @suite.test("keyboard focus reveals what holds it, without waiting for a scroll")
 def _(page):
     result = page.evaluate("""() => {
@@ -533,10 +608,12 @@ def _(page):
     assert len(on_paper) == len(before) and all(o == "1" for o in on_paper), on_paper
     hidden = hidden_now(page)
     assert hidden == [], hidden
-    dimmed = page.evaluate("Array.from(document.querySelectorAll('.rw')).filter(w => getComputedStyle(w).color !== getComputedStyle(w.parentElement).color).length")
-    assert dimmed == 0, dimmed
+    faint = "Array.from(document.querySelectorAll('.rw')).filter(w => getComputedStyle(w).opacity !== '1').length"
+    assert page.evaluate("document.querySelectorAll('.rw:not(.is-lit)').length") > 3    # words not read yet: faint on a screen
+    assert page.evaluate(faint) == 0, page.evaluate(faint)
     page.emulate_media(media="screen")
     assert all(o == "0" for o in page.evaluate(waiting))
+    assert becomes_true(page, "q => eval(q) > 3", faint), page.evaluate(faint)   # back on a screen they fade down again
 
 
 # ---------------------------------------------------------------------------------------------
@@ -645,11 +722,14 @@ def _(page):
     start = page.evaluate(READ)
     assert start["split"] is True and start["total"] > 20, start
     assert start["top"] > start["win"] * 0.85 and start["lit"] == 0, start    # still below the line: every word dim
-    dim, bright = page.evaluate("""() => {
+    faint = page.evaluate("""() => {
       const w = document.querySelector('[data-read] .rw');
-      return [getComputedStyle(w).color, getComputedStyle(w.parentElement).color];
+      const s = getComputedStyle(w);
+      return { opacity: parseFloat(s.opacity), sameColour: s.color === getComputedStyle(w.parentElement).color,
+               changes: s.transitionProperty, takes: parseFloat(s.transitionDuration) };
     }""")
-    assert dim != bright, (dim, bright)
+    assert 0.1 < faint["opacity"] < 0.5 and faint["sameColour"], faint        # faint, in the paragraph's own colour
+    assert faint["changes"] == "opacity" and faint["takes"] > 0.1, faint      # and only its opacity will move
 
     scroll_to(page, read_scroll(start, 0.5))
     assert becomes_true(page, when(READ, "s.lit === s.expected")), page.evaluate(READ)
@@ -664,6 +744,8 @@ def _(page):
 
     scroll_to(page, read_scroll(start, 1) + 10)
     assert becomes_true(page, when(READ, "s.lit === s.total")), page.evaluate(READ)
+    assert becomes_true(page, "() => Array.from(document.querySelectorAll('[data-read] .rw')).every((w) => getComputedStyle(w).opacity === '1')"), \
+        "a lit word never came up to full strength"
 
     scroll_to(page, 0)
     page.wait_for_timeout(200)
@@ -904,6 +986,25 @@ def _(page):
     assert becomes_true(page, when(STACK, "parseFloat(s.covered[0]) === 0")), page.evaluate(STACK)
 
 
+CARD_ONE = "() => getComputedStyle(document.querySelector('[data-stack] .stack__card')).transform"
+
+
+@suite.test("a half covered card stands at its full size while motion is paused, and shrinks again on Play", path="principles/")
+def _(page):
+    assert becomes_true(page, when(STACK, "s.stackable === true")), page.evaluate(STACK)
+    start = page.evaluate(STACK)
+    scroll_to(page, start["top"] - start["header"] + start["heights"][0] * 0.5)
+    assert becomes_true(page, when(STACK, "Math.abs(parseFloat(s.covered[0]) - 0.5) < 0.03")), page.evaluate(STACK)
+    shrunk = "s => { const m = (" + CARD_ONE + ")().match(/matrix\\(([^,]+)/); return !!m && parseFloat(m[1]) < 0.999 && parseFloat(m[1]) > 0.9; }"
+    assert becomes_true(page, shrunk), page.evaluate(CARD_ONE)             # covered: it has stepped back a little
+    press_toggle(page)
+    rendered(page, 6)                                                      # Firefox takes a frame or two to carry the change out
+    assert page.evaluate(CARD_ONE) == "none", page.evaluate(CARD_ONE)
+    assert page.evaluate(STACK)["position"] == ["sticky", "sticky", "sticky"]   # still stacked, only not shrunk
+    press_toggle(page)
+    assert becomes_true(page, shrunk), page.evaluate(CARD_ONE)
+
+
 # ---------------------------------------------------------------------------------------------
 # The marquee
 # ---------------------------------------------------------------------------------------------
@@ -966,6 +1067,50 @@ def _(page):
     state = page.evaluate(MARQUEE)
     assert state["stripWidth"] >= 2900, state
     assert state["width"] >= state["stripWidth"] and state["copyWidth"] >= state["stripWidth"], state
+
+
+MARQUEE_SPOT = r"""() => {
+  const strip = document.querySelector('[data-marquee]');
+  const r = strip.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2, win: innerHeight,
+           state: getComputedStyle(strip.firstElementChild).animationPlayState,
+           under: strip.matches(':hover'), hovers: matchMedia('(hover: hover)').matches };
+}"""
+
+
+@suite.test("resting a mouse on the marquee holds it still, and moving off lets it go")
+def _(page):
+    assert becomes_true(page, MARQUEE_PACED), page.evaluate(MARQUEE)
+    scroll_into_view(page, "[data-marquee]")
+    spot = page.evaluate(MARQUEE_SPOT)
+    assert spot["hovers"] is True and spot["state"] == "running" and 0 < spot["y"] < spot["win"], spot
+    page.mouse.move(spot["x"], spot["y"])
+    assert becomes_true(page, when(MARQUEE_SPOT, "s.under && s.state === 'paused'")), page.evaluate(MARQUEE_SPOT)
+    rendered(page, 6)                                                      # a browser may take a frame to bring a running strip to rest
+    held = page.evaluate(MARQUEE)["shift"]
+    page.wait_for_timeout(300)
+    assert page.evaluate(MARQUEE)["shift"] == held
+    page.mouse.move(spot["x"], spot["y"] - 200)
+    assert becomes_true(page, when(MARQUEE_SPOT, "!s.under && s.state === 'running'")), page.evaluate(MARQUEE_SPOT)
+    assert becomes_true(page, when(MARQUEE, "s.shift !== was"), held), "the strip did not start again"
+
+
+@suite.test("a tap on the marquee does not leave it stopped on a phone", width=375, height=812, mobile=True)
+def _(page):
+    assert becomes_true(page, MARQUEE_PACED), page.evaluate(MARQUEE)
+    scroll_into_view(page, "[data-marquee]")
+    spot = page.evaluate(MARQUEE_SPOT)
+    assert spot["hovers"] is False and spot["state"] == "running" and 0 < spot["y"] < spot["win"], spot
+    try:
+        page.touchscreen.tap(spot["x"], spot["y"])                         # a finger, where the browser can be given one
+    except Exception:
+        page.mouse.click(spot["x"], spot["y"])
+    page.wait_for_timeout(300)
+    after = page.evaluate(MARQUEE_SPOT)
+    assert after["under"] is True, after                                   # the tap landed: the strip counts as hovered from now on
+    assert after["state"] == "running", after
+    moved = page.evaluate(MARQUEE)["shift"]
+    assert becomes_true(page, when(MARQUEE, "s.shift !== was"), moved), "the strip stopped after a tap"
 
 
 def with_ticker_link(html):
@@ -1181,6 +1326,78 @@ def _(page):
     assert "anim" in classes(page) and page.evaluate(TOGGLES) == PLAYING
 
 
+# The longest transition and the longest animation on anything in the page, pseudo-elements
+# included, in seconds, and whichever animations are still running.
+LONGEST = r"""() => {
+  const seconds = (list) => Math.max.apply(null, String(list).split(',').map((v) => {
+    v = v.trim();
+    return v.endsWith('ms') ? parseFloat(v) / 1000 : parseFloat(v) || 0;
+  }));
+  const out = { looked: 0, transition: 0, animation: 0, repeats: [], who: '' };
+  document.querySelectorAll('*').forEach((el) => {
+    [null, '::before', '::after'].forEach((pseudo) => {
+      const s = getComputedStyle(el, pseudo);
+      const name = el.tagName.toLowerCase() + '.' + String(el.getAttribute('class') || '') + (pseudo || '');
+      out.looked += 1;
+      const t = seconds(s.transitionDuration) + seconds(s.transitionDelay);
+      if (t > out.transition) { out.transition = t; out.who = name; }
+      if (s.animationName !== 'none') {
+        const a = seconds(s.animationDuration) + seconds(s.animationDelay);
+        if (a > out.animation) { out.animation = a; out.who = name; }
+        if (s.animationIterationCount.split(',').some((n) => n.trim() !== '1')) out.repeats.push(name);
+      }
+    });
+  });
+  // an effect in its last twentieth of a second is as good as over
+  out.running = document.getAnimations()
+    .filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().endTime - (a.currentTime || 0) > 50)
+    .map((a) => (a.animationName || a.transitionProperty || 'script') + ' on ' + (a.effect.target ? a.effect.target.tagName.toLowerCase() + '.' + a.effect.target.className : '?'));
+  return out;
+}"""
+
+
+def check_nothing_lasts(page):
+    rendered(page, 4)
+    longest = page.evaluate(LONGEST)
+    assert longest["looked"] > 1500, longest["looked"]
+    assert longest["transition"] <= 0.0001 and longest["animation"] <= 0.0001, longest
+    assert longest["repeats"] == [] and longest["running"] == [], longest
+
+
+@suite.test("motion off: no transition and no animation anywhere on the page lasts longer than an instant", reduced_motion=True)
+def _(page):
+    assert "motion-off" in classes(page)
+    check_nothing_lasts(page)
+    scroll_through(page, settle=40)
+    check_nothing_lasts(page)
+
+
+@suite.test("Pause Motion cuts every transition and animation on the page short, and Play Motion gives them back")
+def _(page):
+    moving = when(LONGEST, "s.transition > 0.1 && s.running.some((name) => name.startsWith('marquee')) && s.repeats.length > 0")
+    assert becomes_true(page, HAS_FLAG)
+    assert becomes_true(page, moving), page.evaluate(LONGEST)             # the page does move while motion is on
+    # Start the ribbons' fade-in afresh, so that Pause Motion is pressed with over a second of it still to run.
+    page.evaluate("""() => {
+      const hero = document.querySelector('.hero');
+      const canvas = document.querySelector('canvas[data-flag]');
+      canvas.style.transition = 'none';
+      hero.classList.remove('has-flag');
+      getComputedStyle(canvas).opacity;                     // taken in: the canvas is clear, with no fade
+      canvas.style.transition = '';
+      hero.classList.add('has-flag');
+    }""")
+    rendered(page, 3)
+    fading = [name for name in page.evaluate(LONGEST)["running"] if name.startswith("opacity on canvas")]
+    assert fading, "expected the ribbons to be part-way through fading in when Pause Motion is pressed"
+    press_toggle(page)
+    assert becomes_true(page, "() => getComputedStyle(document.querySelector('canvas[data-flag]')).opacity === '1'", timeout=400), \
+        "the ribbons were still fading in after Pause Motion"
+    check_nothing_lasts(page)
+    press_toggle(page)
+    assert becomes_true(page, moving), page.evaluate(LONGEST)
+
+
 @suite.test("Pause Motion works from the keyboard")
 def _(page):
     page.locator(".motion-btn[data-motion-toggle]").focus()
@@ -1211,6 +1428,87 @@ def _(page):
     assert page.evaluate("window.__said") == [True, False]
     hidden = hidden_soon(page)
     assert hidden == [], hidden
+
+
+# A stand-in for the system's "reduce motion" setting that a test can change while the page is open.
+# Only what scripts ask through matchMedia is replaced; __system(true) is the visitor switching it on.
+SYSTEM_SETTING = r"""(() => {
+  const real = window.matchMedia.bind(window);
+  const heard = [];
+  let reduce = false;
+  window.matchMedia = (query) => {
+    if (!/prefers-reduced-motion/.test(query)) return real(query);
+    return {
+      media: query,
+      get matches() { return reduce; },
+      addEventListener: (type, fn) => { if (type === 'change') heard.push(fn); },
+      removeEventListener: () => {},
+      addListener: (fn) => heard.push(fn),
+      removeListener: () => {}
+    };
+  };
+  window.__system = (now) => { reduce = now; heard.forEach((fn) => fn({ matches: now, media: '(prefers-reduced-motion: reduce)' })); return heard.length; };
+})();"""
+
+SAVED = "localStorage.getItem('alp:motion')"
+
+
+@suite.test("the system's reduce motion setting is followed while the page is open, unless the visitor chose with the button")
+def _(page):
+    page.add_init_script(SYSTEM_SETTING)
+    record_and_reload(page)
+    assert "anim" in classes(page) and len(page.evaluate(WAITING)) > 5
+    page.evaluate(LISTEN)
+
+    assert page.evaluate("window.__system(true)") >= 1                     # the visitor asks their system for less motion
+    now = classes(page)
+    assert "motion-off" in now and "anim" not in now, now
+    assert page.evaluate(TOGGLES) == PAUSED and page.evaluate("window.__said") == [True]
+    assert page.evaluate(SAVED) is None                                    # followed, not remembered as a choice
+    assert page.evaluate(WAITING) == [] and page.evaluate(MARQUEE_ANIMATION) == "none"
+    hidden = hidden_soon(page)
+    assert hidden == [], hidden
+
+    page.evaluate("window.__rec.animations.length = 0")
+    page.evaluate("window.__system(false)")                                # and takes it back
+    now = classes(page)
+    assert "anim" in now and "motion-off" not in now, now
+    assert page.evaluate(TOGGLES) == PLAYING and page.evaluate("window.__said") == [True, False]
+    assert page.evaluate(SAVED) is None
+    hidden = hidden_soon(page)
+    assert hidden == [], hidden
+    assert not [name for name in page.evaluate("window.__rec.animations") if name in ENTRANCES]
+    page.evaluate("window.__system(false)")                                # told the same thing twice: nothing to do
+    assert page.evaluate("window.__said") == [True, False]
+
+    press_toggle(page)                                                     # Pause Motion: a choice
+    assert page.evaluate(SAVED) == "off" and page.evaluate("window.__said") == [True, False, True]
+    page.evaluate("window.__system(true)")
+    page.evaluate("window.__system(false)")
+    assert "motion-off" in classes(page) and page.evaluate("window.__said") == [True, False, True]
+
+    press_toggle(page)                                                     # Play Motion: also a choice
+    assert page.evaluate(SAVED) == "on"
+    page.evaluate("window.__system(true)")
+    assert "anim" in classes(page) and page.evaluate(TOGGLES) == PLAYING
+    assert page.evaluate("window.__said") == [True, False, True, False]
+
+
+@suite.test("switching the real system setting on stops motion on an open page", engines=("chromium",))
+def _(page):
+    assert "anim" in classes(page)
+    assert becomes_true(page, HAS_FLAG)
+    page.emulate_media(reduced_motion="reduce")
+    assert becomes_true(page, "() => document.documentElement.classList.contains('motion-off')"), classes(page)
+    assert "anim" not in classes(page) and page.evaluate(TOGGLES) == PAUSED
+    assert page.evaluate(MARQUEE_ANIMATION) == "none"
+    page.wait_for_timeout(250)
+    frozen = page.evaluate(FLAG)["sum"]
+    page.wait_for_timeout(400)
+    assert page.evaluate(FLAG)["sum"] == frozen, "the ribbons kept moving"
+    page.emulate_media(reduced_motion="no-preference")
+    assert becomes_true(page, "() => document.documentElement.classList.contains('anim')"), classes(page)
+    assert page.evaluate(TOGGLES) == PLAYING
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1335,15 +1633,44 @@ def _(page):
         assert page.evaluate("window.onscroll === null && document.onscroll === null") is True, path
 
 
+# Every set of keyframes the motion stylesheet defines, with the properties each one changes.
+KEYFRAMES = r"""(names) => {
+  const found = {};
+  const walk = (rules) => Array.from(rules).forEach((rule) => {
+    if (rule.type === CSSRule.KEYFRAMES_RULE && names.includes(rule.name)) {
+      const props = new Set();
+      Array.from(rule.cssRules).forEach((frame) => Array.from(frame.style).forEach((p) => props.add(p)));
+      found[rule.name] = Array.from(props).sort();
+    } else if (rule.cssRules) {
+      walk(rule.cssRules);
+    }
+  });
+  Array.from(document.styleSheets).forEach((sheet) => walk(sheet.cssRules));
+  return found;
+}"""
+
+
+@suite.test("every entrance, the marquee and the lit paragraph change only transform and opacity")
+def _(page):
+    names = list(ENTRANCES) + ["marquee", "vt-in", "vt-out"]
+    found = page.evaluate(KEYFRAMES, names)
+    assert sorted(found) == sorted(names), (sorted(found), sorted(names))   # each was found, so each was looked at
+    for name, props in found.items():
+        assert props and set(props) <= {"transform", "opacity"}, (name, props)
+    assert page.evaluate(KEYFRAMES, ["reveal-clip"]) == {}                 # no wipe: it would have to animate clip-path
+    moving = page.evaluate("""() => ['.rw', '.hero__flag'].map((s) => getComputedStyle(document.querySelector(s)).transitionProperty)""")
+    assert moving == ["opacity", "opacity"], moving
+
+
 @suite.test("frames are asked for only while something that moves is on screen, motion is on and the tab is showing")
 def _(page):
     record_and_reload(page)
     lines = motion_lines(page)
     assert becomes_true(page, HAS_FLAG)
-    assert frames_asked(page, lines) > 5                                   # the hero is on screen: the ribbons fly
+    assert turning(page, lines)                                   # the hero is on screen: the ribbons fly
 
     scroll_into_view(page, "[data-read]")
-    assert frames_asked(page, lines) > 5                                   # the lit paragraph is on screen: the shared loop turns
+    assert turning(page, lines)                                   # the lit paragraph is on screen: the shared loop turns
 
     spot = page.evaluate("""() => {
       const read = document.querySelector('[data-read]').getBoundingClientRect();
@@ -1354,7 +1681,7 @@ def _(page):
     assert frames_asked(page, lines) == 0
 
     scroll_into_view(page, "[data-read]")
-    assert frames_asked(page, lines) > 5
+    assert turning(page, lines)
     press_toggle(page)                                                     # paused, with the paragraph still on screen
     page.wait_for_timeout(150)
     assert frames_asked(page, lines) == 0
@@ -1363,7 +1690,7 @@ def _(page):
 
     press_toggle(page)
     page.wait_for_timeout(150)
-    assert frames_asked(page, lines) > 5
+    assert turning(page, lines)
 
     page.evaluate("""() => {
       Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
@@ -1373,7 +1700,7 @@ def _(page):
     assert frames_asked(page, lines) == 0                                  # a tab in the background draws nothing
     page.evaluate("() => { delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); }")
     page.wait_for_timeout(150)
-    assert frames_asked(page, lines) > 5
+    assert turning(page, lines)
 
 
 def loop_follows(path, selector, name, height=800):
@@ -1394,9 +1721,9 @@ def loop_follows(path, selector, name, height=800):
         away = below if below + spot["win"] <= spot["total"] else above
 
         scroll_into_view(page, selector)
+        assert turning(page, lines)                                           # in sight: the loop turns
         busy = activity(page, lines)
-        assert busy["frames"] > 5, busy                                       # in sight: the loop turns
-        assert busy["rects"] == 0, busy                                       # but measures nothing while the page is still
+        assert busy["frames"] > 0 and busy["rects"] == 0, busy                # but measures nothing while the page is still
 
         start_counting(page)
         page.evaluate("window.scrollBy(0, 30)")
@@ -1408,14 +1735,14 @@ def loop_follows(path, selector, name, height=800):
         assert activity(page, lines)["frames"] == 0                           # out of sight: the loop rests
 
         scroll_into_view(page, selector)
-        assert activity(page, lines)["frames"] > 5
+        assert turning(page, lines)
 
         press_toggle(page)
         page.wait_for_timeout(150)
         assert activity(page, lines)["frames"] == 0                           # paused: it rests even with the thing in sight
         press_toggle(page)
         page.wait_for_timeout(150)
-        assert activity(page, lines)["frames"] > 5
+        assert turning(page, lines)
 
 
 loop_follows("theplan/", "[data-path]", "the plan's path")

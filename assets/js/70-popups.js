@@ -294,15 +294,40 @@ function choosePlace(spot, size, view, gap, prefer, topLimit, mustClear) {
   if (mustClear && !fits) { return null; }
 
   /* The size we read is rounded to whole pixels, so allow one more pixel at the far edges. */
-  var maxX = Math.max(EDGE, Math.floor(view.w - EDGE - size.w) - 1);
   var maxY = Math.max(topLimit, Math.floor(view.h - EDGE - size.h) - 1);
-  var x = clamp(Math.round(spot.aimX - size.w / 2), EDGE, maxX);
+  var across = placeAcross(spot, size, view);
   var y = side === 'top' ? rect.top - gap - size.h : rect.bottom + gap;
   y = clamp(Math.round(y), topLimit, maxY);
+  return { x: across.x, y: y, side: side, notch: across.notch };
+}
 
+/* Left to right: centred on the aim, but never closer than EDGE to the window's sides. */
+function placeAcross(spot, size, view) {
+  var maxX = Math.max(EDGE, Math.floor(view.w - EDGE - size.w) - 1);
+  var x = clamp(Math.round(spot.aimX - size.w / 2), EDGE, maxX);
   /* The little notch points at the target even when the box had to slide sideways. */
   var notch = clamp(Math.round(spot.aimX - x), 16, Math.max(16, size.w - 16));
-  return { x: x, y: y, side: side, notch: notch };
+  return { x: x, y: 0, side: 'top', notch: notch };
+}
+
+/* Is the target wholly above or below the window? That happens when the keyboard lands on a link
+   the browser has yet to scroll to (Chrome reports the focus first and then glides the page
+   there), and when the window changes size while an open card's link is scrolled out of view. */
+function isOutOfWindow(rect, view) {
+  return rect.bottom <= 0 || rect.top >= view.h;
+}
+
+/* The place for a box whose target is out of the window: beside the target where it is, not held
+   inside the window, so the two are together when the target is scrolled into view. Above, or
+   below when above would be off the top of the page (pageTop, in window coordinates). */
+function placeUnseen(spot, size, view, gap, pageTop) {
+  var at = placeAcross(spot, size, view);
+  at.y = Math.round(spot.rect.top - gap - size.h);
+  if (at.y < pageTop + EDGE) {
+    at.side = 'bottom';
+    at.y = Math.round(spot.rect.bottom + gap);
+  }
+  return at;
 }
 
 function writePlace(box, footing, origin, at, gap) {
@@ -401,7 +426,9 @@ function differs(a, b) { return Math.abs(a - b) > 0.5; }
 
 function disarmWatch(item) {
   if (item.io) { item.io.disconnect(); }
+  if (item.sizeWatch) { item.sizeWatch.disconnect(); }
   item.io = null;
+  item.sizeWatch = null;
 }
 
 /* What the target is measured against: its dialog, the window (null) or the page.
@@ -427,21 +454,31 @@ function armWatch(item) {
   for (var i = 0; i <= steps; i++) { thresholds.push(i / steps); }
 
   var io = null;
+  var check = function () {
+    if (item.io !== io) { return; }
+    var now = snapshot(item.anchor, frame);
+    var moved = differs(now.left, before.left) || differs(now.top, before.top) ||
+      differs(now.width, before.width) || differs(now.height, before.height);
+    if (moved) { item.moved(); return; }
+    /* The target is where it was but its footing changed size, so the rectangle we drew is stale. */
+    if (differs(now.frameWidth, before.frameWidth) || differs(now.frameHeight, before.frameHeight)) { armWatch(item); }
+  };
   try {
-    io = new IntersectionObserver(function () {
-      if (item.io !== io) { return; }
-      var now = snapshot(item.anchor, frame);
-      var moved = differs(now.left, before.left) || differs(now.top, before.top) ||
-        differs(now.width, before.width) || differs(now.height, before.height);
-      if (moved) { item.moved(); return; }
-      /* The target is where it was but its footing changed size, so the rectangle we drew is stale. */
-      if (differs(now.frameWidth, before.frameWidth) || differs(now.frameHeight, before.frameHeight)) { armWatch(item); }
-    }, { root: frame, rootMargin: before.margin.join('px ') + 'px', threshold: thresholds });
+    io = new IntersectionObserver(check, { root: frame, rootMargin: before.margin.join('px ') + 'px', threshold: thresholds });
   } catch (err) {
     return;
   }
   io.observe(item.anchor);
   item.io = io;
+
+  /* The rectangle's far sides are measured from the footing's far sides. When the page grows
+     above the target, the target and the bottom of the page move down together and the overlap
+     stays whole, so the observer above says nothing. A change in the footing's size is therefore
+     watched as well, and the target is looked at again when it happens. */
+  if (frame && 'ResizeObserver' in window) {
+    item.sizeWatch = new ResizeObserver(check);
+    item.sizeWatch.observe(frame);
+  }
 }
 
 /* ---------- cards and tooltips: placing ---------- */
@@ -513,11 +550,38 @@ function positionPopup(popup) {
   var view = viewport();
   var footing = footingFor(popup.trigger);
   var origin = footingOrigin(footing);
-  var at = choosePlace(spot, size, view, GAP[popup.kind], 'top', EDGE, false);
+  var unseen = isOutOfWindow(spot.rect, view);
+  var at = unseen ? placeUnseen(spot, size, view, GAP[popup.kind], origin.y)
+    : choosePlace(spot, size, view, GAP[popup.kind], 'top', EDGE, false);
 
   popup.footing = footing;
   writePlace(popup.box, footing, origin, at, GAP[popup.kind]);
+  if (unseen) { awaitArrival(popup); } else { stopArrival(popup); }
   return true;
+}
+
+/* A popup that was placed while its target was out of the window is placed again, properly, once
+   the target has come into view. No scroll listener: an IntersectionObserver on the target against
+   the window, kept only until the target has arrived (or the popup closes). */
+function stopArrival(popup) {
+  if (popup.arrival) { popup.arrival.disconnect(); }
+  popup.arrival = null;
+}
+
+function awaitArrival(popup) {
+  if (popup.arrival || !('IntersectionObserver' in window)) { return; }
+  var io = null;
+  io = new IntersectionObserver(function (entries) {
+    if (popup.arrival !== io) { return; }
+    var last = entries[entries.length - 1];
+    /* Wait until enough of the target shows for the box to sit at its proper distance from it. */
+    var enough = Math.min(24, last.boundingClientRect.height * 0.7);
+    if (!last.isIntersecting || last.intersectionRect.height < enough) { return; }
+    stopArrival(popup);
+    if (current === popup && positionPopup(popup)) { armWatch(popup); }
+  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  io.observe(popup.anchor);
+  popup.arrival = io;
 }
 
 /* ---------- cards and tooltips: the link to the trigger for screen readers ---------- */
@@ -666,6 +730,8 @@ function openPopup(shows, reason, point) {
     described: null,
     textWatch: null,
     io: null,
+    sizeWatch: null,
+    arrival: null,
     moved: null
   };
   popup.moved = function () {
@@ -698,6 +764,7 @@ function closePopup(atOnce) {
   stopCloseTimer();
   pressInBox = false;
   disarmWatch(popup);
+  stopArrival(popup);
   if (popup.textWatch) { popup.textWatch.disconnect(); }
   popup.textWatch = null;
 

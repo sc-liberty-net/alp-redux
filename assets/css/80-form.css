@@ -162,6 +162,13 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
   .form__nav .btn--accent { margin-left: 0; }
 }
 .form__fine { margin: 1rem 0 0; font-size: var(--step--1); line-height: 1.5; color: var(--ink-3); }
+/* A step that is shorter than the one before it pulls this small print up to where the pointer
+   was left after pressing Continue or Back. Until the pointer moves again (80-form.js takes the
+   class off then) its link is not treated as pointed at, so no preview opens over the buttons.
+   Only where there is a pointer that can hover; a finger or the Tab key reaches the link as ever. */
+@media (hover: hover) {
+  .form.is-settling .form__fine { pointer-events: none; }
+}
 
 /* after a clean run through all three steps */
 .form.is-done > :not(.form__done):not(.form__head):not([data-join-status]) { display: none; }

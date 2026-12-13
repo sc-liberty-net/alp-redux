@@ -361,6 +361,10 @@ function onTrailClick(event) {
   /* close first, or the jump would happen out of sight behind the panel */
   var link = target.closest('a[href]');
   if (link && trail.contains(link) && jumpsWithinPage(link)) {
+    /* The reader is going to that section, and as the browser makes the jump it puts the
+       keyboard's place there too. Handing the focus back to the button that opened the panel
+       would take it away again: the next Tab would carry on from the header, not the section. */
+    trailOpener = null;
     ALP.closeDialog(trail);
     showTrailState();
   }

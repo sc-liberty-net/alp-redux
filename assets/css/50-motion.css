@@ -18,7 +18,6 @@ html.anim [data-reveal="left"].is-in { animation-name: reveal-left; }
 html.anim [data-reveal="right"].is-in { animation-name: reveal-right; }
 html.anim [data-reveal="scale"].is-in { animation-name: reveal-scale; }
 html.anim [data-reveal="fade"].is-in { animation-name: reveal-fade; }
-html.anim [data-reveal="clip"].is-in { animation-name: reveal-clip; }
 [data-reveal-delay="120"] { --reveal-delay: 120ms; }
 [data-reveal-delay="250"] { --reveal-delay: 250ms; }
 [data-reveal-delay="350"] { --reveal-delay: 350ms; }
@@ -30,7 +29,8 @@ html.anim [data-reveal="clip"].is-in { animation-name: reveal-clip; }
 @keyframes reveal-right { from { opacity: 0; transform: translateX(2.5rem); } }
 @keyframes reveal-scale { from { opacity: 0; transform: scale(0.92); } }
 @keyframes reveal-fade { from { opacity: 0; } }
-@keyframes reveal-clip { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+/* Entrances move and fade, nothing else. There is no "clip" entrance: a wipe would have to animate
+   clip-path, and the site animates only transform and opacity. An unknown value rises like the rest. */
 
 /* ---------- children arriving one after another ---------- */
 html.anim [data-stagger]:not(.is-in) > * { opacity: 0; }
@@ -67,12 +67,13 @@ html.anim [data-reveal].is-settled,
 html.anim [data-stagger].is-settled > *,
 html.anim [data-split].is-split.is-settled .w__i { animation: none; }
 
-/* ---------- a paragraph that lights up word by word as it is read ---------- */
+/* ---------- a paragraph that lights up word by word as it is read ----------
+   A word waits faint and comes up to full strength. Only its opacity changes, never its colour. */
 html.anim [data-read].is-split .rw {
-  color: color-mix(in srgb, currentColor 27%, transparent);
-  transition: color 0.4s ease;
+  opacity: 0.27;
+  transition: opacity 0.4s ease;
 }
-html.anim [data-read].is-split .rw.is-lit { color: inherit; }
+html.anim [data-read].is-split .rw.is-lit { opacity: 1; }
 
 /* ---------- the one marquee ---------- */
 html.anim [data-marquee].is-ready > * {
@@ -82,8 +83,12 @@ html.anim [data-marquee].is-ready > * {
   justify-content: space-around;
   animation: marquee var(--marquee-duration, 48s) linear infinite;
 }
-html.anim [data-marquee].is-ready:hover > *,
 html.anim [data-marquee].is-ready:focus-within > * { animation-play-state: paused; }
+/* Resting a mouse on the strip holds it still. A touch screen has no hover to end: a tap would
+   leave the strip stopped until the next tap somewhere else, so there it keeps moving. */
+@media (hover: hover) {
+  html.anim [data-marquee].is-ready:hover > * { animation-play-state: paused; }
+}
 @keyframes marquee { to { transform: translateX(-100%); } }
 
 /* ---------- the plan's line: fills as you scroll, stops light up as you reach them ----------
@@ -146,6 +151,10 @@ html.motion-off *, html.motion-off *::before, html.motion-off *::after {
 html.motion-off::view-transition-group(*),
 html.motion-off::view-transition-old(*),
 html.motion-off::view-transition-new(*) { animation: none !important; }
+/* Shortening a transition does not touch one that is already under way. The ribbons take over a
+   second to fade in, so Pause Motion pressed early would leave them still fading: with no
+   transition at all, the browser drops the one in flight and they show at once. */
+html.motion-off .hero__flag { transition: none !important; }
 html.motion-off .hero__mark { transform: none; }
 html.motion-off .stack.is-stackable .stack__card { transform: none; }
 
@@ -162,6 +171,6 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   html.anim [data-stagger].is-in > *,
   html.anim [data-split].is-split.is-in .w__i,
   html.anim .hero:not(.has-flag)::before { animation: none; }
-  html.anim [data-read].is-split .rw { color: inherit; transition: none; }
+  html.anim [data-read].is-split .rw { opacity: 1; transition: none; }
   html.anim .path__line-fill { transform: none; }
 }

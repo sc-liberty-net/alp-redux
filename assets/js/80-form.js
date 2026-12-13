@@ -356,10 +356,81 @@ function playEntrance(join, direction) {
   join.entranceTimer = window.setTimeout(function () { stopEntrance(join); }, ENTRANCE_GUARD_MS);
 }
 
+/* ---------- one press, one move ---------- */
+
+/* A double click or a double tap is one gesture, but it arrives as two clicks. When the first of
+   them changes the step, everything in the form moves, and the second lands on whatever is under
+   the pointer by then: the next step's button (which then complains about a step nobody has read
+   yet), the news tick box, or the link under the buttons. So a click that comes straight after a
+   change of step, on the spot where the press that caused it was made, is dropped. "Straight
+   after" and "the same spot" are measured here, the way a computer tells a double click from two
+   clicks, because browsers do not agree on how they count the second click once the first has
+   changed the page. A click made from the keyboard has no spot and is never dropped. */
+var ECHO_MS = 500;
+var ECHO_PX = 30;
+
+function near(x1, y1, x2, y2, reach) {
+  return Math.abs(x1 - x2) < reach && Math.abs(y1 - y2) < reach;
+}
+
+function isEcho(join, event) {
+  var cause = join.movedBy;
+  return !!cause && event.detail > 0 && event.timeStamp - cause.at < ECHO_MS
+    && near(event.clientX, event.clientY, cause.x, cause.y, ECHO_PX);
+}
+
+/* ---------- a pointer left where it was ---------- */
+
+/* A change of step also changes the form's height, so the small print under the buttons slides
+   to wherever the pointer was left. Its link would then count as pointed at, and the site would
+   open that link's preview on top of the buttons, though nobody pointed at anything. While the
+   form carries .is-settling, 80-form.css lets the small print ignore the pointer. The class comes
+   off as soon as the pointer really moves (a browser also reports a "move" of no distance when
+   the page shifts under a pointer that is lying still, and that one does not count). */
+var REAL_MOVE_PX = 6;
+var settling = false;
+var restX = null;
+var restY = null;
+
+function settled() {
+  settling = false;
+  doc.removeEventListener('pointermove', pointerMoved, true);
+  doc.removeEventListener('pointerdown', pointerPressed, true);
+  joins.forEach(function (join) { join.form.classList.remove('is-settling'); });
+}
+
+function pointerMoved(event) {
+  if (restX === null) { restX = event.clientX; restY = event.clientY; return; }
+  if (near(event.clientX, event.clientY, restX, restY, REAL_MOVE_PX)) { return; }
+  settled();
+}
+
+/* A finger or a pen is not left lying on the page, and it reports no move before it presses. On a
+   screen that has both a mouse and touch, the first touch ends the wait at once, so that a tap on
+   the small print's link is not lost. */
+function pointerPressed(event) {
+  if (event.pointerType !== 'mouse') { settled(); }
+}
+
+/* Called whenever the form shows something else: another step, or the result panel. */
+function noteMove(join) {
+  var cause = join.press;         /* the press that did it, or null when the keyboard did */
+  join.movedBy = cause;
+  restX = cause ? cause.x : null;
+  restY = cause ? cause.y : null;
+  join.form.classList.add('is-settling');
+  if (!settling) {
+    settling = true;
+    doc.addEventListener('pointermove', pointerMoved, true);
+    doc.addEventListener('pointerdown', pointerPressed, true);
+  }
+}
+
 function goTo(join, stepIndex, direction) {
   join.current = stepIndex;
   paint(join);
   playEntrance(join, direction);
+  noteMove(join);
 }
 
 /* ---------- moving focus without making the page jump ---------- */
@@ -466,6 +537,7 @@ function finish(join) {
   stopEntrance(join);
   join.finished = true;
   paint(join);
+  noteMove(join);
   landOn(join, join.done, []);
 }
 
@@ -496,6 +568,23 @@ function startOver(join) {
 function wire(join) {
   var form = join.form;
 
+  /* Heard on the way down, ahead of everything else in the form: the second click of a double
+     press is stopped here (see "one press, one move"), and every other click made with a pointer
+     is noted, in case it turns out to be the one that changes the step. */
+  form.addEventListener('click', function (event) {
+    if (isEcho(join, event)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    join.press = event.detail > 0 ? { at: event.timeStamp, x: event.clientX, y: event.clientY } : null;
+  }, true);
+  /* The press that begins such a click is not allowed to pull the keyboard away from the field it
+     has just been put on. */
+  form.addEventListener('mousedown', function (event) {
+    if (isEcho(join, event)) { event.preventDefault(); }
+  }, true);
+
   /* The Enter key in a text field, and the last button, both arrive here as the browser's
      "submit". It is never allowed through. Before the last step it means Continue, so Enter can
      never skip a check. */
@@ -522,7 +611,12 @@ function wire(join) {
      already used that key press. */
   form.addEventListener('keydown', function (event) {
     var isEscape = event.key === 'Escape' || event.key === 'Esc';
+    join.press = null;      /* whatever happens next is the keyboard's doing, not the last click's */
     if (isEscape && join.finished && !event.defaultPrevented) { reopen(join); }
+    /* A key held down reports itself over and over. Enter held a moment too long would carry on
+       into the step it has just opened and ask that one to move on as well, before anyone has
+       read it. One press of Enter is one Continue, however long it is held. */
+    if (event.key === 'Enter' && event.repeat && event.target.tagName !== 'TEXTAREA') { event.preventDefault(); }
   });
 
   form.addEventListener('input', function (event) { noteChange(join, event.target); });
@@ -557,6 +651,8 @@ function setUp(form) {
     current: 0,
     finished: false,
     waiting: [],            /* fields whose check is waiting for a press to end */
+    press: null,            /* the latest click made with a pointer: { at, x, y } */
+    movedBy: null,          /* the press that last changed the step, if a press did */
     entering: null,         /* the step that is sliding in, if any */
     entranceTimer: 0,
     sayTimer: 0

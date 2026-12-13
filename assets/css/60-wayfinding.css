@@ -56,24 +56,45 @@
     opacity: 0;
     visibility: hidden;   /* hidden from the keyboard too, until it is on */
     transition: opacity var(--t-med) ease, visibility 0s linear var(--t-med);
+    /* The names are unseen until the ruler is pointed at, but their boxes lie over the page's own
+       text. So the ruler takes no clicks of its own: each link offers only its tick (the strip
+       below) until the names are showing. Otherwise an unseen link would take the clicks and taps
+       meant for the page under it. */
+    pointer-events: none;
   }
   .js .rail.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
   .rail ol { display: grid; }
   .rail a {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.6rem;
     height: 1.5rem;
     color: var(--ink);
     text-decoration: none;
+    --tuck: -0.85rem;   /* how far the drawn tick stops short of its full length: the name sits that much closer */
   }
+  .rail a:hover, .rail a.is-active { --tuck: 0rem; }
+  /* the strip that can always be pointed at or pressed: from the window's edge to the end of the longest tick */
+  .rail a::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: -0.5rem;
+    width: 2.1rem;
+    pointer-events: auto;
+  }
+  .rail:hover a, .rail:focus-within a { pointer-events: auto; }
+  /* The tick is laid out at its full length and drawn shorter until its section is current, so
+     growing it is a change of scale alone and moves nothing else. */
   .rail__tick {
     flex: none;
-    width: 0.75rem; height: 2px;
+    width: 1.6rem; height: 2px;
     border-radius: 2px;
     background: var(--ink-3);
     opacity: 0.55;
-    transition: width var(--t-med) var(--ease-out), background-color var(--t-fast) ease, opacity var(--t-fast) ease;
+    transform: scaleX(0.46875);   /* 0.75rem of the 1.6rem */
+    transform-origin: left;
+    transition: transform var(--t-med) var(--ease-out), background-color var(--t-fast) ease, opacity var(--t-fast) ease;
   }
   .rail__label {
     padding: 0.12rem 0.6rem;
@@ -85,20 +106,27 @@
     line-height: 1.4;
     white-space: nowrap;
     opacity: 0;
-    transform: translateX(-0.4rem);
+    transform: translateX(calc(var(--tuck) - 0.4rem));
     pointer-events: none;
     transition: opacity var(--t-fast) ease, transform var(--t-med) var(--ease-out);
   }
   .rail a:hover .rail__tick,
-  .rail a.is-active .rail__tick { width: 1.6rem; background: var(--accent); opacity: 1; }
+  .rail a.is-active .rail__tick { transform: none; background: var(--accent); opacity: 1; }
   .rail:hover .rail__label,
-  .rail:focus-within .rail__label { opacity: 1; transform: none; }
+  .rail:focus-within .rail__label { opacity: 1; transform: translateX(var(--tuck)); }
   .rail a.is-active .rail__label { color: var(--accent-text); }
 }
-@media (min-width: 100rem) {
-  /* room to spare: the current section's name stays in view */
-  .rail a.is-active .rail__label { opacity: 1; transform: none; background: transparent; box-shadow: none; padding-left: 0; }
-  .rail:hover a.is-active .rail__label { background: var(--surface); box-shadow: var(--shadow-1); padding-left: 0.6rem; }
+@media (min-width: 120rem) {
+  /* Room to spare: the current section's name stays in view. Only from this width is the margin
+     beside the page wide enough for it, and even then a long name is cut short sooner than let
+     run over the page's own text. */
+  .rail a.is-active .rail__label {
+    max-width: calc((100vw - var(--container)) / 2 - 10.2rem);   /* the margin, less the ruler's place in it (7rem), the tick and gap (2.2rem) and 1rem clear */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 1; transform: none; background: transparent; box-shadow: none; padding-left: 0;
+  }
+  .rail:hover a.is-active .rail__label { max-width: none; background: var(--surface); box-shadow: var(--shadow-1); padding-left: 0.6rem; }
 }
 
 /* ---------- "On This Page", inline (the white paper) ---------- */
@@ -107,6 +135,7 @@
   top: calc(var(--header-h) + 1.5rem);
   max-height: calc(100dvh - var(--header-h) - 3rem);
   overflow-y: auto;
+  overflow-x: hidden;   /* a name sliding back beside its tick overhangs the list for a moment; that must not call up a scrollbar */
   overscroll-behavior: contain;
   padding-right: 0.5rem;
 }
@@ -130,17 +159,29 @@
   text-decoration: none;
   transition: color var(--t-fast) ease;
 }
+/* Each tick is laid out at its full length and drawn at half of it until its section is current,
+   so growing it is a change of scale alone. The name sits against the drawn end of the tick: at
+   rest it is pulled back over the half that is not drawn, and has that half's width given back on
+   its right, so it wraps just where it would beside a short tick. */
 .toc__tick, .trail__tick {
   flex: none;
-  width: 0.75rem; height: 2px;
+  width: 1.5rem; height: 2px;
   border-radius: 2px;
   background: var(--line-2);
   translate: 0 -0.3em;
-  transition: width var(--t-med) var(--ease-out), background-color var(--t-fast) ease;
+  transform: scaleX(0.5);
+  transform-origin: left;
+  transition: transform var(--t-med) var(--ease-out), background-color var(--t-fast) ease;
+}
+.toc__label, .trail__label {
+  margin-right: -0.75rem;
+  transform: translateX(-0.75rem);
+  transition: transform var(--t-med) var(--ease-out);
 }
 .toc a:hover, .trail__sections a:hover { color: var(--ink); }
 .toc a.is-active, .trail__sections a.is-active { color: var(--ink); font-weight: 640; }
-.toc a.is-active .toc__tick, .trail__sections a.is-active .trail__tick { width: 1.5rem; background: var(--accent); }
+.toc a.is-active .toc__tick, .trail__sections a.is-active .trail__tick { transform: none; background: var(--accent); }
+.toc a.is-active .toc__label, .trail__sections a.is-active .trail__label { margin-right: 0; transform: none; }
 
 /* ---------- the route across the bottom of every page ---------- */
 .route { padding-block: clamp(3rem, 2rem + 4vw, 5rem); border-top: 1px solid var(--line); }
@@ -341,7 +382,9 @@
   animation: pill-in var(--t-med) var(--ease-out) backwards;
 }
 @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 1rem); } }
-@media (min-width: 62rem) { .pill { display: none; } }
+/* it steps aside at the width where the ruler at the left edge takes over, and not before: between
+   the two there would be nothing on the page to say which section is being read */
+@media (min-width: 64rem) { .pill { display: none; } }
 /* reading progress, as a small ring */
 .pill__dot {
   flex: none;
@@ -376,7 +419,7 @@ html.motion-off .trail[open]::backdrop { animation: none; }
 html.motion-off .progress__bar,
 html.motion-off .trail-btn__fill,
 html.motion-off .rail, html.motion-off .rail__tick, html.motion-off .rail__label,
-html.motion-off .toc a, html.motion-off .toc__tick,
-html.motion-off .trail__sections a, html.motion-off .trail__tick,
+html.motion-off .toc a, html.motion-off .toc__tick, html.motion-off .toc__label,
+html.motion-off .trail__sections a, html.motion-off .trail__tick, html.motion-off .trail__label,
 html.motion-off .route__dot, html.motion-off .trail__dot,
 html.motion-off .route__next, html.motion-off .route__next-arrow { transition: none; }

@@ -351,30 +351,55 @@ def _(page):
     assert attr(page, link, "aria-describedby") == "note-new-tab"
 
 
-@suite.test("card kinds: Page for a page, Document for a PDF, Outside Link for a mail link",
+@suite.test("card kinds and their icons: Page for a page, Document for a PDF, Outside Link for an outside page and for a mail address",
             path="whitepaper/", storage=NO_HINTS)
 def _(page):
+    # True when the open card's top line starts with exactly the build's icon of that name.
+    kind_icon_is = """name => {
+        const holder = document.createElement('span');
+        holder.innerHTML = ALP.data.icons[name];
+        const svg = document.querySelector('.pop.is-open .pop__kind svg');
+        return !!svg && holder.innerHTML.length > 20 && svg.outerHTML === holder.innerHTML;
+    }"""
+    title_is = "t => { const e = document.querySelector('.pop.is-open .pop__title'); return !!e && e.textContent === t; }"
+
     pdf = 'main a[data-ext="whitepaper-pdf"]'
     point_at(page, pdf)
     wait_open(page)
     card = page.evaluate(CARD)
     assert card["kind"] == "Document" and card["title"] == entry(page, "ext:whitepaper-pdf")["t"], card
     assert card["meta"] == entry(page, "ext:whitepaper-pdf")["m"], card
+    assert page.evaluate(kind_icon_is, "pdf"), "a PDF's card does not show the pdf icon"
 
     whole_page = 'main a.xref[data-ref="massie"]'
     point_at(page, whole_page)
-    page.wait_for_function("t => { const e = document.querySelector('.pop.is-open .pop__title'); return !!e && e.textContent === t; }",
-                           arg=entry(page, "massie")["t"])
+    page.wait_for_function(title_is, arg=entry(page, "massie")["t"])
     wait_open(page)
     card = page.evaluate(CARD)
     assert card["kind"] == "Page" and card["where"] == "" and card["count"] == 1, card
+    assert page.evaluate(kind_icon_is, "file"), "a page's card does not show the file icon"
 
-    mail = "a.site-footer__mail"
-    point_at(page, mail)
-    page.wait_for_function("t => { const e = document.querySelector('.pop.is-open .pop__title'); return !!e && e.textContent === t; }",
-                           arg=entry(page, "ext:email")["t"])
+    outside = 'footer a[data-ext="official"]'
+    point_at(page, outside)
+    page.wait_for_function(title_is, arg=entry(page, "ext:official")["t"])
     card = page.evaluate(CARD)
-    assert card["kind"] == "Outside Link" and card["meta"] == entry(page, "ext:email")["m"], card
+    assert card["kind"] == "Outside Link" and card["meta"] == entry(page, "ext:official")["m"], card
+    assert page.evaluate(kind_icon_is, "arrow_up_right"), "an outside page's card does not show the arrow icon"
+
+    # No page links to a mail address any more (the footer's mail link is gone), but site.json may
+    # still name one, so the card for it is checked with an index entry and a link made here.
+    page.evaluate("""() => {
+        ALP.data.index['ext:t-mail'] = {kind: 'ext', t: 'Write To The Party', s: 'A mail address.', m: 'Opens your mail app', href: 'mailto:someone@example.org'};
+        document.querySelector('main').insertAdjacentHTML('afterbegin',
+          '<p style="padding: 2rem"><a id="t-mail" href="mailto:someone@example.org" data-ext="t-mail">Write To The Party</a></p>');
+    }""")
+    park(page)
+    wait_shut(page)
+    point_at(page, "#t-mail")
+    page.wait_for_function(title_is, arg="Write To The Party")
+    card = page.evaluate(CARD)
+    assert card["kind"] == "Outside Link" and card["meta"] == "Opens your mail app" and card["sum"] == "A mail address.", card
+    assert page.evaluate(kind_icon_is, "mail"), "a mail address's card does not show the mail icon"
 
 
 @suite.test("tabbing to a link opens its card at once; Escape closes it and focus stays on the link",
@@ -404,6 +429,59 @@ def _(page):
     page.keyboard.press("Tab")
     assert not has_class(page, link, "is-open"), "the card stayed open after focus left the link"
     assert attr(page, link, "aria-describedby") is None
+
+
+@suite.test("tabbing to a link the browser still has to scroll to puts its card beside the link, not where the window was",
+            path="theplan/", storage=NO_HINTS)
+def _(page):
+    # The site scrolls smoothly. Chrome reports the focus first and then glides the page to the
+    # link, so the link is still outside the window at the moment its card is placed.
+    arrived = "s => { const r = document.querySelector(s).getClientRects()[0]; return r.top >= 0 && r.bottom <= document.documentElement.clientHeight; }"
+    step_from = """([s, back]) => {
+        const all = Array.from(document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]'))
+          .filter(e => e.tabIndex >= 0 && !e.disabled && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+        const i = all.indexOf(document.querySelector(s));
+        const from = all[back ? i + 1 : i - 1];
+        if (i < 0 || !from) return false;
+        from.focus({preventScroll: true});
+        return true;
+    }"""
+
+    # Forwards: a link well below the window.
+    below = page.evaluate("""() => {
+        const h = document.documentElement.clientHeight;
+        const link = Array.from(document.querySelectorAll('main a.xref[data-ref]')).find(a => a.getBoundingClientRect().top > h + 300);
+        if (!link) return false;
+        link.id = 't-below';
+        return true;
+    }""")
+    assert below, "no marked link far enough below the window to test with"
+    assert page.evaluate(step_from, ["#t-below", False])
+    page.keyboard.press("Tab")
+    assert page.evaluate(FOCUS_IS, "#t-below"), "Tab did not land on the link"
+    page.wait_for_function(arrived, arg="#t-below")
+    wait_still(page, "#t-below")
+    wait_open(page)
+    card = page.evaluate(CARD)
+    assert card["title"] == entry(page, attr(page, "#t-below", "data-ref"))["t"], card
+    assert_inside_window(page, card)
+    assert_beside(card, rect(page, "#t-below", 0), CARD_GAP)
+
+    # Backwards: from the bottom of the page up to a link well above the window.
+    page.keyboard.press("Escape")
+    page.evaluate("window.scrollTo({top: document.documentElement.scrollHeight, left: 0, behavior: 'instant'})")
+    page.wait_for_timeout(300)
+    page.evaluate("document.querySelector('#t-below').id = 't-above'")
+    assert rect(page, "#t-above", 0)["bottom"] < -300, "the link is not far enough above the window to test with"
+    assert page.evaluate(step_from, ["#t-above", True])
+    page.keyboard.press("Shift+Tab")
+    assert page.evaluate(FOCUS_IS, "#t-above"), "Shift+Tab did not land on the link"
+    page.wait_for_function(arrived, arg="#t-above")
+    wait_still(page, "#t-above")
+    wait_open(page)
+    card = page.evaluate(CARD)
+    assert_inside_window(page, card)
+    assert_beside(card, rect(page, "#t-above", 0), CARD_GAP)
 
 
 @suite.test("a mouse click on a link closes its card, and the card does not come back while the mouse rests there",
@@ -727,6 +805,59 @@ def _(page):
     }""", arg=link)
 
 
+@suite.test("an open card stays with its link when the window changes size while the link is scrolled out of view",
+            path="theplan/", storage=NO_HINTS)
+def _(page):
+    link = "main a.xref[data-ref]"
+    scroll_into_view(page, link)
+    tab_to(page, link)
+    wait_open(page)
+    page.evaluate("window.scrollBy({top: 1400, left: 0, behavior: 'instant'})")
+    page.wait_for_timeout(250)
+    assert rect(page, link, 0)["bottom"] < -200, "the link did not leave the window"
+    page.set_viewport_size({"width": 1100, "height": 700})
+    page.wait_for_timeout(400)
+    card = page.evaluate(CARD)
+    assert card is not None, "the card closed"
+    assert card["bottom"] < 0, ("the card was pulled into the window, away from its link", card)
+    assert_beside(card, rect(page, link, 0), CARD_GAP)
+
+    # Back in view, it is placed properly again: beside the link and inside the window. The link
+    # comes back just under the header, where there is no room above it, so the card that was put
+    # above it while it was out of sight has to change sides.
+    harness_scroll_into_view(page, link, block="start")
+    assert rect(page, link, 0)["top"] < 160, "the link did not come back near the top of the window"
+    page.wait_for_function("""s => {
+        const p = document.querySelector('.pop.is-open');
+        if (!p) return false;
+        const r = p.getBoundingClientRect();
+        const b = document.querySelector(s).getClientRects()[0];
+        const v = document.documentElement;
+        const beside = Math.abs(r.bottom - (b.top - 10)) <= 1.5 || Math.abs(r.top - (b.bottom + 10)) <= 1.5;
+        return beside && r.left >= 12 && r.right <= v.clientWidth - 12 && r.top >= 12 && r.bottom <= v.clientHeight - 12;
+    }""", arg=link, timeout=6000)
+
+
+@suite.test("an open card follows its link when the page above it grows", path="theplan/", storage=NO_HINTS)
+def _(page):
+    link = "main a.xref[data-ref]"
+    scroll_into_view(page, link)
+    tab_to(page, link)
+    wait_open(page)
+    assert_beside(page.evaluate(CARD), rect(page, link, 0), CARD_GAP)
+    # Something above the link gets taller (late text, a font arriving). The link and the bottom of
+    # the page move down together, which is the one move the script's observer cannot see by itself.
+    page.evaluate("""() => document.querySelector('main').insertAdjacentHTML('afterbegin', '<div style="height: 300px"></div>')""")
+    page.wait_for_function("""s => {
+        const p = document.querySelector('.pop.is-open');
+        if (!p) return false;
+        const r = p.getBoundingClientRect();
+        const b = document.querySelector(s).getClientRects()[0];
+        return Math.abs(r.bottom - (b.top - 10)) <= 1.5 || Math.abs(r.top - (b.bottom + 10)) <= 1.5;
+    }""", arg=link, timeout=6000)
+    assert page.evaluate(FOCUS_IS, link)
+
+
 # ---------- glossary words ----------
 
 @suite.test("a glossary word: click toggles its card, a click elsewhere closes it, Escape closes it, aria-expanded follows",
@@ -904,10 +1035,18 @@ def _(page):
 @suite.test("a tap never opens a tooltip", width=375, height=812, mobile=True, storage=NO_HINTS, engines=("chromium",))
 def _(page):
     tag = "main .tag--demo[data-tip]"
+    # Watch for a tooltip that opens and is put away again within the same tap: a flash counts too.
+    page.evaluate("""() => {
+        window.__tipSeen = false;
+        new MutationObserver(() => { if (document.querySelector('.tip')) window.__tipSeen = true; })
+          .observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['class']});
+    }""")
     tap(page, tag)
     page.wait_for_timeout(700)
     assert not is_open(page, "tip"), "a tap opened a tooltip"
     assert page.locator(".tip").count() == 0
+    assert page.evaluate("window.__tipSeen") is False, "a tooltip flashed open during the tap"
+    assert page.evaluate(FOCUS_IS, tag), "the test's tap did not land on the tag"
 
 
 @suite.test("opening a card puts an open tooltip away", storage=NO_HINTS)
@@ -1369,6 +1508,26 @@ def _(page):
     # One set of listeners for the whole page, not one per link: about a hundred things on this page show a popup.
     triggers = page.evaluate("document.querySelectorAll('a[data-ref], a[data-ext], button.term, [data-tip]').length")
     assert triggers > 20 and heard.count("pointerover") == 1 and heard.count("click") <= 6, (triggers, heard)
+
+
+@suite.test("without JavaScript a glossary word reads as plain text and every previewed link is still a real link",
+            path="theplan/", js=False)
+def _(page):
+    assert page.locator("html.no-js").count() == 1
+    look = page.evaluate("""() => {
+        const word = document.querySelector('main button.term[data-term]');
+        const para = word.closest('p, li, h1, h2, h3, blockquote') || word.parentElement;
+        const w = getComputedStyle(word), p = getComputedStyle(para);
+        const links = Array.from(document.querySelectorAll('a[data-ref], a[data-ext]'));
+        return {line: w.textDecorationLine, cursor: w.cursor, sameColour: w.color === p.color, sameSize: w.fontSize === p.fontSize,
+          links: links.length, dead: links.filter(a => !a.getAttribute('href')).length,
+          boxes: document.querySelectorAll('.pop, .tip, .hint, dialog.sheet').length};
+    }""")
+    # No script, no card: the dotted underline and the help cursor would promise one that never comes.
+    assert look["line"] == "none" and look["cursor"] != "help", look
+    assert look["sameColour"] and look["sameSize"], look
+    assert look["links"] > 20 and look["dead"] == 0, look
+    assert look["boxes"] == 0, look
 
 
 @suite.test("in the dark theme the card and the tooltip are dark-on-light the right way round and easy to read",

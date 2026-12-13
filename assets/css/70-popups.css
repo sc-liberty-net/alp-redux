@@ -221,6 +221,11 @@ a.is-hinted, .term.is-hinted { border-radius: 6px; }
 .sheet .pop__sum { font-size: 1rem; }
 .sheet__actions { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; margin-top: 1.25rem; }
 
+/* ---------- without JavaScript ----------
+   No script, no glossary card. The dotted underline and the help cursor would promise one, so a
+   glossary word reads as plain text. */
+.no-js .term, .no-js .term:hover { background: transparent; cursor: inherit; text-decoration: none; }
+
 /* ---------- motion off ----------
    With motion off (the visitor's system asks for less motion, or they pressed Pause Motion)
    every popup is simply there or not there. The motion module has a wider rule for this; these

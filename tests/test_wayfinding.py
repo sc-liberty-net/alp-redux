@@ -281,8 +281,12 @@ def go(page, path):
 
 
 def without_page_animation(page):
-    """Switch the page-to-page animation off for this page, before leaving it by the Back button."""
+    """Switch the page-to-page animation off for this page, before leaving it by the Back button.
+    The browser takes the new rule in when it next draws the page. Leaving sooner than that, it
+    sometimes started the animation after all and then dropped it, with a script error of its own
+    ("Transition was skipped": 3 runs in 12), so this waits until the page has been drawn again."""
     page.add_style_tag(content="@view-transition { navigation: none; }")
+    page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
 
 
 def back_to(page, page_id, timeout=10000):
@@ -725,6 +729,252 @@ def _(page):
     assert page.evaluate(slash) == [False, False]
 
 
+# ---------- the ticks beside the section names ----------
+
+# For every link in a list: how long its tick is drawn and how long it is laid out, how far its
+# name starts after the drawn end of the tick (all in rem), and where the name is laid out.
+TICKS = """selector => {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return Array.from(document.querySelectorAll(selector)).map(link => {
+    const tick = link.children[0], name = link.children[1];
+    const t = tick.getBoundingClientRect(), n = name.getBoundingClientRect();
+    return {active: link.classList.contains('is-active'), drawn: t.width / rem, laidOut: tick.offsetWidth / rem,
+            gap: (n.left - t.right) / rem, nameAt: name.offsetLeft};
+  });
+}"""
+
+# True when exactly one link in the list is the current one, its tick is drawn long and every
+# other tick short, each name starts the same distance after the drawn end of its tick, and all
+# the ticks are laid out at one length whichever is current.
+TICKS_ARE = """([selector, short, long, gap]) => {
+  const ticks = (%s)(selector);
+  const near = (a, b) => Math.abs(a - b) < 0.05;
+  return ticks.length > 1 && ticks.filter(t => t.active).length === 1
+    && ticks.every(t => near(t.drawn, t.active ? long : short) && near(t.gap, gap) && near(t.laidOut, ticks[0].laidOut));
+}""" % TICKS
+
+# Every part of wayfinding that is told to glide into a new size or place by anything but a
+# transform: a change of width, height, margin or the like makes the browser lay the page out
+# again on every frame.
+LAYOUT_GLIDES = """() => {
+  const parts = '.progress, .progress *, .trail-btn, .trail-btn *, .crumbs, .crumbs *, .rail, .rail *, .toc, .toc *, '
+    + '.route, .route *, .trail, .trail *, .pill, .pill *';
+  const layout = /^(all|width|height|min-.*|max-.*|margin.*|padding.*|top|right|bottom|left|inset.*|font-size|font-weight|line-height|letter-spacing|gap|flex.*|grid.*|border.*width)$/;
+  const found = [];
+  const seen = document.querySelectorAll(parts);
+  seen.forEach(el => {
+    const style = getComputedStyle(el);
+    const names = style.transitionProperty.split(',').map(s => s.trim());
+    const times = style.transitionDuration.split(',').map(parseFloat);
+    names.forEach((name, i) => {
+      if (times[i % times.length] > 0.01 && layout.test(name)) { found.push(el.className + ': ' + name); }
+    });
+  });
+  return {looked: seen.length, found: found};
+}"""
+
+
+def point_at(page, selector, dx=4):
+    """Rest the pointer on the left end of an element, where a rail link's tick is."""
+    box = page.locator(selector).bounding_box()
+    assert box, "%s is not on screen" % selector
+    page.mouse.move(box["x"] + dx, box["y"] + box["height"] / 2, steps=4)
+
+
+@suite.test("white paper: the ticks beside the section names lengthen by scale alone and move nothing else", path="whitepaper/")
+def _(page):
+    ids = page.evaluate(SECTION_IDS)
+    scroll_to(page, page.evaluate(AT_LINE, [ids[2], 6]), settle=60)
+    assert shows_section(page, ids[2]), seen(page)
+    assert holds(page, TICKS_ARE, [".toc a", 0.75, 1.5, 0.7]), page.evaluate(TICKS, ".toc a")
+    before = page.evaluate(TICKS, ".toc a")
+    scroll_to(page, page.evaluate(AT_LINE, [ids[4], 6]), settle=60)     # a long name, which runs to two lines
+    assert shows_section(page, ids[4]), seen(page)
+    assert holds(page, TICKS_ARE, [".toc a", 0.75, 1.5, 0.7]), page.evaluate(TICKS, ".toc a")
+    after = page.evaluate(TICKS, ".toc a")
+    assert before[2]["active"] and after[4]["active"] and not after[2]["active"], (before, after)
+    # The longer tick is the same box drawn at a larger scale. No tick is laid out at a new length
+    # and no name at a new place, so the browser has nothing to lay out again while the tick grows.
+    assert [(t["laidOut"], t["nameAt"]) for t in before] == [(t["laidOut"], t["nameAt"]) for t in after], (before, after)
+    # a name sliding back beside its shortened tick overhangs the list for a moment: no scrollbar for that
+    toc = page.evaluate("""() => {
+      const toc = document.querySelector('.toc');
+      toc.scrollLeft = 40;
+      return [getComputedStyle(toc).overflowX, toc.scrollLeft];
+    }""")
+    assert toc[0] in ("hidden", "clip") and toc[1] == 0, toc
+    glides = page.evaluate(LAYOUT_GLIDES)
+    assert glides["looked"] > 80 and glides["found"] == [], glides
+    # the same list in the panel
+    click_at(page, ".trail-btn")
+    assert panel_is(page, True), seen(page)
+    assert holds(page, TICKS_ARE, [".trail__sections a", 0.75, 1.5, 0.7]), page.evaluate(TICKS, ".trail__sections a")
+    assert page.evaluate(LAYOUT_GLIDES)["found"] == [], page.evaluate(LAYOUT_GLIDES)
+
+
+@suite.test("the side rail's ticks lengthen by scale alone, and each name sits beside its tick")
+def _(page):
+    ids = page.evaluate(SECTION_IDS)
+    page.mouse.move(640, 700)                                    # the pointer is nowhere near the rail
+    scroll_to(page, page.evaluate(AT_LINE, [ids[2], 6]), settle=60)
+    assert shows_section(page, ids[2]) and holds(page, RAIL_ON, True), seen(page)
+    # names out of sight: each waits a little short of its place beside the tick
+    assert holds(page, TICKS_ARE, [".rail a", 0.75, 1.6, 0.2]), page.evaluate(TICKS, ".rail a")
+    before = page.evaluate(TICKS, ".rail a")
+    scroll_to(page, page.evaluate(AT_LINE, [ids[1], 6]), settle=60)
+    assert shows_section(page, ids[1]), seen(page)
+    assert holds(page, TICKS_ARE, [".rail a", 0.75, 1.6, 0.2]), page.evaluate(TICKS, ".rail a")
+    after = page.evaluate(TICKS, ".rail a")
+    assert before[2]["active"] and after[1]["active"] and not after[2]["active"], (before, after)
+    assert [(t["laidOut"], t["nameAt"]) for t in before] == [(t["laidOut"], t["nameAt"]) for t in after], (before, after)
+    # pointed at, the names come into place: the same distance after a short tick as after the long one
+    point_at(page, ".rail a.is-active")
+    assert holds(page, TICKS_ARE, [".rail a", 0.75, 1.6, 0.6]), page.evaluate(TICKS, ".rail a")
+    glides = page.evaluate(LAYOUT_GLIDES)
+    assert glides["looked"] > 40 and glides["found"] == [], glides
+
+
+# For each link of the side rail: is its name showing, and does the rail (not the page under it)
+# get a click in the middle of the name, and one on the tick?
+RAIL_TAKES = """() => Array.from(document.querySelectorAll('.rail a')).map(link => {
+  const name = link.querySelector('.rail__label');
+  const n = name.getBoundingClientRect(), row = link.getBoundingClientRect();
+  const inRail = (x, y) => { const el = document.elementFromPoint(x, y); return !!el && !!el.closest('.rail'); };
+  return [parseFloat(getComputedStyle(name).opacity) > 0.99, inRail(n.left + n.width / 2, n.top + n.height / 2), inRail(row.left + 4, row.top + row.height / 2)];
+})"""
+
+# Notes what the next click lands on, and stops it doing anything (the page under the rail may be a link).
+NOTE_NEXT_CLICK = """() => {
+  window.__clicked = null;
+  document.addEventListener('click', event => {
+    window.__clicked = event.target.closest('.rail') ? 'rail' : 'page';
+    event.preventDefault();
+  }, {capture: true, once: true});
+}"""
+
+
+@suite.test("the side rail's unseen names take no clicks from the page under them; the ticks and the names once shown do")
+def _(page):
+    ids = page.evaluate(SECTION_IDS)
+    page.mouse.move(640, 700)
+    links = page.locator(".rail a").count()
+    assert links >= 3
+    # at the top of the page the rail is off, and then not even its ticks are in the page's way
+    assert holds(page, RAIL_ON, False), seen(page)
+    assert page.evaluate(RAIL_TAKES) == [[False, False, False]] * links, page.evaluate(RAIL_TAKES)
+    scroll_to(page, page.evaluate(AT_LINE, [ids[2], 6]), settle=60)
+    assert shows_section(page, ids[2]) and holds(page, RAIL_ON, True), seen(page)
+    assert holds(page, "() => getComputedStyle(document.querySelector('.rail')).visibility === 'visible'")
+    assert page.evaluate(RAIL_TAKES) == [[False, False, True]] * links, page.evaluate(RAIL_TAKES)
+    # a real click where a name lies unseen goes to the page
+    name = page.locator(".rail a .rail__label").nth(0).bounding_box()
+    page.evaluate(NOTE_NEXT_CLICK)
+    page.mouse.click(name["x"] + name["width"] / 2, name["y"] + name["height"] / 2)
+    assert holds(page, "() => window.__clicked !== null"), "the click landed nowhere"
+    assert page.evaluate("window.__clicked") == "page"
+    assert page.evaluate("location.hash") == "" and shows_section(page, ids[2]), seen(page)
+    page.mouse.move(640, 700)
+    assert page.evaluate(RAIL_TAKES) == [[False, False, True]] * links, page.evaluate(RAIL_TAKES)
+    # pointing at a tick brings the names out, and then a name is a link like any other
+    point_at(page, ".rail a.is-active")
+    assert holds(page, "takes => JSON.stringify((%s)()) === JSON.stringify(takes)" % RAIL_TAKES, [[True, True, True]] * links), page.evaluate(RAIL_TAKES)
+    name = page.locator(".rail a[href='#%s'] .rail__label" % ids[0]).bounding_box()
+    page.mouse.move(name["x"] + name["width"] / 2, name["y"] + name["height"] / 2, steps=6)
+    page.mouse.click(name["x"] + name["width"] / 2, name["y"] + name["height"] / 2)
+    assert holds(page, "id => location.hash === '#' + id", ids[0]), page.url
+    assert shows_section(page, ids[0]), seen(page)
+    # and away from the rail the names go back out of sight and out of the way
+    page.mouse.move(640, 700)
+    assert holds(page, "takes => JSON.stringify((%s)()) === JSON.stringify(takes)" % RAIL_TAKES, [[False, False, True]] * links), page.evaluate(RAIL_TAKES)
+    # a click on a tick alone jumps to its section
+    tick = page.locator(".rail a[href='#%s']" % ids[3]).bounding_box()
+    page.mouse.click(tick["x"] + 4, tick["y"] + tick["height"] / 2)
+    assert holds(page, "id => location.hash === '#' + id", ids[3]), page.url
+    assert shows_section(page, ids[3]), seen(page)
+
+
+@suite.test("a wide touch screen: a tap where a rail name lies unseen goes to the page, not to the rail",
+            width=1024, height=768, mobile=True)
+def _(page):
+    ids = page.evaluate(SECTION_IDS)
+    scroll_to(page, page.evaluate(AT_LINE, [ids[2], 6]), settle=60)
+    assert shows_section(page, ids[2]) and holds(page, RAIL_ON, True), seen(page)
+    assert holds(page, "() => getComputedStyle(document.querySelector('.rail')).visibility === 'visible'")
+    assert not page.locator("[data-pill]").is_visible()         # at this width the rail is the one on duty
+    links = page.locator(".rail a").count()
+    assert page.evaluate(RAIL_TAKES) == [[False, False, True]] * links, page.evaluate(RAIL_TAKES)
+    # the rail from the keyboard is unchanged: every name shows and every link works
+    page.evaluate("document.querySelector('.rail a').focus({preventScroll: true})")
+    assert holds(page, "() => Array.from(document.querySelectorAll('.rail__label')).every(n => parseFloat(getComputedStyle(n).opacity) > 0.99)")
+    page.keyboard.press("Enter")
+    assert holds(page, "id => location.hash === '#' + id", ids[0]), page.url
+    assert shows_section(page, ids[0]), seen(page)
+
+
+@suite.test("at every width something on the page names the section being read: the pill, then the side rail")
+def _(page):
+    ids = page.evaluate(SECTION_IDS)
+    scroll_to(page, page.evaluate(AT_LINE, [ids[2], 6]), settle=60)
+    assert shows_section(page, ids[2]) and holds(page, RAIL_ON, True) and holds(page, PILL_HIDDEN, False), seen(page)
+    on_duty = """() => {
+      const shown = el => { const s = getComputedStyle(el); return el.getClientRects().length > 0 && s.visibility !== 'hidden' && parseFloat(s.opacity) > 0.99; };
+      return [shown(document.querySelector('.rail')), shown(document.querySelector('[data-pill]'))];
+    }"""
+    for width, want in ((1280, [True, False]), (1024, [True, False]), (1023, [False, True]), (1000, [False, True]),
+                        (992, [False, True]), (991, [False, True]), (600, [False, True])):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert holds(page, "width => window.innerWidth === width", width)
+        scroll_to(page, page.evaluate(AT_LINE, [ids[2], 6]), settle=60)     # the page is a new length at each width
+        assert holds(page, "want => JSON.stringify((%s)()) === JSON.stringify(want)" % on_duty, want), (width, page.evaluate(on_duty), seen(page))
+        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), width
+
+
+# On a very wide screen the current section's name stays in view beside the rail. Where it ends,
+# where the page's own column begins, and whether it shows.
+RAIL_NAME = """() => {
+  const name = document.querySelector('.rail a.is-active .rail__label');
+  const column = document.querySelector('main .container');
+  if (!name || !column) { return null; }
+  return {text: name.textContent, shows: parseFloat(getComputedStyle(name).opacity) > 0.99, right: name.getBoundingClientRect().right,
+          width: name.getBoundingClientRect().width, column: column.getBoundingClientRect().left};
+}"""
+
+
+@suite.test("the current section's name stays in view beside the rail only where the margin has room for it",
+            width=1600, height=900)
+def _(page):
+    ids = page.evaluate(SECTION_IDS)
+    page.mouse.move(800, 850)
+    scroll_to(page, page.evaluate(AT_LINE, [ids[2], 6]), settle=60)
+    assert shows_section(page, ids[2]) and holds(page, RAIL_ON, True), seen(page)
+    # 1600 wide: the name would lie over the page's own column, so it stays out of sight
+    name = page.evaluate(RAIL_NAME)
+    assert name and name["right"] > name["column"], name          # the case this test is about
+    assert holds(page, "() => !(%s)().shows" % RAIL_NAME), page.evaluate(RAIL_NAME)
+    assert page.evaluate(RAIL_TAKES)[2][:2] == [False, False], page.evaluate(RAIL_TAKES)
+    # 1920 wide: it shows, and ends before the column begins, whichever section is current
+    for path in ("", "principles/", "theplan/", "massie/"):
+        go(page, path)
+        page.set_viewport_size({"width": 1920, "height": 900})
+        assert holds(page, "() => window.innerWidth === 1920")
+        sections = page.evaluate("Array.from(document.querySelectorAll('.rail a')).map(a => a.getAttribute('href').slice(1))")
+        checked = 0
+        for section in sections:
+            scroll_to(page, page.evaluate(AT_LINE, [section, 6]), settle=60)
+            if page.evaluate(EXPECTED_SECTION) != section:       # the page ends before this section reaches the line
+                continue
+            assert shows_section(page, section), (path, section, seen(page))
+            assert holds(page, "() => { const n = (%s)(); return !!n && n.shows; }" % RAIL_NAME), (path, section, page.evaluate(RAIL_NAME))
+            name = page.evaluate(RAIL_NAME)
+            assert name["right"] <= name["column"] - 8, (path, section, name)
+            checked += 1
+        assert len(sections) >= 3 and checked >= len(sections) - 1, (path, checked, sections)
+    # a name too long for the margin is cut short there, not run over the page
+    page.evaluate("document.querySelector('.rail a.is-active .rail__label').textContent = 'A Section Name Far Too Long For Any Margin Beside The Page'")
+    name = page.evaluate(RAIL_NAME)
+    assert name["shows"] and name["width"] > 100 and name["right"] <= name["column"] - 8, name
+
+
 # ---------- the route ----------
 
 @suite.test("a fresh visitor on the home page has visited 1 of 5")
@@ -917,6 +1167,54 @@ def _(page):
     page.locator("dialog[data-trail] a[href='#%s']" % ids[7]).click()
     assert panel_is(page, False), seen(page)
     assert shows_section(page, ids[7]), seen(page)
+    # this time the reader has gone to a section, and the focus is not pulled back to the pill
+    page.evaluate(AFTER_CLOSE)
+    assert page.evaluate("document.activeElement !== document.querySelector('[data-pill]')"), seen(page)
+
+
+# Comes back once the panel's "close" has been dealt with (the browser announces it a moment after closing).
+AFTER_CLOSE = "() => new Promise(done => setTimeout(done, 60))"
+
+
+@suite.test("a section chosen in the panel takes the keyboard's place with it: the next Tab carries on from that section",
+            path="whitepaper/")
+def _(page):
+    ids = page.evaluate(SECTION_IDS)
+    ring = ".trail-btn"
+    # Where the focus is: in the header? at or after the start of this section? inside the page's main part?
+    place = """id => {
+      const at = document.activeElement, section = document.getElementById(id);
+      return [!!at.closest('[data-header]'), !!(section.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_FOLLOWING),
+              !!at.closest('main'), at.tagName + '.' + at.className];
+    }"""
+    page.locator(ring).focus()
+    page.keyboard.press("Enter")
+    assert panel_is(page, True), seen(page)
+    page.locator("dialog[data-trail] a[href='#%s']" % ids[5]).focus()
+    page.keyboard.press("Enter")
+    assert panel_is(page, False), seen(page)
+    assert holds(page, "id => location.hash === '#' + id", ids[5]), page.url
+    assert shows_section(page, ids[5]), seen(page)
+    page.evaluate(AFTER_CLOSE)
+    assert page.evaluate("document.activeElement !== document.querySelector('.trail-btn')"), seen(page)
+    page.keyboard.press("Tab")
+    assert page.evaluate(place, ids[5])[:3] == [False, True, True], page.evaluate(place, ids[5])
+    # the same when the panel was opened and the section chosen with the pointer
+    scroll_to(page, page.evaluate(AT_LINE, [ids[1], 6]), settle=60)
+    click_at(page, ring)
+    assert panel_is(page, True), seen(page)
+    page.locator("dialog[data-trail] a[href='#%s']" % ids[6]).click()
+    assert panel_is(page, False), seen(page)
+    assert shows_section(page, ids[6]), seen(page)
+    page.evaluate(AFTER_CLOSE)
+    assert page.evaluate("document.activeElement !== document.querySelector('.trail-btn')"), seen(page)
+    page.keyboard.press("Tab")
+    assert page.evaluate(place, ids[6])[:3] == [False, True, True], page.evaluate(place, ids[6])
+    # closing without choosing a section still hands the focus back to the ring
+    click_at(page, ring)
+    assert panel_is(page, True), seen(page)
+    page.keyboard.press("Escape")
+    assert panel_is(page, False) and focus_is(page, ring), seen(page)
 
 
 @suite.test("the panel opens, clears and closes from the keyboard alone",
@@ -1004,7 +1302,8 @@ def _(page):
 @suite.test("with motion off the side rail, the ring and the bar change at once", reduced_motion=True)
 def _(page):
     assert page.evaluate("document.documentElement.classList.contains('motion-off')")
-    for part in (".rail", ".rail__tick", "[data-progress]", "[data-route-ring]", ".route__dot"):
+    for part in (".rail", ".rail__tick", ".rail__label", "[data-progress]", "[data-route-ring]", ".route__dot",
+                 ".trail__dot", ".route__next", ".route__next-arrow"):
         assert page.evaluate(IS_INSTANT, part), part
     scroll_to(page, page.evaluate(HEAD_BOTTOM) + 40, settle=60)
     assert holds(page, RAIL_ON, True), seen(page)
@@ -1026,6 +1325,8 @@ def _(page):
             width=375, height=812, mobile=True, reduced_motion=True)
 def _(page):
     assert page.evaluate("document.documentElement.classList.contains('motion-off')")
+    for part in (".toc a", ".toc__tick", ".toc__label", ".trail__sections a", ".trail__tick", ".trail__label"):
+        assert page.evaluate(IS_INSTANT, part), part
     section = page.evaluate(SECTION_IDS)[2]
     scroll_to(page, page.evaluate(AT_LINE, [section, 6]), settle=60)
     assert holds(page, PILL_HIDDEN, False) and shows_section(page, section), seen(page)
@@ -1043,6 +1344,44 @@ def _(page):
     assert panel[0] == "none" and panel[1] == panel[2], panel   # in place at once, on the bottom edge
     page.keyboard.press("Escape")
     assert panel_is(page, False) and focus_is(page, "[data-pill]"), seen(page)
+
+
+# Every part of wayfinding that glides or slides in, with the way it is told to move.
+MOVING_PARTS = (".progress__bar", ".rail", ".rail__tick", ".rail__label", ".toc a", ".toc__tick", ".toc__label",
+                ".trail__sections a", ".trail__tick", ".trail__label", ".route__dot", ".trail__dot", ".route__next",
+                ".route__next-arrow", "[data-route-ring]")
+
+
+@suite.test("Pause Motion part way through a visit: from then on every wayfinding part changes at once")
+def _(page):
+    assert not page.evaluate("document.documentElement.classList.contains('motion-off')")
+    parts = [part for part in MOVING_PARTS if page.locator(part).count()]
+    assert len(parts) >= 9, parts                                # the home page has the rail, the route and the panel
+    gliding = [part for part in parts if not page.evaluate(IS_INSTANT, part)]
+    assert gliding == parts, (gliding, parts)                    # with motion on each of them does glide: the check below can fail
+    assert page.evaluate("getComputedStyle(document.querySelector('[data-pill]')).animationName") == "pill-in"
+    # What the Pause Motion button does. Where the motion module is not part of the site the
+    # button does nothing, so the class it would set is set here: that class is all this module goes by.
+    page.evaluate("""() => {
+      document.querySelector('[data-motion-toggle]').click();
+      if (!document.documentElement.classList.contains('motion-off')) {
+        document.documentElement.classList.remove('anim');
+        document.documentElement.classList.add('motion-off');
+        document.dispatchEvent(new CustomEvent('alp:motion', {detail: {off: true}}));
+      }
+    }""")
+    assert page.evaluate("document.documentElement.classList.contains('motion-off')")
+    still_gliding = [part for part in parts if not page.evaluate(IS_INSTANT, part)]
+    assert still_gliding == [], still_gliding
+    assert page.evaluate("getComputedStyle(document.querySelector('[data-pill]')).animationName") == "none"
+    scroll_to(page, page.evaluate(HEAD_BOTTOM) + 40, settle=60)
+    assert holds(page, RAIL_ON, True), seen(page)
+    assert page.evaluate("getComputedStyle(document.querySelector('.rail')).opacity") == "1"
+    click_at(page, ".trail-btn")
+    assert panel_is(page, True), seen(page)
+    panel = page.evaluate("""() => [getComputedStyle(document.querySelector('.trail__panel')).animationName,
+      getComputedStyle(document.querySelector('dialog[data-trail]'), '::backdrop').animationName]""")
+    assert panel == ["none", "none"], panel
 
 
 if __name__ == "__main__":
