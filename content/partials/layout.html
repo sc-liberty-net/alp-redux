@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" class="no-js" data-page="{{page_id}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{{canonical}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060e20" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{site_name}} (Redesign Concept)">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{{root}}assets/fonts/baskervville-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Runs before first paint: marks JavaScript as present, sets the theme, and arms motion.
+   "anim" hides things that will animate in; if the main script never starts, it is taken
+   back off so nothing stays hidden. */
+(function () {
+  var d = document.documentElement, t = null, m = null;
+  d.classList.remove('no-js');
+  d.classList.add('js');
+  try { t = localStorage.getItem('alp:theme'); m = localStorage.getItem('alp:motion'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  d.setAttribute('data-theme', t);
+  var calm = m === 'off' || (m !== 'on' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (calm) { d.classList.add('motion-off'); } else { d.classList.add('anim'); }
+  setTimeout(function () { if (!window.ALP_READY) { d.classList.remove('anim'); } }, 2500);
+})();
+</script>
+<link rel="stylesheet" href="{{root}}assets/site.css?v={{asset_ver}}">
+<script src="{{root}}assets/site.js?v={{asset_ver}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip To Content</a>
+{{logo_sprite}}
+<p id="note-new-tab" hidden>Opens in a new tab.</p>
+
+<div class="ribbon" role="note" aria-label="About this site">
+  <p class="container ribbon__text"><strong>Unofficial Redesign Concept.</strong> The official site is <a data-ext="official" data-preview="off">{{official_host}}</a>.</p>
+</div>
+
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="brand" href="{{home_url}}" aria-label="{{site_name}}, home">
+      {{logo}}
+      <span class="brand__name" aria-hidden="true">American Liberty Party</span>
+    </a>
+    <p class="where" aria-hidden="true"><span class="where__page">{{page_label}}</span><span class="where__section" data-crumb-current></span></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>{{nav_items}}</ul>
+    </nav>
+    <div class="site-header__tools">
+      <button class="trail-btn" type="button" data-trail-toggle aria-haspopup="dialog" aria-controls="trail" data-tip="Where You Are">
+        <svg class="trail-btn__ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <circle class="trail-btn__track" cx="18" cy="18" r="15.5"/>
+          <circle class="trail-btn__fill" cx="18" cy="18" r="15.5" pathLength="100" data-route-ring/>
+        </svg>
+        <span class="trail-btn__count" aria-hidden="true"><span data-route-visited>1</span>/{{route_total}}</span>
+        <span class="visually-hidden">Your Route: <span data-route-visited>1</span> Of {{route_total}} Pages Visited</span>
+      </button>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch To Dark Theme" data-tip="Switch Theme">
+        <span class="theme-btn__moon">{{icon_moon}}</span>
+        <span class="theme-btn__sun">{{icon_sun}}</span>
+      </button>
+      <a class="btn btn--accent btn--sm site-header__donate" data-ext="donate">Donate</a>
+      <button class="icon-btn site-header__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Open Menu">{{icon_menu}}</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
+</header>
+
+{{rail}}
+
+<main id="main" tabindex="-1">
+{{body}}
+{{route}}
+</main>
+
+<footer class="site-footer on-panel">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand brand--lg" href="{{home_url}}" aria-label="{{site_name}}, home">
+        {{logo}}
+        <span class="brand__name" aria-hidden="true">American Liberty Party</span>
+      </a>
+      <p class="site-footer__tag">America First. Freedom. Justice.</p>
+    </div>
+    <nav class="site-footer__col" aria-labelledby="footer-site">
+      <h2 class="site-footer__h" id="footer-site">The Site</h2>
+      <ul class="site-footer__links">{{footer_nav}}</ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Connect</h2>
+      <ul class="social">{{social_links}}</ul>
+      <p><a class="btn btn--accent btn--sm" data-ext="donate">Donate</a></p>
+    </div>
+    <div class="site-footer__col site-footer__concept">
+      <h2 class="site-footer__h">About This Concept</h2>
+      <p>This is an unofficial redesign concept of <a data-ext="official">{{official_host}}</a>. It collects no data, takes no money and tracks nothing. Sign-ups and donations happen on the party's own pages.</p>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>On the official site: {{disclaimer}}. {{address}}.</p>
+    <p>Type: Baskervville and Archivo, SIL Open Font License. Icons: Phosphor, MIT License.</p>
+    <p class="site-footer__motion"><button class="text-btn" type="button" data-motion-toggle aria-pressed="false"><span class="motion-btn__pause">{{icon_pause}}</span><span class="motion-btn__play">{{icon_play}}</span><span data-motion-label>Pause Motion</span></button></p>
+  </div>
+</footer>
+
+{{trail}}
+
+<dialog class="menu" id="menu" data-menu aria-labelledby="menu-title">
+  <div class="menu__panel">
+    <header class="menu__head">
+      <h2 class="menu__title" id="menu-title">Menu</h2>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch To Dark Theme">
+        <span class="theme-btn__moon">{{icon_moon}}</span>
+        <span class="theme-btn__sun">{{icon_sun}}</span>
+      </button>
+      <button class="icon-btn" type="button" data-menu-close aria-label="Close Menu">{{icon_close}}</button>
+    </header>
+    <nav aria-label="All pages">
+      <ul class="menu__list">{{menu_items}}</ul>
+    </nav>
+    <div class="menu__actions">
+      <a class="btn btn--accent" href="{{join_url}}" data-menu-dismiss>Join The ALP</a>
+      <a class="btn btn--ghost" data-ext="donate" data-preview="off">Donate {{icon_arrow_up_right}}</a>
+    </div>
+  </div>
+</dialog>
+
+<button class="pill" type="button" data-pill data-trail-toggle aria-haspopup="dialog" aria-controls="trail" hidden>
+  <span class="pill__dot" aria-hidden="true"></span>
+  <span class="pill__text">
+    <span class="pill__page">{{page_label}}</span>
+    <span class="pill__section" data-pill-section></span>
+  </span>
+  <span class="pill__icon" aria-hidden="true">{{icon_list}}</span>
+  <span class="visually-hidden">Open your route and this page's sections</span>
+</button>
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* The three-step sign-up form. It lives on the navy join panel, so every colour here is a panel
+   token: light text and light edges on navy, in both themes. Labels sit above fields, errors
+   below them, and nothing uses a placeholder as a label. */
+
+.form {
+  position: relative;
+  padding: clamp(1.1rem, 0.9rem + 1.2vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.form__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.form__title { font-size: var(--step-2); }
+
+/* The form grows and shrinks as messages come and go and as steps change. A browser tries to keep
+   "what you were looking at" still while a page changes height, and it picks one element to hold
+   still. Left to itself it picked badly here:
+   - the faint eagle (pinned to the panel's bottom) or the text beside the form (centred against
+     it), which both move when the form's height changes, so the field being typed in jumped down
+     the screen the moment its message cleared;
+   - something inside the form, such as the unseen status line at its foot, which travels a long
+     way when one step replaces another, so the whole page leapt by hundreds of pixels when the
+     form was finished from its lower half.
+   All of these are taken out of the running. What is left for the browser to hold still is the
+   box the form sits in, and its top corner stays where it is while the form changes. */
+.join__mark, .join__copy, .form { overflow-anchor: none; }
+
+/* progress: three bars, the current one in red */
+.form__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }
+.form__steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-top: 0.55rem;
+  border-top: 3px solid var(--line-2);
+  font-size: var(--step--1);
+  line-height: 1.25;
+  color: var(--ink-3);
+  transition: border-color var(--t-med) ease, color var(--t-med) ease;
+}
+.form__steps li.is-current { border-top-color: var(--accent); color: var(--ink); }
+.form__steps li.is-done { border-top-color: var(--ink-2); color: var(--ink-2); }
+.form__step-n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.form__step-t { font-weight: 600; }
+@media (max-width: 27.99rem) {
+  .form__step-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+.form__step { min-width: 0; }
+.form__step[hidden] { display: none; }
+.form__legend {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 560;
+  line-height: 1.2;
+}
+/* The step that appears slides in from the side it came from: .is-entering going forward,
+   .is-back going back. The script takes the class off when the slide ends (80-form.js waits a
+   little longer than the 0.45s here before giving up on that). With motion off there is no
+   slide and the step is simply in place. */
+html:not(.motion-off) .form__step.is-entering { animation: step-in 0.45s var(--ease-out) backwards; }
+html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--ease-out) backwards; }
+@keyframes step-in { from { opacity: 0; transform: translateX(1.5rem); } }
+@keyframes step-in-back { from { opacity: 0; transform: translateX(-1.5rem); } }
+
+.form__row { display: grid; gap: 0 1rem; }
+@media (min-width: 30rem) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.field { display: grid; gap: 0.4rem; margin-bottom: 1rem; align-content: start; }
+.field__label { font-size: 0.94rem; font-weight: 620; line-height: 1.3; }
+.field__opt { margin-left: 0.35rem; font-size: var(--step--1); font-weight: 500; color: var(--ink-3); }
+.field__hint { margin: 0 0 0.3rem; font-size: 0.94rem; color: var(--ink-2); }
+.field__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--field-line);
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, #ffffff 5%, transparent);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+.field__input:hover { border-color: var(--ink-2); }
+.field__input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--ink); border-radius: var(--r-control); }
+.field__select { position: relative; }
+.field__select select { appearance: none; padding-right: 2.6rem; cursor: pointer; }
+.field__select .icon { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--ink-2); }
+.field.is-invalid .field__input { border-color: var(--accent-text); background: var(--accent-soft); }
+.field__error {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 580;
+  line-height: 1.35;
+  color: var(--accent-text);
+}
+
+/* checkbox */
+.check { position: relative; display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; cursor: pointer; font-weight: 580; line-height: 1.3; }
+.check__input { position: absolute; left: 0; top: 50%; width: 1.5rem; height: 1.5rem; margin: 0; translate: 0 -50%; opacity: 0; cursor: pointer; }
+.check__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem; height: 1.5rem;
+  border: 1.5px solid var(--field-line);
+  border-radius: 6px;
+  background: color-mix(in srgb, #ffffff 5%, transparent);
+  color: transparent;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
+}
+.check__box .icon { width: 1rem; height: 1rem; }
+.check:hover .check__box { border-color: var(--ink-2); }
+.check__input:checked + .check__box { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.check__input:focus-visible + .check__box { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* chips: pick any number */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { position: relative; display: inline-flex; cursor: pointer; }
+/* The real tick box lies invisibly over the whole chip. It is kept on top (z-index) because the
+   chip shrinks a little while pressed, and a shrinking element would otherwise rise above the
+   tick box mid-press, so the press would begin on one thing and end on another. */
+.chip input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--field-line);
+  border-radius: var(--r-pill);
+  font-size: 0.96rem;
+  font-weight: 580;
+  line-height: 1.25;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease,
+    transform var(--t-fast) ease;
+}
+.chip:hover span { border-color: var(--ink); }
+.chip:active span { transform: scale(0.97); }
+.chip input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--panel-bg); }
+/* a picked chip also gains a tick, so the state never rests on colour alone */
+.chip input:checked + span::before {
+  content: "";
+  width: 0.95rem; height: 0.95rem;
+  background: currentColor;
+  -webkit-mask: var(--icon-check) center / contain no-repeat;
+  mask: var(--icon-check) center / contain no-repeat;
+}
+.chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.field.is-invalid .chip span { border-color: var(--accent-text); }
+
+.form__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.form__nav .btn--accent { margin-left: auto; }
+/* On a phone, Back beside "Join The ALP" is wider than the card, so the two stack: Back keeps
+   its place on the left and the main button takes the full width below it. The order on screen
+   stays the order the Tab key follows. */
+@media (max-width: 27.99rem) {
+  .form__nav { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .form__nav .btn--quiet { align-self: flex-start; }
+  .form__nav .btn--accent { margin-left: 0; }
+}
+.form__fine { margin: 1rem 0 0; font-size: var(--step--1); line-height: 1.5; color: var(--ink-3); }
+
+/* after a clean run through all three steps */
+.form.is-done > :not(.form__done):not(.form__head):not([data-join-status]) { display: none; }
+/* The result panel takes focus so that a screen reader starts reading there. Someone using a
+   mouse or a finger needs no ring around a block of text; someone using the keyboard keeps one,
+   so the focus is never invisible. */
+.form__done:focus:not(:focus-visible) { outline: none; }
+.form__done:focus-visible { outline: 2px solid var(--focus); outline-offset: 0.5rem; border-radius: var(--r-control); }
+.form__done-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem; height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.form__done-icon .icon { width: 1.4rem; height: 1.4rem; }
+.form__done-title { margin-bottom: 0.6rem; font-size: var(--step-2); }
+.form__done p { color: var(--ink-2); }
+.form__done-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+/* "Sign Up On The Official Site" is wider than a phone's card. There the two actions stack at
+   full width, and on the narrowest screens the long label may run onto a second line instead of
+   out of the card. */
+@media (max-width: 27.99rem) {
+  .form__done-actions { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .form__done-actions .btn { padding-inline: 0.75rem; white-space: normal; text-align: center; text-wrap: balance; }
+}
+/* its own keyframes, so the panel still arrives properly when the motion stylesheet is absent */
+html:not(.motion-off) .form.is-done .form__done { animation: form-done-in 0.5s var(--ease-out) backwards; }
+@keyframes form-done-in { from { opacity: 0; transform: translateY(1.25rem); } }

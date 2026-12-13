@@ -1,0 +1,167 @@
+/* Motion.
+
+   Anything that starts hidden and animates in is keyed on html.anim. The head script sets that
+   class only when motion is wanted, and takes it off again if the motion script never starts,
+   so a failure leaves a fully visible page. html.motion-off (system setting or the Pause Motion
+   button) switches every animation off.
+
+   Reveals use keyframes that fill backwards only: once they finish they let go of the element,
+   so hover transforms keep working. */
+
+/* ---------- reveal as it comes into frame ---------- */
+html.anim [data-reveal]:not(.is-in) { opacity: 0; }
+html.anim [data-reveal].is-in {
+  animation: reveal-up 0.9s var(--ease-out) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+html.anim [data-reveal="left"].is-in { animation-name: reveal-left; }
+html.anim [data-reveal="right"].is-in { animation-name: reveal-right; }
+html.anim [data-reveal="scale"].is-in { animation-name: reveal-scale; }
+html.anim [data-reveal="fade"].is-in { animation-name: reveal-fade; }
+html.anim [data-reveal="clip"].is-in { animation-name: reveal-clip; }
+[data-reveal-delay="120"] { --reveal-delay: 120ms; }
+[data-reveal-delay="250"] { --reveal-delay: 250ms; }
+[data-reveal-delay="350"] { --reveal-delay: 350ms; }
+[data-reveal-delay="380"] { --reveal-delay: 380ms; }
+[data-reveal-delay="480"] { --reveal-delay: 480ms; }
+
+@keyframes reveal-up { from { opacity: 0; transform: translateY(1.75rem); } }
+@keyframes reveal-left { from { opacity: 0; transform: translateX(-2.5rem); } }
+@keyframes reveal-right { from { opacity: 0; transform: translateX(2.5rem); } }
+@keyframes reveal-scale { from { opacity: 0; transform: scale(0.92); } }
+@keyframes reveal-fade { from { opacity: 0; } }
+@keyframes reveal-clip { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* ---------- children arriving one after another ---------- */
+html.anim [data-stagger]:not(.is-in) > * { opacity: 0; }
+html.anim [data-stagger].is-in > * {
+  animation: reveal-up 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+[data-stagger] > :nth-child(2) { --i: 1; }
+[data-stagger] > :nth-child(3) { --i: 2; }
+[data-stagger] > :nth-child(4) { --i: 3; }
+[data-stagger] > :nth-child(5) { --i: 4; }
+[data-stagger] > :nth-child(6) { --i: 5; }
+[data-stagger] > :nth-child(7) { --i: 6; }
+[data-stagger] > :nth-child(8) { --i: 7; }
+[data-stagger] > :nth-child(9) { --i: 8; }
+[data-stagger] > :nth-child(n + 10) { --i: 9; }
+
+/* ---------- headline words rising from behind a mask ---------- */
+.w { display: inline-block; clip-path: inset(-0.12em -0.08em -0.16em -0.08em); }
+.w__i { display: inline-block; }
+html.anim [data-split]:not(.is-split) { opacity: 0; }
+html.anim [data-split].is-split:not(.is-in) .w__i { transform: translateY(125%); }
+html.anim [data-split].is-split.is-in .w__i {
+  animation: word-up 0.95s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes word-up { from { transform: translateY(125%); } }
+
+/* ---------- arrived for good: an entrance never plays twice ----------
+   The script marks things .is-settled when motion is paused, or was off from the start. When
+   Play Motion brings "anim" back, they stay exactly as they are instead of animating in again.
+   This block must stay below the entrance rules above, which it overrules. */
+html.anim [data-reveal].is-settled,
+html.anim [data-stagger].is-settled > *,
+html.anim [data-split].is-split.is-settled .w__i { animation: none; }
+
+/* ---------- a paragraph that lights up word by word as it is read ---------- */
+html.anim [data-read].is-split .rw {
+  color: color-mix(in srgb, currentColor 27%, transparent);
+  transition: color 0.4s ease;
+}
+html.anim [data-read].is-split .rw.is-lit { color: inherit; }
+
+/* ---------- the one marquee ---------- */
+html.anim [data-marquee].is-ready > * {
+  /* On a window wider than one copy of the strip, each copy stretches to fill it and spreads its
+     items out, so the loop never shows a gap at the right-hand edge. */
+  min-width: 100%;
+  justify-content: space-around;
+  animation: marquee var(--marquee-duration, 48s) linear infinite;
+}
+html.anim [data-marquee].is-ready:hover > *,
+html.anim [data-marquee].is-ready:focus-within > * { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+/* ---------- the plan's line: fills as you scroll, stops light up as you reach them ----------
+   --path-fill is measured along the drawn line, so the red meets each stop as that stop lights.
+   --path-progress (measured across the whole section) stands in if the script has not set it. */
+html.anim .path__line-fill { transform: scaleY(var(--path-fill, var(--path-progress, 0))); }
+html.anim .path__step:not(.is-reached) .path__node {
+  background: var(--bg);
+  color: var(--ink-3);
+  box-shadow: 0 0 0 6px var(--bg), inset 0 0 0 2px var(--line-2);
+  transform: translateX(-50%) scale(0.86);
+}
+
+/* ---------- hero ribbons fade in once the canvas is drawing ---------- */
+.hero__flag { opacity: 0; transition: opacity 1.4s ease; }
+.hero.has-flag .hero__flag { opacity: 1; }
+/* Until then, 40-sections.css puts still stripes in their place. With motion wanted, those stripes
+   hold back for a moment, so they do not flash on and off again just before the ribbons fade in.
+   If the ribbons never come, the stripes fade in after that moment and stay. */
+html.anim .hero:not(.has-flag)::before { animation: reveal-fade 0.6s 1.2s ease backwards; }
+
+/* ---------- a soft light that follows the pointer across a card ---------- */
+[data-spotlight] { --mx: 50%; --my: 50%; }
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(24rem circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 9%, transparent), transparent 66%);
+  transition: opacity var(--t-med) ease;
+}
+.on-panel[data-spotlight]::after {
+  background: radial-gradient(28rem circle at var(--mx) var(--my), rgb(255 255 255 / 0.1), transparent 66%);
+}
+@media (hover: hover) {
+  [data-spotlight]:hover::after { opacity: 1; }
+}
+
+/* ---------- page-to-page transitions, where the browser offers them ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: vt-out 0.2s ease both; }
+::view-transition-new(root) { animation: vt-in 0.36s var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- motion off ---------- */
+html.motion-off *, html.motion-off *::before, html.motion-off *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+}
+html.motion-off::view-transition-group(*),
+html.motion-off::view-transition-old(*),
+html.motion-off::view-transition-new(*) { animation: none !important; }
+html.motion-off .hero__mark { transform: none; }
+html.motion-off .stack.is-stackable .stack__card { transform: none; }
+
+/* ---------- on paper ----------
+   A printed page cannot be scrolled, so nothing on it may wait to be scrolled to, and nothing may
+   be caught part-way through its entrance. This block must stay below the entrance rules, which
+   it overrules. */
+@media print {
+  html.anim [data-reveal]:not(.is-in),
+  html.anim [data-stagger]:not(.is-in) > *,
+  html.anim [data-split]:not(.is-split) { opacity: 1; }
+  html.anim [data-split].is-split:not(.is-in) .w__i { transform: none; }
+  html.anim [data-reveal].is-in,
+  html.anim [data-stagger].is-in > *,
+  html.anim [data-split].is-split.is-in .w__i,
+  html.anim .hero:not(.has-flag)::before { animation: none; }
+  html.anim [data-read].is-split .rw { color: inherit; transition: none; }
+  html.anim .path__line-fill { transform: none; }
+}

@@ -1,0 +1,229 @@
+/* Preview cards, glossary cards, tooltips, one-time hints and the phone preview sheet.
+   The script (70-popups.js) builds these elements; this file is how they look.
+
+   Where they sit: the script gives each box a left and a top. A box is position: absolute, so
+   those are measured from the top of the page (or from the open dialog the box is inside) and the
+   box scrolls along with the page by itself. When the thing it points at is pinned to the window
+   (the header once it has stuck), the script adds is-fixed and measures from the window instead.
+   The script's footingOrigin() and the position rules here must agree.
+
+   The script also sets, on each box: data-placement ("top" or "bottom": which side of its target
+   it is on), --pop-x (how far along the box the notch sits) and --pop-gap (the space to the target). */
+
+/* ---------- preview card (links to pages, sections, outside documents; glossary words) ---------- */
+.pop {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: var(--z-pop);
+  width: min(21rem, calc(100% - 1.5rem));
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  /* a closed card is not in the way of the mouse, even while it fades out */
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.98);
+  transform-origin: var(--pop-x, 50%) 100%;
+  transition: opacity 0.16s ease, transform 0.24s var(--ease-out), visibility 0s linear 0.24s;
+}
+.pop[data-placement="bottom"] { transform: translateY(-6px) scale(0.98); transform-origin: var(--pop-x, 50%) 0; }
+.pop.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+.pop.is-fixed, .tip.is-fixed, .hint.is-fixed { position: fixed; }
+
+/* The notch: a small square turned on its corner, half tucked under the edge that faces the target. */
+.pop::before, .hint::before {
+  content: "";
+  position: absolute;
+  left: var(--pop-x, 50%);
+  width: 0.7rem; height: 0.7rem;
+  margin-left: -0.35rem;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.pop::before { border: inherit; border-radius: 0 0 3px 0; }
+.pop[data-placement="top"]::before { bottom: calc(-0.35rem - 1px); border-top-color: transparent; border-left-color: transparent; }
+.pop[data-placement="bottom"]::before { top: calc(-0.35rem - 1px); border-radius: 3px 0 0 0; border-bottom-color: transparent; border-right-color: transparent; }
+
+/* An unseen strip across the gap between a card or tooltip and its target, so the mouse can
+   travel from one to the other without the popup closing. */
+.pop::after, .tip::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  height: calc(var(--pop-gap, 10px) + 1px);
+}
+.pop[data-placement="bottom"]::after, .tip[data-placement="bottom"]::after { top: auto; bottom: 100%; }
+
+.pop__kind {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.4rem;
+  margin: 0 0 0.35rem;
+  font-size: var(--step--1);
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--accent-text);
+}
+.pop__kind .icon { width: 1rem; height: 1rem; }
+.pop__where { font-weight: 560; color: var(--ink-3); }
+.pop__where::before { content: "/"; margin-right: 0.4rem; color: var(--line-2); }
+.pop__title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.pop__sum { margin: 0; color: var(--ink-2); }
+.pop__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.65rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+.pop__meta .icon { width: 0.95rem; height: 0.95rem; }
+
+/* ---------- tooltip ---------- */
+.tip {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: var(--z-pop);
+  width: max-content;
+  max-width: min(17rem, calc(100% - 1.5rem));
+  padding: 0.38rem 0.7rem;
+  border-radius: var(--r-control);
+  background: var(--ink);
+  color: var(--bg);
+  /* a faint edge in the page's own colour: unseen on the page, but it keeps the box apart from a
+     panel as dark as itself (the footer, the sign-up panel) */
+  box-shadow: var(--shadow-1);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 32%, transparent), var(--shadow-1);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.2s var(--ease-out), visibility 0s linear 0.2s;
+}
+.tip[data-placement="bottom"] { transform: translateY(-4px); }
+.tip.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+
+/* ---------- one-time hint ---------- */
+.hint {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: var(--z-pop);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: max-content;
+  max-width: min(21rem, calc(100% - 1.5rem));
+  padding: 0.7rem 0.75rem 0.7rem 0.9rem;
+  border-radius: var(--r-control);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-pop);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 32%, transparent), var(--shadow-pop);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.3s var(--ease-out), visibility 0s linear 0.3s;
+}
+.hint[data-placement="bottom"] { transform: translateY(-8px); }
+.hint.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+.hint[data-placement="top"]::before { bottom: -0.3rem; }
+.hint[data-placement="bottom"]::before { top: -0.3rem; }
+.hint__icon { display: grid; flex: none; }
+.hint__icon .icon { width: 1.25rem; height: 1.25rem; }
+.hint__text { margin: 0; }
+.hint__close {
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--bg) 45%, transparent);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.hint__close:hover { background: color-mix(in srgb, var(--bg) 14%, transparent); }
+.hint__close:focus-visible { outline-color: var(--bg); }
+@media (pointer: coarse) { .hint__close { min-height: 2.75rem; } }
+
+/* The thing a hint points at gets a ring for as long as the hint is up. Links and words in a
+   sentence get a soft corner; a button keeps its own shape. Keyboard focus still shows the
+   ordinary focus ring, so the two are never confused. */
+.is-hinted { outline: 2px solid var(--accent); outline-offset: 4px; }
+a.is-hinted, .term.is-hinted { border-radius: 6px; }
+.is-hinted:focus-visible { outline-color: var(--focus); outline-offset: 3px; }
+
+/* ---------- phone preview sheet (a tap on an inline cross-reference) ---------- */
+.sheet {
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  overflow: hidden;
+  color: var(--ink);
+}
+.sheet::backdrop { background: var(--scrim); }
+.sheet__panel {
+  position: absolute;
+  inset: auto 0 0 0;
+  max-height: 80dvh;
+  padding: 1.5rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: break-word;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+.sheet[open] .sheet__panel { animation: sheet-in var(--t-med) var(--ease-out) both; }
+.sheet[open]::backdrop { animation: fade-in var(--t-med) ease both; }
+@media (min-width: 40rem) {
+  .sheet__panel { inset: auto auto 1rem 50%; width: min(30rem, calc(100% - 2rem)); border-radius: var(--r-card); translate: -50% 0; }
+}
+.sheet .pop__title { font-size: var(--step-2); }
+.sheet .pop__sum { font-size: 1rem; }
+.sheet__actions { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; margin-top: 1.25rem; }
+
+/* ---------- motion off ----------
+   With motion off (the visitor's system asks for less motion, or they pressed Pause Motion)
+   every popup is simply there or not there. The motion module has a wider rule for this; these
+   make sure it holds when this module runs without it. */
+html.motion-off .pop, html.motion-off .tip, html.motion-off .hint { transition: none; }
+html.motion-off .sheet[open] .sheet__panel, html.motion-off .sheet[open]::backdrop { animation: none; }

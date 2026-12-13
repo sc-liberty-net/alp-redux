@@ -1,0 +1,119 @@
+<section class="join" id="join" data-section data-title="Join The ALP" data-summary="The sign-up form in three short steps. In this concept it checks your entries and sends nothing.">
+  <div class="container">
+    <div class="join__panel on-panel" data-spotlight>
+      <div class="join__mark" aria-hidden="true">{{logo}}</div>
+
+      <div class="join__copy">
+        <h2 class="join__title" data-reveal>{{heading}}</h2>
+        <p class="join__lede" data-reveal>{{lede}}</p>
+        <ul class="join__points" data-stagger>
+          <li>{{icon_check}}<span>Three short steps.</span></li>
+          <li>{{icon_check}}<span>Choose how you want to help, from voting to running for office.</span></li>
+          <li>{{icon_check}}<span>Opt in to news and updates, or skip them.</span></li>
+        </ul>
+      </div>
+
+      <div class="join__form">
+        <form class="form" data-join novalidate aria-labelledby="join-form-title">
+          <div class="form__head">
+            <h3 class="form__title" id="join-form-title">Sign Up</h3>
+            <span class="tag tag--demo" tabindex="0" data-tip="This form checks your entries, then stops. Nothing is sent or stored.">Concept Demo</span>
+          </div>
+
+          <ol class="form__steps" aria-label="Form progress">
+            <li class="is-current" data-join-tab="1" aria-current="step"><span class="form__step-n" aria-hidden="true">1</span><span class="form__step-t">Who You Are</span></li>
+            <li data-join-tab="2"><span class="form__step-n" aria-hidden="true">2</span><span class="form__step-t">Where You Are</span></li>
+            <li data-join-tab="3"><span class="form__step-n" aria-hidden="true">3</span><span class="form__step-t">How You Will Help</span></li>
+          </ol>
+
+          <fieldset class="form__step is-current" data-join-step="1">
+            <legend class="form__legend">Who You Are</legend>
+            <div class="form__row">
+              <div class="field" data-field>
+                <label class="field__label" for="join-first">First Name</label>
+                <input class="field__input" id="join-first" name="first_name" type="text" autocomplete="given-name" required aria-describedby="join-first-error" data-msg="Enter your first name.">
+                <p class="field__error" id="join-first-error" data-error hidden></p>
+              </div>
+              <div class="field" data-field>
+                <label class="field__label" for="join-last">Last Name</label>
+                <input class="field__input" id="join-last" name="last_name" type="text" autocomplete="family-name" required aria-describedby="join-last-error" data-msg="Enter your last name.">
+                <p class="field__error" id="join-last-error" data-error hidden></p>
+              </div>
+            </div>
+            <div class="field" data-field>
+              <label class="field__label" for="join-email">Email</label>
+              <input class="field__input" id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="join-email-error" data-msg="Enter your email address." data-msg-format="That email address looks incomplete. Check for the @ and the ending.">
+              <p class="field__error" id="join-email-error" data-error hidden></p>
+            </div>
+            <label class="check">
+              <input class="check__input" type="checkbox" name="updates" value="yes">
+              <span class="check__box" aria-hidden="true">{{icon_check}}</span>
+              <span class="check__label">Sign Up For News &amp; Updates</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form__step" data-join-step="2" hidden>
+            <legend class="form__legend">Where You Are</legend>
+            <div class="field" data-field>
+              <label class="field__label" for="join-state">State</label>
+              <div class="field__select">
+                <select class="field__input" id="join-state" name="state" autocomplete="address-level1" required aria-describedby="join-state-error" data-msg="Choose your state.">
+                  <option value="">Select Your State</option>
+                  {{state_options}}
+                </select>
+                {{icon_caret_down}}
+              </div>
+              <p class="field__error" id="join-state-error" data-error hidden></p>
+            </div>
+            <div class="form__row">
+              <div class="field" data-field>
+                <label class="field__label" for="join-zip">ZIP Code</label>
+                <input class="field__input" id="join-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" required aria-describedby="join-zip-error" data-msg="Enter your ZIP code." data-msg-format="A ZIP code is 5 digits, like 37938.">
+                <p class="field__error" id="join-zip-error" data-error hidden></p>
+              </div>
+              <div class="field" data-field>
+                <label class="field__label" for="join-phone">Phone <span class="field__opt">Optional</span></label>
+                <input class="field__input" id="join-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="join-phone-error" data-msg-format="A phone number needs at least 10 digits.">
+                <p class="field__error" id="join-phone-error" data-error hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__step" data-join-step="3" hidden>
+            <legend class="form__legend">How You Will Help</legend>
+            <div class="field" data-field data-field-group>
+              <p class="field__hint" id="join-interests-hint">Check all that apply.</p>
+              <div class="chips chips--pick" role="group" aria-label="What you want to do with the ALP" aria-describedby="join-interests-hint join-interests-error" data-required-group="interests" data-msg="Pick at least one way to help.">
+                {{interest_chips}}
+              </div>
+              <p class="field__error" id="join-interests-error" data-error hidden></p>
+            </div>
+          </fieldset>
+
+          <div class="form__nav">
+            <button class="btn btn--quiet" type="button" data-join-back hidden>{{icon_arrow_left}}Back</button>
+            <button class="btn btn--accent" type="button" data-join-next>Continue{{icon_arrow}}</button>
+            <button class="btn btn--accent" type="submit" data-join-submit hidden>Join The ALP{{icon_arrow}}</button>
+          </div>
+          <p class="form__fine">Concept demo: nothing is sent. To sign up for real, use <a class="xref" data-ext="official-join">the official sign-up form</a>.</p>
+          <p class="visually-hidden" role="status" aria-live="polite" data-join-status></p>
+
+          <div class="form__done" data-join-done hidden tabindex="-1">
+            <span class="form__done-icon" aria-hidden="true">{{icon_check}}</span>
+            <h3 class="form__done-title">That Is How It Would Work</h3>
+            <p>This concept checked your entries and stopped. Nothing was sent or stored, so you are not signed up yet.</p>
+            <div class="form__done-actions">
+              <a class="btn btn--accent" data-ext="official-join" data-preview="off">Sign Up On The Official Site{{icon_arrow_up_right}}</a>
+              <button class="btn btn--quiet" type="button" data-join-reset>Start Over</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="join__nojs">
+          <p>The step-by-step form needs JavaScript. You can sign up on the party's own site instead.</p>
+          <a class="btn btn--accent" data-ext="official-join" data-preview="off">Use The Official Form{{icon_arrow_up_right}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

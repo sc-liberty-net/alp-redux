@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" class="no-js" data-page="whitepaper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The White Paper | American Liberty Party (Redesign Concept)</title>
+<meta name="description" content="A section-by-section digest of the six-page strategy paper behind the plan.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sc-liberty-net.github.io/alp-redux/whitepaper/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060e20" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="American Liberty Party (Redesign Concept)">
+<meta property="og:title" content="The White Paper | American Liberty Party (Redesign Concept)">
+<meta property="og:description" content="A section-by-section digest of the six-page strategy paper behind the plan.">
+<meta property="og:url" content="https://sc-liberty-net.github.io/alp-redux/whitepaper/">
+<meta property="og:image" content="https://sc-liberty-net.github.io/alp-redux/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/baskervville-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Runs before first paint: marks JavaScript as present, sets the theme, and arms motion.
+   "anim" hides things that will animate in; if the main script never starts, it is taken
+   back off so nothing stays hidden. */
+(function () {
+  var d = document.documentElement, t = null, m = null;
+  d.classList.remove('no-js');
+  d.classList.add('js');
+  try { t = localStorage.getItem('alp:theme'); m = localStorage.getItem('alp:motion'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  d.setAttribute('data-theme', t);
+  var calm = m === 'off' || (m !== 'on' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (calm) { d.classList.add('motion-off'); } else { d.classList.add('anim'); }
+  setTimeout(function () { if (!window.ALP_READY) { d.classList.remove('anim'); } }, 2500);
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css?v=7df0ceb815">
+<script src="../assets/site.js?v=7df0ceb815" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip To Content</a>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0"><symbol id="alp-mark" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" d="M60.53 183.14C53.92 152.02 61.71 119.58 81.73 94.85C101.75 70.13 131.87 55.76 163.68 55.76L320.38 55.76C334.71 55.76 348.93 58.27 362.4 63.17L430.88 88.1C471.26 102.79 492.08 147.44 477.39 187.83L447.42 270.17C444.48 249.29 433.2 230.5 416.16 218.09C399.12 205.69 377.77 200.72 357 204.35L281.42 217.52L373.06 221.68C385.45 222.24 397.35 226.67 407.1 234.34L304.16 271.81ZM282.26 99.37C286.75 125.24 305.81 146.16 331.15 153.03C338.59 155.05 346.54 153.13 352.23 147.93C357.93 142.73 360.56 134.98 359.22 127.39Z"/>
+  <path style="fill:var(--logo-accent, #C8102E)" d="M60.53 207.11L125.43 230.73C126.87 276.28 122.98 321.84 113.82 366.49L42.1 392.59C59.37 332.38 65.61 269.54 60.53 207.11Z"/>
+  <path fill="currentColor" d="M148.16 239L211.6 262.09C210.62 312.88 203.87 363.39 191.47 412.65L117.6 439.54C138.98 374.89 149.31 307.09 148.16 239Z"/>
+  <path style="fill:var(--logo-accent, #C8102E)" d="M233.93 270.22L296.45 292.97C293.21 348.99 283.73 404.47 268.19 458.39L192.51 485.94C217.71 416.7 231.69 343.87 233.93 270.22Z"/></symbol></svg>
+<p id="note-new-tab" hidden>Opens in a new tab.</p>
+
+<div class="ribbon" role="note" aria-label="About this site">
+  <p class="container ribbon__text"><strong>Unofficial Redesign Concept.</strong> The official site is <a href="https://americanlibertyparty.com/" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="official" data-preview="off">americanlibertyparty.com</a>.</p>
+</div>
+
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="brand" href="../" aria-label="American Liberty Party, home">
+      <svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#alp-mark"/></svg>
+      <span class="brand__name" aria-hidden="true">American Liberty Party</span>
+    </a>
+    <p class="where" aria-hidden="true"><span class="where__page">The White Paper</span><span class="where__section" data-crumb-current></span></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul><li><a href="../massie/">Recruit Massie!</a></li><li><a href="../principles/">Our Principles</a></li><li><a href="../theplan/">So What&#x27;s The Plan?</a></li></ul>
+    </nav>
+    <div class="site-header__tools">
+      <button class="trail-btn" type="button" data-trail-toggle aria-haspopup="dialog" aria-controls="trail" data-tip="Where You Are">
+        <svg class="trail-btn__ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <circle class="trail-btn__track" cx="18" cy="18" r="15.5"/>
+          <circle class="trail-btn__fill" cx="18" cy="18" r="15.5" pathLength="100" data-route-ring/>
+        </svg>
+        <span class="trail-btn__count" aria-hidden="true"><span data-route-visited>1</span>/5</span>
+        <span class="visually-hidden">Your Route: <span data-route-visited>1</span> Of 5 Pages Visited</span>
+      </button>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch To Dark Theme" data-tip="Switch Theme">
+        <span class="theme-btn__moon"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></span>
+        <span class="theme-btn__sun"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></span>
+      </button>
+      <a class="btn btn--accent btn--sm site-header__donate" href="https://secure.anedot.com/mises-pac/alp" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="donate">Donate</a>
+      <button class="icon-btn site-header__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Open Menu"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
+</header>
+
+
+
+<main id="main" tabindex="-1">
+<header class="page-head page-head--paper">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><span aria-current="page">The White Paper</span></li><li class="crumbs__live" aria-hidden="true"><span data-crumb-current></span></li></ol></nav>
+    <h1 class="page-title" data-split>The White Paper</h1>
+    <p class="paper-name" data-reveal data-reveal-delay="250">Building a Durable Third Lane for the America First, Liberty, MAHA, and Independent Coalition: A Strategic Proposal for 2028 and Beyond</p>
+    <div class="paper-meta" data-reveal data-reveal-delay="350">
+      <p class="paper-meta__note"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><span>This page sums up the paper section by section, in plain words. The full text is the PDF on the party's site.</span></p>
+      <a class="btn btn--ghost btn--sm" href="https://americanlibertyparty.com/wp-content/uploads/2026/10/alp-white-paper.pdf" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="whitepaper-pdf">Open The Full PDF<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<div class="container paper">
+  <aside class="paper__toc"><nav class="toc" aria-label="On this page" data-rail><h2 class="toc__title">On This Page</h2><ol><li><a href="#summary" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">Executive Summary</span></a></li><li><a href="#opportunity" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">The Political Opportunity</span></a></li><li><a href="#why-fail" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">Why Existing Efforts Fail</span></a></li><li><a href="#why-not-new" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">Why Not Build A New Party?</span></a></li><li><a href="#vehicle" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">The Libertarian Party Is The Vehicle</span></a></li><li><a href="#proposal" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">The Proposal</span></a></li><li><a href="#massie-opportunity" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">The Thomas Massie Opportunity</span></a></li><li><a href="#moment" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">Why This Moment Is Different</span></a></li><li><a href="#ask" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">The Ask</span></a></li><li><a href="#conclusion" data-rail-link><span class="toc__tick" aria-hidden="true"></span><span class="toc__label">Conclusion</span></a></li></ol></nav></aside>
+
+  <div class="paper__body">
+    <section class="paper__sec" id="summary" data-section data-title="Executive Summary" data-summary="The coalition that is realigning politics has no lasting institution. The answer: repurpose the Libertarian Party.">
+      <h2 class="paper__h" data-reveal>Executive Summary</h2>
+      <div class="paper__text" data-reveal>
+        <p>American politics is realigning, and the coalition behind the shift has no lasting institution of its own. The paper counts young voters, independents, libertarians, <button type="button" class="term" data-term="maha" data-titlecase="off">MAHA</button> activists, America First populists, anti-war conservatives, civil libertarians and Bitcoin users among it, and credits the group with tipping the 2024 election.</p>
+        <p>Its weakness is durability. Without a permanent organization, momentum fades when an election cycle ends. The paper argues the Republican old guard will not give up control, pointing to the campaign to unseat Thomas Massie, and that Robert F. Kennedy Jr.'s independent run showed what starting from nothing costs.</p>
+        <p>Its answer is to repurpose the Libertarian Party as the American Liberty Party, using that party's <span class="term-wrap"><button type="button" class="term" data-term="ballot-access" data-titlecase="off">ballot access</button>,</span> <button type="button" class="term" data-term="state-affiliate" data-titlecase="off">state affiliates</button> and legal standing as a shortcut, with the <button type="button" class="term" data-term="mises-caucus" data-titlecase="off">Mises Caucus</button> doing the work.</p>
+      </div>
+      <ul class="figures" data-stagger>
+        <li class="figure"><p class="figure__num">Under $2 Million</p><p class="figure__cap">What the paper expects the effort to cost.</p></li>
+        <li class="figure"><p class="figure__num">3,000 To 4,000</p><p class="figure__cap">Activists it says the effort needs.</p></li>
+      </ul>
+      
+    </section>
+
+    <section class="paper__sec" id="opportunity" data-section data-title="The Political Opportunity" data-summary="The coalition already exists and agrees on ten priorities. What it lacks is infrastructure.">
+      <h2 class="paper__h" data-reveal>The Political Opportunity</h2>
+      <div class="paper__text" data-reveal>
+        <p>The coalition already exists. It lacks infrastructure. Voters who once called themselves Republicans, Democrats, independents or libertarians now line up on a shared set of priorities:</p>
+      </div>
+      <ol class="priorities" data-stagger>
+        <li>Free Speech &amp; Opposition To Censorship</li>
+        <li>Ending Endless Wars</li>
+        <li>Fighting Corruption &amp; The Permanent Political Class</li>
+        <li>Election Integrity</li>
+        <li>Affordability &amp; Economic Opportunity</li>
+        <li>Medical Transparency &amp; Bodily Autonomy</li>
+        <li>Decentralization &amp; Individual Liberty</li>
+        <li>American Interests First</li>
+        <li>The Immigration Crisis</li>
+        <li>The Monetary System Under Central Banking</li>
+      </ol>
+      <div class="paper__text" data-reveal>
+        <p>The paper traces the realignment through the Ron Paul movement, Donald Trump's victories and Kennedy's independent campaign, and says independent media sped it up. What is missing is a vessel that carries the energy from one election cycle to the next.</p>
+        <p class="paper__see">Related: <a class="xref" href="../principles/#america-first" data-ref="principles#america-first">the party's three principles</a> and <a class="xref" href="../theplan/#issue-focused" data-ref="theplan#issue-focused">the issues at the core of the plan</a>.</p>
+      </div>
+      <aside class="backlinks" aria-label="Referenced from"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../#why" data-ref="home#why" data-backlink="off"><span class="backlinks__doc">Home</span>Why Now</a></li><li><a href="../principles/#america-first" data-ref="principles#america-first" data-backlink="off"><span class="backlinks__doc">Our Principles</span>America First</a></li><li><a href="../principles/#justice" data-ref="principles#justice" data-backlink="off"><span class="backlinks__doc">Our Principles</span>Justice</a></li><li><a href="../theplan/#issue-focused" data-ref="theplan#issue-focused" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>Issue-Focused</a></li></ul></aside>
+    </section>
+
+    <section class="paper__sec" id="why-fail" data-section data-title="Why Existing Efforts Fail" data-summary="Campaigns are temporary and parties are permanent. Each independent run builds nothing that lasts.">
+      <h2 class="paper__h" data-reveal>Why Existing Efforts Fail</h2>
+      <div class="paper__text" data-reveal>
+        <p>The same cycle keeps repeating:</p>
+      </div>
+      <ol class="cycle" data-stagger aria-label="The cycle">
+        <li>A Candidate Emerges</li>
+        <li>An Audience Forms</li>
+        <li>Momentum Builds</li>
+        <li>The Campaign Ends</li>
+        <li>Everything Disappears</li>
+      </ol>
+      <p class="cycle__loop" data-reveal><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg><span>Then the next candidate starts from nothing.</span></p>
+      <div class="paper__text" data-reveal>
+        <p>The reason is simple: campaigns are temporary, and parties are permanent. Kennedy's 2024 run had name recognition, money, press attention and a motivated base. It still had to pour time, legal work and money into getting on ballots, with poor results. Independent campaigns start handicapped and leave nothing standing after Election Day.</p>
+      </div>
+      <ul class="figures" data-stagger>
+        <li class="figure"><p class="figure__num">$15 To $25 Million</p><p class="figure__cap">The paper's estimate of what Kennedy's campaign spent chasing ballot access.</p></li>
+      </ul>
+      
+    </section>
+
+    <section class="paper__sec" id="why-not-new" data-section data-title="Why Not Build A New Party?" data-summary="Because it is the most expensive and least efficient path: nine things to build at once, in all fifty states.">
+      <h2 class="paper__h" data-reveal>Why Not Build A New Party?</h2>
+      <div class="paper__text" data-reveal>
+        <p>Because it is the most expensive and least efficient path there is. A new party has to build all of this at the same time:</p>
+      </div>
+      <ul class="tags" data-stagger>
+        <li>Ballot Access In All Fifty States</li>
+        <li>State Affiliates</li>
+        <li>Governance Structures</li>
+        <li>Membership Rolls</li>
+        <li>Activist Networks</li>
+        <li>Candidate Pipelines</li>
+        <li>Donor Infrastructure</li>
+        <li>Legal Continuity</li>
+        <li>Institutional Legitimacy</li>
+      </ul>
+      <div class="paper__text" data-reveal>
+        <p>Every election cycle would start from zero, against legal roadblocks and institutional resistance in every state and in Washington.</p>
+        <p class="paper__see">Related: <a class="xref" href="../theplan/#head-start" data-ref="theplan#head-start">the head start the plan relies on</a>.</p>
+      </div>
+      <aside class="backlinks" aria-label="Referenced from"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../theplan/#head-start" data-ref="theplan#head-start" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>The Operational Head-Start</a></li></ul></aside>
+    </section>
+
+    <section class="paper__sec" id="vehicle" data-section data-title="The Libertarian Party Is The Vehicle" data-summary="A weak party that owns valuable infrastructure: ballot lines, affiliates, conventions and decades of continuity.">
+      <h2 class="paper__h" data-reveal>The Libertarian Party Is The Vehicle</h2>
+      <div class="paper__text" data-reveal>
+        <p>The paper is blunt about the Libertarian Party. It describes fifty years as a debating society whose main achievement is a protest vote, with a cultural reputation out of step with the America First coalition.</p>
+        <p>But the party owns infrastructure that would cost a fortune to build new. The paper's image is a run-down mansion with good bones on prime land. What comes with it:</p>
+      </div>
+      <ul class="tags" data-stagger>
+        <li>Existing Ballot Access</li>
+        <li>State Affiliates</li>
+        <li>Convention Systems</li>
+        <li>Legal Entities</li>
+        <li>Membership Structures</li>
+        <li>Candidate Pipelines</li>
+        <li>Activist Networks</li>
+        <li>Decades Of Continuity</li>
+      </ul>
+      <aside class="backlinks" aria-label="Referenced from"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../theplan/#head-start" data-ref="theplan#head-start" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>The Operational Head-Start</a></li></ul></aside>
+    </section>
+
+    <section class="paper__sec" id="proposal" data-section data-title="The Proposal" data-summary="Use the Mises Caucus to turn the Libertarian Party into the American Liberty Party in time for 2028.">
+      <h2 class="paper__h" data-reveal>The Proposal: The American Liberty Party</h2>
+      <div class="paper__text" data-reveal>
+        <p>Use the Mises Caucus to lead a coordinated national and state effort that turns the Libertarian Party into the American Liberty Party in time for the 2028 cycle. The paper is clear that this is no symbolic rebrand. It is a full institutional rebuild that drops the old governing structure and the cultural baggage.</p>
+      </div>
+      <div class="split" data-stagger>
+        <div class="split__col">
+          <h3 class="split__h">Nationally</h3>
+          <ul class="ticks">
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Rebrand as the American Liberty Party</span></li>
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Adopt a new constitution and <button type="button" class="term" data-term="bylaws" data-titlecase="off">bylaws</button></span></li>
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Build a governing structure made for growth</span></li>
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Broaden the coalition beyond traditional libertarianism</span></li>
+          </ul>
+        </div>
+        <div class="split__col">
+          <h3 class="split__h">At The State Level</h3>
+          <ul class="ticks">
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Organize state-level takeovers</span></li>
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Elect <button type="button" class="term" data-term="delegate" data-titlecase="off">delegates</button> and new leadership</span></li>
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Preserve ballot access</span></li>
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Move state affiliates into the new structure</span></li>
+            <li><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>Build state infrastructure that lasts</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="paper__text" data-reveal>
+        <p class="paper__see">Related: <a class="xref" href="../theplan/#the-play" data-ref="theplan#the-play">The Play, the plan's third move</a>.</p>
+      </div>
+      <aside class="backlinks" aria-label="Referenced from"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../theplan/#the-play" data-ref="theplan#the-play" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>The Play</a></li></ul></aside>
+    </section>
+
+    <section class="paper__sec" id="massie-opportunity" data-section data-title="The Thomas Massie Opportunity" data-summary="Massie is the strategy's natural focal point, whether he runs with the party or as a Republican.">
+      <h2 class="paper__h" data-reveal>The Thomas Massie Opportunity</h2>
+      <div class="paper__text" data-reveal>
+        <p>The strategy has a natural focal point in Thomas Massie. The paper lists what he shares with the coalition: he is anti-war, anti-corruption, for free speech and decentralization, independent-minded, credible, and popular across ideological lines.</p>
+      </div>
+      <div class="split split--paths" data-stagger>
+        <div class="split__col">
+          <h3 class="split__h">If He Runs With The ALP</h3>
+          <p>The campaign and the party's transformation happen at the same time.</p>
+        </div>
+        <div class="split__col">
+          <h3 class="split__h">If He Runs As A Republican</h3>
+          <p>The project matters just as much. The party can use its ballot access, or hold it back, state by state to help him in the general election.</p>
+        </div>
+      </div>
+      <div class="paper__text" data-reveal>
+        <p>Either way, the paper expects a Massie campaign to produce millions of supporters who will need a base of operations after November 2028.</p>
+        <p class="paper__see">Related: <a class="xref" href="../massie/" data-ref="massie">the case for drafting Massie</a> and <a class="xref" href="../theplan/#leverage" data-ref="theplan#leverage">Strategic Leverage</a>.</p>
+      </div>
+      <aside class="backlinks" aria-label="Referenced from"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../theplan/#leverage" data-ref="theplan#leverage" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>Strategic Leverage</a></li><li><a href="../massie/#two-paths" data-ref="massie#two-paths" data-backlink="off"><span class="backlinks__doc">Recruit Massie!</span>Two Paths To 2028</a></li></ul></aside>
+    </section>
+
+    <section class="paper__sec" id="moment" data-section data-title="Why This Moment Is Different" data-summary="Three things earlier third-party efforts lacked: a coalition, independent media and existing infrastructure.">
+      <h2 class="paper__h" data-reveal>Why This Moment Is Different</h2>
+      <div class="paper__text" data-reveal>
+        <p>Earlier third-party efforts were missing three ingredients. The paper says all three are now in place.</p>
+      </div>
+      <ol class="three" data-stagger>
+        <li>
+          <h3 class="three__h">The New Coalition</h3>
+          <p>Nobody has to create a constituency. It already exists.</p>
+        </li>
+        <li>
+          <h3 class="three__h">Independent Media</h3>
+          <p>Nearly every voter can be reached without the traditional gatekeepers.</p>
+        </li>
+        <li>
+          <h3 class="three__h">Existing Infrastructure</h3>
+          <p>The Libertarian Party supplies the legal and organizational scaffolding, and the Mises Caucus is already organized to capture it.</p>
+        </li>
+      </ol>
+      
+    </section>
+
+    <section class="paper__sec" id="ask" data-section data-title="The Ask" data-summary="Arrive at the February 2028 convention with overwhelming support. That takes audiences, credibility and foot soldiers.">
+      <h2 class="paper__h" data-reveal>The Ask</h2>
+      <div class="paper__text" data-reveal>
+        <p>Arrive at the Libertarian National Convention in February 2028 with overwhelming support for the transformation. No single candidate, organization or media platform can do that alone. It takes people with audiences and credibility, and foot soldiers willing to do unglamorous work: organizing in the states, contesting conventions and building <button type="button" class="term" data-term="delegate" data-titlecase="off">delegate</button> slates.</p>
+        <p>The paper names the Mises Caucus as the instrument. In 2022 it mobilized about 3,000 activists on a shoestring budget and took control of the party, falling just short of the supermajority needed to transform it for good.</p>
+      </div>
+      <ul class="figures figures--three" data-stagger>
+        <li class="figure"><p class="figure__num">About 3,000</p><p class="figure__cap">Activists the caucus mobilized in 2022.</p></li>
+        <li class="figure"><p class="figure__num">February 2028</p><p class="figure__cap">The next Libertarian National Convention.</p></li>
+        <li class="figure"><p class="figure__num">Summer 2026</p><p class="figure__cap">When the paper says the work has to begin.</p></li>
+      </ul>
+      <div class="paper__text" data-reveal>
+        <p class="paper__see">Related: <a class="xref" href="../theplan/#the-play" data-ref="theplan#the-play">how the convention vote works</a> and <a class="xref" href="../#join" data-ref="home#join">the sign-up form</a>.</p>
+      </div>
+      <aside class="backlinks" aria-label="Referenced from"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../theplan/#the-play" data-ref="theplan#the-play" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>The Play</a></li></ul></aside>
+    </section>
+
+    <section class="paper__sec" id="conclusion" data-section data-title="Conclusion" data-summary="The paper closes with urgency: stop debating and act, to revive and complete the American Revolution.">
+      <h2 class="paper__h" data-reveal>Conclusion</h2>
+      <div class="paper__text" data-reveal>
+        <p>The paper closes on urgency. The hour is late, it says, and the time for complaining, theorizing and debating is over.</p>
+      </div>
+      <figure class="pull" data-reveal>
+        <span class="pull__mark" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z"/></svg></span>
+        <blockquote><p>It's time to revive and complete the American Revolution.</p></blockquote>
+        <figcaption>The white paper's closing line</figcaption>
+      </figure>
+      <p class="paper__end" data-reveal><a class="btn btn--accent" href="https://americanlibertyparty.com/wp-content/uploads/2026/10/alp-white-paper.pdf" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="whitepaper-pdf">Open The Full PDF<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a></p>
+      
+    </section>
+  </div>
+</div>
+
+<section class="route" aria-labelledby="route-title" data-route><div class="container route__grid"><div class="route__head"><h2 class="route__title" id="route-title">Your Route Through The Site</h2><p class="route__count"><span data-route-visited>1</span> of 5 pages visited</p></div><ol class="route__track" style="--stops:5;--here:3"><li class="route__stop is-before" data-route-stop="home"><a href="../" data-ref="home" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Home</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="principles"><a href="../principles/" data-ref="principles" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Principles</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="theplan"><a href="../theplan/" data-ref="theplan" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">The Plan</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-current" data-route-stop="whitepaper"><a href="../whitepaper/" data-ref="whitepaper" data-backlink="off" aria-current="page"><span class="route__dot" aria-hidden="true"></span><span class="route__name">White Paper</span><span class="route__state" data-route-state>You Are Here</span></a></li><li class="route__stop is-after" data-route-stop="massie"><a href="../massie/" data-ref="massie" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Massie</span><span class="route__state" data-route-state></span></a></li></ol><a class="route__next" href="../massie/" data-preview="off"><span class="route__next-label">Next Stop</span><span class="route__next-title">Recruit Massie!</span><span class="route__next-sum">Why the coalition wants the Kentucky congressman to run for president.</span><span class="route__next-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></a></div></section>
+</main>
+
+<footer class="site-footer on-panel">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand brand--lg" href="../" aria-label="American Liberty Party, home">
+        <svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#alp-mark"/></svg>
+        <span class="brand__name" aria-hidden="true">American Liberty Party</span>
+      </a>
+      <p class="site-footer__tag">America First. Freedom. Justice.</p>
+    </div>
+    <nav class="site-footer__col" aria-labelledby="footer-site">
+      <h2 class="site-footer__h" id="footer-site">The Site</h2>
+      <ul class="site-footer__links"><li><a href="../">Home</a></li><li><a href="../principles/">Our Principles</a></li><li><a href="../theplan/">So What&#x27;s The Plan?</a></li><li><a href="../whitepaper/">The White Paper</a></li><li><a href="../massie/">Recruit Massie!</a></li></ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Connect</h2>
+      <ul class="social"><li><a href="https://x.com/ALPNational" target="_blank" rel="noopener" data-tip="@ALPNational on X"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg><span class="visually-hidden">X (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/alpnational" target="_blank" rel="noopener" data-tip="@alpnational on Instagram"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span class="visually-hidden">Instagram (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/alpnational" target="_blank" rel="noopener" data-tip="ALP National on Facebook"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"/></svg><span class="visually-hidden">Facebook (opens in a new tab)</span></a></li></ul>
+      <p><a class="btn btn--accent btn--sm" href="https://secure.anedot.com/mises-pac/alp" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="donate">Donate</a></p>
+    </div>
+    <div class="site-footer__col site-footer__concept">
+      <h2 class="site-footer__h">About This Concept</h2>
+      <p>This is an unofficial redesign concept of <a href="https://americanlibertyparty.com/" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="official">americanlibertyparty.com</a>. It collects no data, takes no money and tracks nothing. Sign-ups and donations happen on the party's own pages.</p>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>On the official site: Mises Caucus · Paid for by Mises PAC. 7450 Maynardville Pike, Unit 70873, Knoxville, TN 37938-9998.</p>
+    <p>Type: Baskervville and Archivo, SIL Open Font License. Icons: Phosphor, MIT License.</p>
+    <p class="site-footer__motion"><button class="text-btn" type="button" data-motion-toggle aria-pressed="false"><span class="motion-btn__pause"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><span class="motion-btn__play"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span data-motion-label>Pause Motion</span></button></p>
+  </div>
+</footer>
+
+<dialog class="trail" id="trail" data-trail aria-labelledby="trail-title"><div class="trail__panel"><header class="trail__head"><h2 class="trail__title" id="trail-title">Where You Are</h2><button class="icon-btn" type="button" data-trail-close aria-label="Close"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></header><div class="trail__group"><h3 class="trail__h">Your Route <span class="trail__count"><span data-route-visited>1</span>/5</span></h3><ol class="trail__route"><li class="trail__stop is-before" data-route-stop="home"><a href="../" data-ref="home" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Home</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="principles"><a href="../principles/" data-ref="principles" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Principles</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="theplan"><a href="../theplan/" data-ref="theplan" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">The Plan</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-current" data-route-stop="whitepaper"><a href="../whitepaper/" data-ref="whitepaper" data-backlink="off" aria-current="page"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">White Paper</span><span class="trail__state" data-route-state>You Are Here</span></a></li><li class="trail__stop is-after" data-route-stop="massie"><a href="../massie/" data-ref="massie" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Massie</span><span class="trail__state" data-route-state></span></a></li></ol></div><div class="trail__group"><h3 class="trail__h">On This Page</h3><ol class="trail__sections" data-rail><li><a href="#summary" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Executive Summary</span></a></li><li><a href="#opportunity" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Political Opportunity</span></a></li><li><a href="#why-fail" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Why Existing Efforts Fail</span></a></li><li><a href="#why-not-new" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Why Not Build A New Party?</span></a></li><li><a href="#vehicle" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Libertarian Party Is The Vehicle</span></a></li><li><a href="#proposal" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Proposal</span></a></li><li><a href="#massie-opportunity" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Thomas Massie Opportunity</span></a></li><li><a href="#moment" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Why This Moment Is Different</span></a></li><li><a href="#ask" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Ask</span></a></li><li><a href="#conclusion" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Conclusion</span></a></li></ol></div><button class="trail__reset" type="button" data-route-reset>Clear Visited Pages</button></div></dialog>
+
+<dialog class="menu" id="menu" data-menu aria-labelledby="menu-title">
+  <div class="menu__panel">
+    <header class="menu__head">
+      <h2 class="menu__title" id="menu-title">Menu</h2>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch To Dark Theme">
+        <span class="theme-btn__moon"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></span>
+        <span class="theme-btn__sun"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></span>
+      </button>
+      <button class="icon-btn" type="button" data-menu-close aria-label="Close Menu"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+    </header>
+    <nav aria-label="All pages">
+      <ul class="menu__list"><li><a href="../"><span class="menu__label">Home</span><span class="menu__sum">Why the party exists, what it stands for and how to join.</span></a></li><li><a href="../principles/"><span class="menu__label">Our Principles</span><span class="menu__sum">The three commitments the party is built on: America First, Freedom and Justice.</span></a></li><li><a href="../theplan/"><span class="menu__label">So What&#x27;s The Plan?</span><span class="menu__sum">Four moves to turn an existing party into a lasting home for the coalition by 2028.</span></a></li><li><a href="../whitepaper/" aria-current="page"><span class="menu__label">The White Paper</span><span class="menu__sum">A section-by-section digest of the six-page strategy paper behind the plan.</span></a></li><li><a href="../massie/"><span class="menu__label">Recruit Massie!</span><span class="menu__sum">Why the coalition wants the Kentucky congressman to run for president.</span></a></li></ul>
+    </nav>
+    <div class="menu__actions">
+      <a class="btn btn--accent" href="../#join" data-menu-dismiss>Join The ALP</a>
+      <a class="btn btn--ghost" href="https://secure.anedot.com/mises-pac/alp" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="donate" data-preview="off">Donate <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a>
+    </div>
+  </div>
+</dialog>
+
+<button class="pill" type="button" data-pill data-trail-toggle aria-haspopup="dialog" aria-controls="trail" hidden>
+  <span class="pill__dot" aria-hidden="true"></span>
+  <span class="pill__text">
+    <span class="pill__page">The White Paper</span>
+    <span class="pill__section" data-pill-section></span>
+  </span>
+  <span class="pill__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg></span>
+  <span class="visually-hidden">Open your route and this page's sections</span>
+</button>
+</body>
+</html>

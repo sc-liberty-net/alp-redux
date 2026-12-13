@@ -1,0 +1,160 @@
+{
+  "name": "American Liberty Party",
+  "base_url": "https://sc-liberty-net.github.io/alp-redux/",
+  "base_path": "/alp-redux/",
+  "official_url": "https://americanlibertyparty.com/",
+  "official_host": "americanlibertyparty.com",
+  "donate_url": "https://secure.anedot.com/mises-pac/alp",
+  "email": "",
+  "disclaimer": "Mises Caucus · Paid for by Mises PAC",
+  "address": "7450 Maynardville Pike, Unit 70873, Knoxville, TN 37938-9998",
+  "social": [
+    { "name": "X", "icon": "x", "url": "https://x.com/ALPNational", "tip": "@ALPNational on X" },
+    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/alpnational", "tip": "@alpnational on Instagram" },
+    { "name": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/alpnational", "tip": "ALP National on Facebook" }
+  ],
+  "nav_order": ["massie", "principles", "theplan"],
+  "route_order": ["home", "principles", "theplan", "whitepaper", "massie"],
+  "pages": [
+    {
+      "id": "home", "slug": "", "file": "index.html", "has_join": true,
+      "label": "Home", "route": "Home", "nav": "Home",
+      "title": "The New Home For The America First Movement",
+      "summary": "Why the party exists, what it stands for and how to join."
+    },
+    {
+      "id": "principles", "slug": "principles/", "file": "principles.html", "has_join": true,
+      "label": "Our Principles", "route": "Principles", "nav": "Our Principles",
+      "title": "Our Core Principles",
+      "summary": "The three commitments the party is built on: America First, Freedom and Justice."
+    },
+    {
+      "id": "theplan", "slug": "theplan/", "file": "theplan.html",
+      "label": "So What's The Plan?", "route": "The Plan", "nav": "So What's The Plan?",
+      "title": "The Path To Victory",
+      "summary": "Four moves to turn an existing party into a lasting home for the coalition by 2028."
+    },
+    {
+      "id": "whitepaper", "slug": "whitepaper/", "file": "whitepaper.html", "inline_toc": true,
+      "label": "The White Paper", "route": "White Paper", "nav": "The White Paper",
+      "title": "The White Paper",
+      "summary": "A section-by-section digest of the six-page strategy paper behind the plan."
+    },
+    {
+      "id": "massie", "slug": "massie/", "file": "massie.html", "has_join": true,
+      "label": "Recruit Massie!", "route": "Massie", "nav": "Recruit Massie!",
+      "title": "Draft Thomas Massie For President",
+      "summary": "Why the coalition wants the Kentucky congressman to run for president."
+    },
+    {
+      "id": "notfound", "slug": "", "file": "404.html",
+      "label": "Page Not Found", "route": "Not Found", "nav": "Not Found",
+      "title": "Page Not Found",
+      "summary": "That page is not on the route."
+    }
+  ],
+  "external": {
+    "official": {
+      "title": "americanlibertyparty.com",
+      "url": "https://americanlibertyparty.com/",
+      "meta": "The official site, opens in a new tab",
+      "summary": "The party's own website. This page is an unofficial redesign concept of it."
+    },
+    "official-join": {
+      "title": "The Official Sign-Up Form",
+      "url": "https://americanlibertyparty.com/",
+      "meta": "On americanlibertyparty.com, opens in a new tab",
+      "summary": "The live form on the party's own site. Sign-ups made there reach the party."
+    },
+    "donate": {
+      "title": "Donate",
+      "url": "https://secure.anedot.com/mises-pac/alp",
+      "meta": "Anedot, opens in a new tab",
+      "summary": "The party's own donation page, hosted by Anedot. This concept handles no money."
+    },
+    "whitepaper-pdf": {
+      "title": "The White Paper (PDF)",
+      "url": "https://americanlibertyparty.com/wp-content/uploads/2026/10/alp-white-paper.pdf",
+      "meta": "PDF, 6 pages, on americanlibertyparty.com",
+      "summary": "The full text: Building a Durable Third Lane for the America First, Liberty, MAHA, and Independent Coalition."
+    },
+    "x-draft": {
+      "title": "The Draft Massie Post",
+      "url": "https://x.com/ALPNational/status/2117757317576003848",
+      "meta": "Video post on X, Nov 3, 2026",
+      "summary": "The party asks who else wants to draft Rep. Thomas Massie."
+    },
+    "x-baker": {
+      "title": "Josiah Baker On Real America's Voice",
+      "url": "https://x.com/ALPNational/status/2109710409108484098",
+      "meta": "Video post on X, Oct 12, 2026",
+      "summary": "Baker tells Eric Bolling how the ALP got its start and who the coalition is."
+    },
+    "x-kent": {
+      "title": "Joe Kent Takes A Question",
+      "url": "https://x.com/ALPNational/status/2109709373136355789",
+      "meta": "Video post on X, Oct 12, 2026",
+      "summary": "A clip of Joe Kent asked for an update on earlier conversations."
+    },
+    "email": {
+      "title": "Contact The Party",
+      "url": "https://americanlibertyparty.com/",
+      "meta": "On americanlibertyparty.com, opens in a new tab",
+      "summary": "The party lists its contact address on its own site."
+    }
+  },
+  "glossary": {
+    "ballot-access": {
+      "term": "Ballot Access",
+      "def": "The rules a party or candidate must meet to be printed on a state's ballot: petition signatures, vote thresholds, filing deadlines. Every state sets its own."
+    },
+    "bylaws": {
+      "term": "Bylaws",
+      "def": "A party's internal rulebook: who governs it, how officers and delegates are chosen, and how the rules themselves get changed."
+    },
+    "two-thirds": {
+      "term": "Two-Thirds Vote",
+      "def": "A supermajority: two of every three delegates voting. The plan relies on one to change the Libertarian Party's bylaws and name at a national convention."
+    },
+    "mises-caucus": {
+      "term": "Mises Caucus",
+      "def": "An organized caucus inside the Libertarian Party, named for the economist Ludwig von Mises. Its slate won the party's national leadership in 2022."
+    },
+    "parliamentarian": {
+      "term": "Parliamentarian",
+      "def": "An expert in rules of order who advises a body on how to run its meetings and votes correctly."
+    },
+    "prime-act": {
+      "term": "PRIME Act",
+      "def": "The Processing Revival and Intrastate Meat Exemption Act, a Massie bill that would let states allow custom-slaughtered meat to be sold within the state."
+    },
+    "maha": {
+      "term": "MAHA",
+      "def": "Make America Healthy Again, the health-freedom movement associated with Robert F. Kennedy Jr."
+    },
+    "second-amendment": {
+      "term": "Second Amendment",
+      "def": "The part of the Bill of Rights that protects the right of the people to keep and bear arms. Often shortened to 2A."
+    },
+    "kingmaker": {
+      "term": "Kingmaker Strategy",
+      "def": "Using a ballot line and endorsements to tip close races, in exchange for concessions from the candidate who benefits."
+    },
+    "delegate": {
+      "term": "Delegate",
+      "def": "A member chosen through a state party to vote at the national convention, where officers are elected and bylaws are changed."
+    },
+    "state-affiliate": {
+      "term": "State Affiliate",
+      "def": "A state-level party organization recognized by the national party. Affiliates hold the ballot lines and send delegates to the national convention."
+    },
+    "third-lane": {
+      "term": "Third Lane",
+      "def": "The white paper's phrase for a durable political home outside the two major parties."
+    },
+    "uniparty": {
+      "term": "Uniparty",
+      "def": "The party's word for the two major parties acting as one establishment."
+    }
+  }
+}
