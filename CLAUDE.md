@@ -37,6 +37,9 @@ check, the browser tests in Chrome and Firefox, the layout audits and the label-
 | `tools/brand.py` | Tab icons, phone home-screen icon and link-share card from the logo |
 | `tools/icons.py` | Copy icons out of the Phosphor set (never draw icon paths by hand) |
 | `tools/photos.py` | Crop the source photos and write the 800 and 1600 px WebP copies in `assets/photos/` (credits in its table and the footer) |
+| `tools/commons.py` | Search Wikimedia Commons and read each file's licence and author, one request every 5 s (source photos are kept in `../photo-sources/commons/`, outside the repo) |
+| `tools/contact_sheet.py` | Numbered contact sheet of photo folders, for choosing pictures |
+| `tools/split_shot.py` | Cut a tall full-page screenshot into viewable slices |
 | `tools/logosheet.py` | Render a logo drawing at every size and colourway on one sheet |
 | `tests/run.py` | Run every `tests/test_*.py` in Chrome and Firefox |
 
