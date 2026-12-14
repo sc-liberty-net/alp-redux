@@ -18,3 +18,4 @@ or delete a line to make the check pass.
 - 2026-12-14 Photos blend into the backgrounds of the sections they belong to, including the 2022 Reno convention, and take part in the hover and scroll motion.  check: ph--reveal  in: docs/index.html
 - 2026-12-14 The logo is the gold phoenix mark (alp-mark-gold).  check: #EBBD50  in: docs/index.html
 - 2026-12-14 Every photo is credited in the footer.  check: Calvin Lu  in: docs/index.html
+- 2026-12-14 Each item in The Record on the Massie page links its sources, and the Epstein line says he co-led the push.  check: co-led the bipartisan push  in: docs/massie/index.html
