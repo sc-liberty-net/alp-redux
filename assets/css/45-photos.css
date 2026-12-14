@@ -1,0 +1,150 @@
+/* Photographs blended into sections.
+
+   Markup: {{include photo name="" mode="" vars="" sizes="" load=""}} placed first inside an element
+   marked .has-ph (or one that is already positioned and isolated). The photo is a layer behind the
+   content: it ignores the pointer and screen readers skip it, because here photos set the mood and
+   carry no information the words do not.
+
+   Modes (combine with spaces):
+     ph--wash    a grey photo pressed into the page: multiply on light, luminosity on dark
+     ph--duo     on navy panels: the photo takes the colour of whatever is under it, a two-tone print
+     ph--reveal  waits behind a card and shows through the spotlight under the pointer or on focus
+     ph--hero    the home hero: full colour on the right, fading out under the headline
+     ph--drift   a slow scroll-linked drift (a CSS scroll timeline, so no script listens to scrolling;
+                 it runs only while html.anim is set, so Pause Motion and reduced motion stop it)
+   Per use, through vars="": --ph-pos (which part of the photo stays in frame), --ph-o (strength),
+   --ph-mask (the fade). */
+
+:root {
+  --ph-wash-blend: multiply;
+  --ph-wash-o: 0.16;
+  --ph-wash-filter: grayscale(1) contrast(1.12) brightness(1.04);
+  --ph-duo-o: 0.42;
+}
+
+/* @dark */
+@media screen {
+:root[data-theme="dark"] {
+  --ph-wash-blend: luminosity;
+  --ph-wash-o: 0.2;
+  --ph-wash-filter: grayscale(1) contrast(1.08);
+}
+}
+/* @enddark */
+
+:where(.has-ph) { position: relative; isolation: isolate; }
+
+.ph {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask-image: var(--ph-mask, none);
+  mask-image: var(--ph-mask, none);
+}
+.ph__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--ph-pos, 50% 50%);
+}
+
+/* ---------- wash ---------- */
+.ph--wash { opacity: var(--ph-o, var(--ph-wash-o)); mix-blend-mode: var(--ph-wash-blend); }
+.ph--wash .ph__img { filter: var(--ph-wash-filter); }
+
+/* ---------- duo (navy panels) ---------- */
+.ph--duo { opacity: var(--ph-o, var(--ph-duo-o)); mix-blend-mode: luminosity; }
+.ph--duo .ph__img { filter: grayscale(1) contrast(1.22) brightness(1.06); }
+
+/* ---------- reveal (cards) ---------- */
+.ph--reveal {
+  opacity: 0;
+  mix-blend-mode: var(--ph-wash-blend);
+  -webkit-mask-image: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), #000 15%, transparent 72%);
+  mask-image: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), #000 15%, transparent 72%);
+  transition: opacity var(--t-slow) var(--ease-out);
+}
+.ph--reveal .ph__img {
+  filter: var(--ph-wash-filter);
+  transform: scale(1.08);
+  transition: transform 1.2s var(--ease-out);
+}
+.on-panel .ph--reveal { mix-blend-mode: luminosity; }
+@media (hover: hover) {
+  :hover > .ph--reveal { opacity: var(--ph-o, 0.34); }
+  :hover > .ph--reveal .ph__img { transform: scale(1); }
+}
+:focus-within > .ph--reveal { opacity: var(--ph-o, 0.34); }
+:focus-within > .ph--reveal .ph__img { transform: scale(1); }
+/* A touch screen has no pointer to follow: the photo stays faintly in place instead. */
+@media (hover: none) {
+  .ph--reveal { opacity: calc(var(--ph-o, 0.34) * 0.45); -webkit-mask-image: none; mask-image: none; }
+  .ph--reveal .ph__img { transform: none; }
+}
+
+/* ---------- hero ---------- */
+/* Beside the headline, never under it: a navy panel the photo is printed into, so the gold mark
+   in front of it reads clearly. The left edge and the foot fade into the page. */
+.ph--hero {
+  left: max(62%, 50% + 15rem);
+  background: var(--panel-bg);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%), linear-gradient(180deg, transparent, #000 16%, #000 78%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 24%), linear-gradient(180deg, transparent, #000 16%, #000 78%, transparent);
+  mask-composite: intersect;
+}
+.ph--hero .ph__img { opacity: var(--ph-o, 0.7); mix-blend-mode: luminosity; filter: contrast(1.12); }
+@media (max-width: 61.99rem) {
+  /* On a phone the headline sits on the photo, so the photo turns into a grey wash behind it. */
+  .ph--hero {
+    left: 0;
+    background: none;
+    opacity: 0.2;
+    mix-blend-mode: var(--ph-wash-blend);
+    -webkit-mask-image: linear-gradient(0deg, transparent, #000 55%);
+    mask-image: linear-gradient(0deg, transparent, #000 55%);
+  }
+  .ph--hero .ph__img { opacity: 1; mix-blend-mode: normal; filter: var(--ph-wash-filter); }
+}
+
+/* ---------- drift ---------- */
+@keyframes ph-drift {
+  from { transform: translate3d(0, -6%, 0) scale(1.14); }
+  to   { transform: translate3d(0, 6%, 0) scale(1.14); }
+}
+@supports (animation-timeline: view()) {
+  html.anim .ph--drift .ph__img {
+    animation: ph-drift linear both;
+    animation-timeline: view();
+  }
+}
+
+/* ---------- where photos sit ---------- */
+.figure.has-ph { overflow: hidden; }
+/* The poster portrait is printed on navy and sits over the flag stripes, so the stripes run behind
+   his head rather than across his face, and show again where the photo fades out. */
+.draft__poster .ph {
+  opacity: 1;
+  mix-blend-mode: normal;
+  background: var(--panel-bg);
+  -webkit-mask-image: radial-gradient(62% 52% at 50% 30%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(62% 52% at 50% 30%, #000 45%, transparent 100%);
+}
+.draft__poster .ph .ph__img { opacity: 0.85; mix-blend-mode: luminosity; }
+.page-head.has-ph, .paper__sec.has-ph { overflow: clip; }
+/* Page heads end in the page colour, never on a hard photo edge. */
+.page-head > .ph {
+  -webkit-mask-image: var(--ph-mask, linear-gradient(#000, #000)), linear-gradient(180deg, #000 55%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--ph-mask, linear-gradient(#000, #000)), linear-gradient(180deg, #000 55%, transparent);
+  mask-composite: intersect;
+}
+
+@media print {
+  .ph { display: none; }
+}

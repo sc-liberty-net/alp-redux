@@ -1,4 +1,5 @@
 <section class="hero" aria-labelledby="hero-title">
+  {{include photo name="liberty-torch" mode="ph--hero ph--drift" vars="--ph-pos:46% 40%" sizes="(min-width: 62rem) 66vw, 100vw" load="eager"}}
   <canvas class="hero__flag" data-flag aria-hidden="true"></canvas>
   <div class="container hero__grid">
     <div class="hero__copy">
@@ -35,7 +36,8 @@
   </div>
 </section>
 
-<section class="statement" id="why" data-section data-title="Why Now" data-summary="Promises of change went unkept, whoever held power. That is why the party is being built.">
+<section class="statement has-ph" id="why" data-section data-title="Why Now" data-summary="Promises of change went unkept, whoever held power. That is why the party is being built.">
+  {{include photo name="capitol" mode="ph--wash ph--drift" vars="--ph-pos:50% 35%;--ph-mask:radial-gradient(60% 75% at 72% 45%,#000 25%,transparent 80%)" sizes="100vw" load="lazy"}}
   <div class="container statement__grid">
     <h2 class="statement__label" data-reveal>Why Now</h2>
     <p class="statement__text" data-read>Americans were promised an economy that rewards work, an end to reckless wars and a government that answers to its citizens. Whoever holds power, costs keep rising and the debt keeps growing. Americans have not given up on liberty or the American Dream. Their institutions failed them. <strong>That is why we are building the American Liberty Party.</strong></p>
@@ -48,16 +50,19 @@
     <h2 class="section-title" data-reveal>What We Stand For</h2>
     <ol class="trio__list" data-stagger>
       <li class="trio__row" data-spotlight data-preview-anchor>
+        {{include photo name="flag-dark" mode="ph--reveal" vars="--ph-pos:30% 40%" sizes="100vw" load="lazy"}}
         <h3 class="trio__word"><a class="stretched" data-ref="principles#america-first" data-preview="off" data-backlink="off">America First.</a></h3>
         <p class="trio__line">Government owes its first duty to its own people: their rights, their security, their sovereignty.</p>
         <span class="trio__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
       <li class="trio__row" data-spotlight data-preview-anchor>
+        {{include photo name="liberty-torch" mode="ph--reveal" vars="--ph-pos:40% 45%" sizes="100vw" load="lazy"}}
         <h3 class="trio__word"><a class="stretched" data-ref="principles#freedom" data-preview="off" data-backlink="off">Freedom.</a></h3>
         <p class="trio__line">A birthright, not a privilege. Speak, believe, build and live as you choose, and respect the same in others.</p>
         <span class="trio__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
       <li class="trio__row" data-spotlight data-preview-anchor>
+        {{include photo name="we-the-people" mode="ph--reveal" vars="--ph-pos:35% 50%" sizes="100vw" load="lazy"}}
         <h3 class="trio__word"><a class="stretched" data-ref="principles#justice" data-preview="off" data-backlink="off">Justice.</a></h3>
         <p class="trio__line">One standard under the law, from the street corner to the boardroom to the halls of government.</p>
         <span class="trio__go" aria-hidden="true">{{icon_arrow}}</span>
@@ -74,12 +79,14 @@
     </div>
     <ol class="bento" data-stagger>
       <li class="bento__cell bento__cell--a" data-spotlight data-preview-anchor>
+        {{include photo name="reno-2022" mode="ph--wash" vars="--ph-pos:50% 30%;--ph-o:0.2;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="bento__n" aria-hidden="true">1</span>
         <h3 class="bento__title"><a class="stretched" data-ref="theplan#head-start" data-preview="off" data-backlink="off">The Operational Head-Start</a></h3>
         <p class="bento__text">In 2022 the Mises Caucus won every leadership post in the Libertarian Party. It has kept its organization, money, training and command of the rules.</p>
         <span class="bento__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
       <li class="bento__cell bento__cell--b" data-spotlight data-preview-anchor>
+        {{include photo name="flag-wave" mode="ph--reveal" vars="--ph-pos:60% 50%" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="bento__n" aria-hidden="true">2</span>
         <h3 class="bento__title"><a class="stretched" data-ref="theplan#issue-focused" data-preview="off" data-backlink="off">Issue-Focused</a></h3>
         <p class="bento__text">Built on what the 2024 coalition was promised.</p>
@@ -92,6 +99,7 @@
         <span class="bento__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
       <li class="bento__cell bento__cell--c on-panel" data-spotlight data-preview-anchor>
+        {{include photo name="reno-venue" mode="ph--duo" vars="--ph-pos:55% 50%;--ph-o:0.4;--ph-mask:linear-gradient(0deg,#000 15%,transparent 80%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="bento__n" aria-hidden="true">3</span>
         <h3 class="bento__title"><a class="stretched" data-ref="theplan#the-play" data-preview="off" data-backlink="off">The Play</a></h3>
         <p class="bento__text">Take over the Libertarian Party, then rename and rebuild it at its 2028 convention in El Paso.</p>
@@ -115,6 +123,7 @@
   <div class="container draft__grid">
     <div class="draft__poster on-panel" aria-hidden="true" data-reveal="scale">
       <span class="draft__stripes"><i></i><i></i><i></i><i></i><i></i></span>
+      {{include photo name="massie" mode="ph--duo" vars="--ph-pos:50% 12%;--ph-o:0.9;--ph-mask:linear-gradient(180deg,#000 40%,transparent 78%)" sizes="(min-width: 56rem) 26rem, 86vw" load="lazy"}}
       <span class="draft__poster-top">Draft</span>
       <span class="draft__poster-name">Massie</span>
       <span class="draft__poster-foot">For President</span>

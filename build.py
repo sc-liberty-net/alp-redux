@@ -82,7 +82,10 @@ def logo_parts(svg):
     inner = re.sub(r'\bfill="(var\([^"]+\))"', r'style="fill:\1"', m.group(2).strip())
     sprite = ('<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">'
               f'<symbol id="alp-mark" viewBox="{view}">{inner}</symbol></svg>')
-    use = (f'<svg class="mark" viewBox="{view}" aria-hidden="true" focusable="false">'
+    # <use> lays the symbol's own viewBox into a box that starts at 0 0, so the outer box must start
+    # there too; with a viewBox like "34 76 400 512" the drawing would otherwise shift and be cut off.
+    size = " ".join(view.split()[2:4]) or "512 512"
+    use = (f'<svg class="mark" viewBox="0 0 {size}" aria-hidden="true" focusable="false">'
            '<use href="#alp-mark"/></svg>')
     return sprite, use
 
@@ -91,7 +94,9 @@ def expand_includes(text, ctx, where):
     def sub(m):
         name = m.group(1)
         params = dict(re.findall(r'([a-z_]+)="([^"]*)"', m.group(2) or ""))
-        partial = read(CONTENT / "partials" / f"{name}.html")
+        partial = read(CONTENT / "partials" / f"{name}.html").strip()
+        # A partial may include another (the join panel includes a photo); one level is enough.
+        partial = expand_includes(partial, ctx, f"{where} > {name}") if name != "photo" else partial
         return fill(partial, {**ctx, **params}, f"{where} > {name}")
     return INCLUDE_RE.sub(sub, text)
 
@@ -618,7 +623,7 @@ def main():
 
     write(stage / "assets" / "site.css", css)
     write(stage / "assets" / "site.js", js)
-    for folder in ("fonts", "img"):
+    for folder in ("fonts", "img", "photos"):
         src = ASSETS / folder
         if src.is_dir():
             shutil.copytree(src, stage / "assets" / folder)

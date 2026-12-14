@@ -1,4 +1,5 @@
-<header class="page-head page-head--massie">
+<header class="page-head page-head--massie has-ph">
+  {{include photo name="capitol" mode="ph--wash ph--drift" vars="--ph-pos:50% 30%;--ph-o:0.12;--ph-mask:linear-gradient(90deg,transparent 10%,#000 75%)" sizes="100vw" load="lazy"}}
   <div class="container page-head__split">
     <div>
       {{crumbs}}
@@ -8,6 +9,7 @@
     </div>
     <div class="draft__poster draft__poster--tall on-panel" aria-hidden="true" data-reveal="scale">
       <span class="draft__stripes"><i></i><i></i><i></i><i></i><i></i></span>
+      {{include photo name="massie" mode="ph--duo" vars="--ph-pos:50% 12%;--ph-o:0.9;--ph-mask:linear-gradient(180deg,#000 40%,transparent 78%)" sizes="(min-width: 56rem) 22rem, 72vw" load="eager"}}
       <span class="draft__poster-top">Draft</span>
       <span class="draft__poster-name">Massie</span>
       <span class="draft__poster-foot">For President</span>
@@ -45,7 +47,8 @@
   </div>
 </section>
 
-<section class="record" id="record" data-section data-title="The Record" data-summary="Against runaway spending and reckless wars, for constitutional liberties, and a leader of the push to release the Epstein files.">
+<section class="record has-ph" id="record" data-section data-title="The Record" data-summary="Against runaway spending and reckless wars, for constitutional liberties, and a leader of the push to release the Epstein files.">
+  {{include photo name="capitol-cut" mode="ph--wash" vars="--ph-pos:50% 100%;--ph-o:0.1;--ph-mask:linear-gradient(0deg,#000 10%,transparent 70%)" sizes="100vw" load="lazy"}}
   <div class="container record__grid">
     <div class="record__head">
       <h2 class="section-title" data-reveal>The Record</h2>
@@ -85,7 +88,8 @@
   </div>
 </section>
 
-<section class="statement statement--center" id="common-ground" data-section data-title="Common Ground" data-summary="Americans who disagree on nearly everything else agree on him. That is why the coalition wants him to run.">
+<section class="statement statement--center has-ph" id="common-ground" data-section data-title="Common Ground" data-summary="Americans who disagree on nearly everything else agree on him. That is why the coalition wants him to run.">
+  {{include photo name="flag-glitter" mode="ph--wash ph--drift" vars="--ph-pos:50% 50%;--ph-o:0.14;--ph-mask:radial-gradient(70% 80% at 50% 50%,#000 20%,transparent 75%)" sizes="100vw" load="lazy"}}
   <div class="container statement__grid">
     <h2 class="statement__label" data-reveal>Common Ground</h2>
     <p class="statement__text" data-read>His appeal is not that he splits the difference. It is that Americans who disagree on nearly everything else agree on him. <strong>That is why the emerging ALP coalition would like to see Thomas Massie run for president.</strong></p>
@@ -98,12 +102,14 @@
     <h2 class="section-title" data-reveal>Two Paths To 2028</h2>
     <p class="section-lede" data-reveal>The <a class="xref" data-ref="whitepaper#massie-opportunity">white paper</a> plans for either choice he could make.</p>
     <div class="paths__grid" data-stagger>
-      <article class="paths__card" data-spotlight>
+      <article class="paths__card has-ph" data-spotlight>
+        {{include photo name="reno-venue" mode="ph--reveal" vars="--ph-pos:50% 50%" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="paths__icon" aria-hidden="true">{{icon_flag}}</span>
         <h3 class="paths__h">If He Runs With The ALP</h3>
         <p>The campaign and the party's transformation happen at the same time. The paper describes an institution able to launch a Massie presidential campaign right away.</p>
       </article>
-      <article class="paths__card" data-spotlight>
+      <article class="paths__card has-ph" data-spotlight>
+        {{include photo name="capitol" mode="ph--reveal" vars="--ph-pos:50% 40%" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="paths__icon" aria-hidden="true">{{icon_ballot}}</span>
         <h3 class="paths__h">If He Runs As A Republican</h3>
         <p>The party can use its <span data-term="ballot-access">ballot access</span>, or hold it back, state by state to help him in the general election. See <a class="xref" data-ref="theplan#leverage">Strategic Leverage</a>.</p>

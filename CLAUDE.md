@@ -9,6 +9,7 @@ framework. `README.md` describes the site; this file is how to work on it.
 - `docs/` is the finished site, written by `python -I build.py`. Never edit it by hand.
 - The tab icons and the link-share card in `assets/img/` are written by
   `python -I tools/brand.py --keep-favicon` from `assets/img/mark.svg`. Run it after the logo changes.
+- Photos are placed with `{{include photo name="" mode="" vars="" sizes="" load=""}}`; `assets/css/45-photos.css` says what each mode does.
 - `design/logo/` holds the logo sheets, the small-size cut the tab icon is made from, and the runner-up drawing.
 
 ## Where It Ships
@@ -35,6 +36,7 @@ check, the browser tests in Chrome and Firefox, the layout audits and the label-
 | `tools/shot.py`, `tools/shots.py` | Screenshot one page, or every page, at a chosen width, theme and browser |
 | `tools/brand.py` | Tab icons, phone home-screen icon and link-share card from the logo |
 | `tools/icons.py` | Copy icons out of the Phosphor set (never draw icon paths by hand) |
+| `tools/photos.py` | Crop the source photos and write the 800 and 1600 px WebP copies in `assets/photos/` (credits in its table and the footer) |
 | `tools/logosheet.py` | Render a logo drawing at every size and colourway on one sheet |
 | `tests/run.py` | Run every `tests/test_*.py` in Chrome and Firefox |
 
