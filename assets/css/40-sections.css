@@ -1,5 +1,11 @@
 /* Page sections, in the order the pages use them. */
 
+/* Short ledes are balanced, so no browser leaves one word alone on the last line (Firefox does
+   not do text-wrap: pretty). Long body copy keeps pretty. .page-lede is in 20-layout.css. */
+.hero__sub, .section-lede, .trio__line, .bento__text, .media__text, .band__text, .join__lede {
+  text-wrap: balance;
+}
+
 /* =====================================================================
    HOME
    ===================================================================== */
@@ -34,13 +40,15 @@
   .hero__grid { grid-template-columns: minmax(0, 54rem) minmax(0, 1fr); }
 }
 .hero__title {
-  font-size: var(--step-5);
+  /* On a phone the size follows the column, so the headline sets as two even lines with
+     "America First" whole; from about 36rem up the type scale's step wins. */
+  font-size: min(var(--step-5), (100vw - 2 * var(--gutter)) / 11.2);
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.024em;
   padding-bottom: 0.06em;
 }
-.hero__title em { color: var(--accent-text); padding-right: 0.03em; }
+.hero__title em { color: var(--accent-text); padding-right: 0.03em; white-space: nowrap; }
 .hero__sub {
   max-width: 33rem;
   margin: 1.4rem 0 0;
@@ -463,7 +471,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   line-height: 1;
   font-variant-numeric: lining-nums;
   transform: translateX(-50%);
-  transition: background-color var(--t-med) ease, color var(--t-med) ease, transform var(--t-med) var(--ease-spring);
+  transition: transform var(--t-med) var(--ease-spring);
 }
 .path__title { margin-bottom: 1rem; font-size: var(--step-4); }
 .path__body p { max-width: 38rem; color: var(--ink-2); }

@@ -14,15 +14,15 @@
       </div>
 
       <div class="join__form">
-        <form class="form" data-join novalidate aria-labelledby="join-form-title">
+        <form class="form" data-join novalidate onsubmit="return false" aria-labelledby="join-form-title">
           <div class="form__head">
-            <h3 class="form__title" id="join-form-title">Sign Up</h3>
+            <h3 class="form__title" id="join-form-title">Join The ALP</h3>
             <span class="tag tag--demo" tabindex="0" data-tip="This form checks your entries, then stops. Nothing is sent or stored.">Concept Demo</span>
           </div>
 
-          <ol class="form__steps" aria-label="Form progress">
+          <ol class="form__steps" aria-label="Form Progress">
             <li class="is-current" data-join-tab="1" aria-current="step"><span class="form__step-n" aria-hidden="true">1</span><span class="form__step-t">Who You Are</span></li>
-            <li data-join-tab="2"><span class="form__step-n" aria-hidden="true">2</span><span class="form__step-t">Where You Are</span></li>
+            <li data-join-tab="2"><span class="form__step-n" aria-hidden="true">2</span><span class="form__step-t">Where You Live</span></li>
             <li data-join-tab="3"><span class="form__step-n" aria-hidden="true">3</span><span class="form__step-t">How You Will Help</span></li>
           </ol>
 
@@ -53,7 +53,7 @@
           </fieldset>
 
           <fieldset class="form__step" data-join-step="2" hidden>
-            <legend class="form__legend">Where You Are</legend>
+            <legend class="form__legend">Where You Live</legend>
             <div class="field" data-field>
               <label class="field__label" for="join-state">State</label>
               <div class="field__select">
@@ -83,7 +83,7 @@
             <legend class="form__legend">How You Will Help</legend>
             <div class="field" data-field data-field-group>
               <p class="field__hint" id="join-interests-hint">Check all that apply.</p>
-              <div class="chips chips--pick" role="group" aria-label="What you want to do with the ALP" aria-describedby="join-interests-hint join-interests-error" data-required-group="interests" data-msg="Pick at least one way to help.">
+              <div class="chips chips--pick" role="group" aria-label="What You Want To Do With The ALP" aria-describedby="join-interests-hint join-interests-error" data-required-group="interests" data-msg="Pick at least one way to help.">
                 {{interest_chips}}
               </div>
               <p class="field__error" id="join-interests-error" data-error hidden></p>
@@ -95,7 +95,7 @@
             <button class="btn btn--accent" type="button" data-join-next>Continue{{icon_arrow}}</button>
             <button class="btn btn--accent" type="submit" data-join-submit hidden>Join The ALP{{icon_arrow}}</button>
           </div>
-          <p class="form__fine">Concept demo: nothing is sent. To sign up for real, use <a class="xref" data-ext="official-join">the official sign-up form</a>.</p>
+          <p class="form__fine">Concept demo: nothing is sent. To sign up for real, use <a class="xref" data-ext="official-join">the official form</a>.</p>
           <p class="visually-hidden" role="status" aria-live="polite" data-join-status></p>
 
           <div class="form__done" data-join-done hidden tabindex="-1">
@@ -103,7 +103,7 @@
             <h3 class="form__done-title">That Is How It Would Work</h3>
             <p>This concept checked your entries and stopped. Nothing was sent or stored, so you are not signed up yet.</p>
             <div class="form__done-actions">
-              <a class="btn btn--accent" data-ext="official-join" data-preview="off">Sign Up On The Official Site{{icon_arrow_up_right}}</a>
+              <a class="btn btn--accent" data-ext="official-join" data-preview="off">Use The Official Form{{icon_arrow_up_right}}</a>
               <button class="btn btn--quiet" type="button" data-join-reset>Start Over</button>
             </div>
           </div>

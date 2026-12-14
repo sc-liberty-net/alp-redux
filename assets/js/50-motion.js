@@ -20,6 +20,9 @@ var root = doc.documentElement;
 /* ---------- settings ---------- */
 
 var REVEALS = '[data-reveal], [data-stagger], [data-split]';
+/* The block at the top of a page. Its entrances run from the stylesheet alone (50-motion.css),
+   so a slow connection never leaves the first screen blank while this script is on its way. */
+var LEAD = '.hero, .page-head';
 
 /* Something has "come into view" once its top edge is clear of the bottom 8% of the window. The
    watched area also reaches far above the window, so whatever the reader has already passed
@@ -429,6 +432,41 @@ function stackPiece(stack) {
   cards.forEach(function (card) { sizeWatcher.observe(card); });
   sizeWatcher.observe(headerRuler);
   sizeWatcher.observe(windowRuler);
+
+  /* A jump to a card (the rail, the "Where You Are" panel, any #link) while the cards are stuck
+     would barely move the page: the browser measures the card where it is pinned, already under
+     the header. So the card is measured where the layout puts it with stacking off for a moment,
+     and the page is sent there. The browser still makes the jump itself (address, history,
+     keyboard place); this only corrects where it lands. The page's own scroll-behavior decides
+     whether the move glides or is instant, so paused or reduced motion jumps at once. */
+  function cardFor(id) {
+    var card = id ? doc.getElementById(id) : null;
+    return card && cards.indexOf(card) !== -1 ? card : null;
+  }
+  function hashId(hash) {
+    var id = (hash || '').slice(1);
+    try { return decodeURIComponent(id); } catch (err) { return id; }
+  }
+  function landOn(card) {
+    var top;
+    var allowance;
+    if (!card || !piece.stackable) { return; }
+    stack.classList.remove('is-stackable');
+    allowance = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(card).scrollMarginTop) || 0);
+    top = card.getBoundingClientRect().top + window.scrollY - allowance;
+    stack.classList.add('is-stackable');
+    window.scrollTo(0, Math.max(0, Math.round(top)));
+  }
+  /* On window, so it runs after every other click handler and can see one that cancelled the jump. */
+  window.addEventListener('click', guarded(function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    var card;
+    if (!link || event.defaultPrevented || !piece.stackable || !link.hash) { return; }
+    if (link.href.split('#')[0] !== location.href.split('#')[0]) { return; }
+    card = cardFor(hashId(link.hash));
+    if (card) { requestAnimationFrame(guarded(function () { landOn(card); })); }   /* after the browser's own jump */
+  }));
+  window.addEventListener('hashchange', guarded(function () { landOn(cardFor(hashId(location.hash))); }));
   return piece;
 }
 
@@ -716,6 +754,19 @@ function flyFlag(canvas) {
     resize(box.width, box.height);
   })).observe(canvas);
 
+  /* Moving the window to a screen with a different pixel density changes no size the observer
+     above can see, yet the canvas needs more or fewer drawing pixels to stay sharp. A query for
+     the current density stops matching when that happens; it is then asked again for the new one. */
+  function watchDensity() {
+    var query = window.matchMedia ? window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)') : null;
+    if (!query || !query.addEventListener) { return; }
+    query.addEventListener('change', guarded(function () {
+      if (width) { resize(width, height); }
+      watchDensity();
+    }), { once: true });
+  }
+  watchDensity();
+
   new IntersectionObserver(guarded(function (entries) {
     onScreen = entries[entries.length - 1].isIntersecting;
     refresh();
@@ -747,12 +798,14 @@ function setUpFlags() {
 
 /* ---------- the Pause Motion button ---------- */
 
-/* The label always names what a press will do next. */
+/* The label always names what a press will do next. Because the name changes, the button carries
+   no pressed state as well: "Play Motion, pressed" would tell a screen reader the opposite of
+   what is happening. */
 function labelMotionButtons() {
   var off = motionIsOff();
   var text = off ? 'Play Motion' : 'Pause Motion';
   ALP.$$('[data-motion-toggle]').forEach(function (button) {
-    button.setAttribute('aria-pressed', off ? 'true' : 'false');
+    button.removeAttribute('aria-pressed');
     button.setAttribute('aria-label', text);
     if (button.hasAttribute('data-tip')) { button.setAttribute('data-tip', text); }
     ALP.$$('[data-motion-label]', button).forEach(function (label) { label.textContent = text; });
@@ -831,7 +884,11 @@ function watchSystemSetting() {
 
 function startMotion() {
   ALP.$$('[data-marquee]').forEach(setUpMarquee);
-  ALP.$$('[data-split]').forEach(splitHeadline);
+  /* The headline at the top of a page makes its entrance from the stylesheet alone, so it shows
+     even while this script is still on its way. Splitting it now would only replay that entrance. */
+  ALP.$$('[data-split]').forEach(function (heading) {
+    if (!heading.closest(LEAD)) { splitHeadline(heading); }
+  });
   ALP.$$('[data-read]').forEach(function (paragraph) { pieces.push(readingPiece(paragraph)); });
   ALP.$$('[data-path]').forEach(function (path) { pieces.push(pathPiece(path)); });
   ALP.$$('[data-stack]').forEach(function (stack) { pieces.push(stackPiece(stack)); });

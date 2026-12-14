@@ -318,11 +318,23 @@ a.xref[target="_blank"]::after {
 @media (pointer: coarse) {
   .btn--sm { min-height: 2.75rem; }
   .brand { min-height: 2.75rem; }
-  .crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .site-footer__links a { padding-block: 0.65rem; }
   .site-footer__mail { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .backlinks a { align-items: center; min-height: 2.75rem; }
-  .shows__list { gap: 0; }
-  .shows__list a { display: inline-block; padding-block: 0.6rem; }
-  .shows__list li::before { top: calc(0.6rem + 0.72em); }
 }
+/* Breadcrumb links and "Where This Shows Up" links are stand-alone, so they get the 44px target
+   with any pointer. The crumb's extra height and width hang outside its row (negative margins),
+   so the row itself keeps its size. */
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block: -0.75rem;
+  padding-inline: 0.3rem;
+  margin-inline: -0.3rem;
+}
+.shows__list { gap: 0; }
+.shows__list a { display: inline-block; min-height: 2.75rem; padding-block: 0.6rem; }
+/* the hover tint stays behind the words, not the padding */
+.shows__list a.xref { background-origin: content-box; background-clip: content-box; }
+.shows__list li::before { top: calc(0.6rem + 0.72em); }

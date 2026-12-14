@@ -190,7 +190,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--docs", default=os.path.join(ROOT, "docs"), help="built site folder to check")
     ap.add_argument("--pages", nargs="*", default=PAGES, help="site paths to check (default: all six)")
-    ap.add_argument("--widths", nargs="*", type=int, default=[375, 768, 1280], help="window widths in pixels")
+    ap.add_argument("--widths", nargs="*", type=int, default=[320, 375, 768, 1280], help="window widths in pixels")
     ap.add_argument("--schemes", nargs="*", default=["light", "dark"], choices=["light", "dark"])
     ap.add_argument("--engine", choices=["chromium", "firefox", "webkit"], default="chromium")
     ap.add_argument("--motion", action="store_true",

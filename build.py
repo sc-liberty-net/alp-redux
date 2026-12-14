@@ -217,7 +217,7 @@ class Site:
             label = self.index[key]["t"] if sid else src_page["label"]
             where = "" if not sid or pid == page["id"] else f'<span class="backlinks__doc">{esc(src_page["label"])}</span>'
             items.append(f'<li><a data-ref="{esc(key)}" data-backlink="off">{where}{esc(label)}</a></li>')
-        return ('<aside class="backlinks" aria-label="Referenced from">'
+        return ('<aside class="backlinks" aria-label="Referenced From">'
                 '<h3 class="backlinks__title">Referenced From</h3>'
                 f'<ul>{"".join(items)}</ul></aside>')
 
@@ -319,11 +319,11 @@ class Site:
         items = self.rail_items(page, "rail")
         if items.count("<li>") < 3 or page.get("inline_toc"):
             return ""
-        return f'<nav class="rail" aria-label="On this page" data-rail><ol>{items}</ol></nav>'
+        return f'<nav class="rail" aria-label="On This Page" data-rail><ol>{items}</ol></nav>'
 
     def toc_html(self, page):
         items = self.rail_items(page, "toc")
-        return f'<nav class="toc" aria-label="On this page" data-rail><h2 class="toc__title">On This Page</h2><ol>{items}</ol></nav>'
+        return f'<nav class="toc" aria-label="On This Page" data-rail><h2 class="toc__title">On This Page</h2><ol>{items}</ol></nav>'
 
     def route_stops(self, page, cls):
         order = self.cfg["route_order"]
@@ -333,11 +333,13 @@ class Site:
             p = self.pages[pid]
             state = "is-current" if i == here else ("is-before" if i < here else "is-after")
             cur = ' aria-current="page"' if i == here else ""
+            # In the Where You Are panel a stop's preview card would cover the stops next to it.
+            preview = ' data-preview="off"' if cls == "trail" else ""
             # Without JavaScript only "here" is known; the wayfinding script fills in the rest.
             label = "You Are Here" if i == here else ""
             items.append(
                 f'<li class="{cls}__stop {state}" data-route-stop="{pid}">'
-                f'<a data-ref="{pid}" data-backlink="off"{cur}>'
+                f'<a data-ref="{pid}" data-backlink="off"{preview}{cur}>'
                 f'<span class="{cls}__dot" aria-hidden="true"></span>'
                 f'<span class="{cls}__name">{esc(p["route"])}</span>'
                 f'<span class="{cls}__state" data-route-state>{label}</span></a></li>')
@@ -370,7 +372,7 @@ class Site:
             '<div class="container route__grid">'
             '<div class="route__head">'
             '<h2 class="route__title" id="route-title">Your Route Through The Site</h2>'
-            f'<p class="route__count"><span data-route-visited>1</span> of {total} pages visited</p>'
+            f'<p class="route__count"><span data-route-visited>1</span> Of {total} Pages Visited</p>'
             '</div>'
             f'<ol class="route__track" style="--stops:{total};--here:{here}">{self.route_stops(page, "route")}</ol>'
             f'{next_html}'
@@ -410,7 +412,8 @@ class Site:
             "page_id": page["id"],
             "title": esc(title),
             "description": esc(page["summary"]),
-            "canonical": esc(cfg["base_url"] + page["slug"]),
+            # The not-found page has the home page's empty slug; it must not claim the home address.
+            "canonical": esc(cfg["base_url"] + ("404.html" if page["id"] == "notfound" else page["slug"])),
             "og_image": esc(cfg["base_url"] + "assets/img/og.png"),
             "asset_ver": asset_ver,
             "nav_items": self.nav_html(page),
@@ -479,7 +482,11 @@ def js_syntax_ok(path):
     """A syntax error in one file would stop the whole bundle, so each file is checked on its own."""
     node = shutil.which("node")
     if not node:
-        return True
+        # Without node nothing is checked, and a broken file would ship; that is a failed build.
+        msg = "js: node is not installed, so the scripts could not be syntax-checked (install Node.js)"
+        if msg not in ERRORS:
+            fail(msg)
+        return False
     done = subprocess.run([node, "--check", str(path)], capture_output=True, text=True)
     if done.returncode != 0:
         fail(f"js: {path.name} does not parse: {done.stderr.strip().splitlines()[-1] if done.stderr.strip() else 'syntax error'}")
@@ -513,6 +520,44 @@ def bundle_js(site, modules=None):
 
 
 VISIBLE_DASH = re.compile(r"[–—]")
+# The same dashes written as escapes, as a script or the data might carry them.
+ESCAPED_DASH = re.compile(r"\\u201[34]|&[mn]dash;|&#821[12];|&#x201[34];", re.I)
+
+
+def dash_check(name, text):
+    """Fail on any long dash, literal or escaped. Used on pages and on the script bundle, whose data
+    (window.ALP_DATA: card summaries, glossary) and script-written strings reach visitors too."""
+    for rx in (VISIBLE_DASH, ESCAPED_DASH):
+        for m in rx.finditer(text):
+            fail(f"{name}: long dash in output near: {text[max(0, m.start() - 40):m.start() + 20]!r}")
+
+
+def swap_into_place(stage, out):
+    """Replace `out` with the finished `stage` folder. Renames when it can (the old site is kept
+    until the new one is in place); if Windows holds the folder open, empties it and copies instead."""
+    if not out.exists():
+        stage.rename(out)
+        return
+    old = out.parent / f".{out.name}.old"
+    if old.exists():
+        shutil.rmtree(old)
+    try:
+        out.rename(old)
+    except OSError:
+        for child in out.iterdir():
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+        shutil.copytree(stage, out, dirs_exist_ok=True)
+        shutil.rmtree(stage, ignore_errors=True)
+        return
+    try:
+        stage.rename(out)
+    except OSError:
+        old.rename(out)  # put the last good site back before giving up
+        raise
+    shutil.rmtree(old, ignore_errors=True)
 
 
 def main():
@@ -535,31 +580,33 @@ def main():
     js = bundle_js(site, modules)
     ver = hashlib.sha1((css + js).encode("utf-8")).hexdigest()[:10]
 
+    dash_check("assets/site.js", js)
+
     partials = site.icons
     layout = read(CONTENT / "partials" / "layout.html")
 
-    # The output folder is emptied first. Only ever empty a folder this script made (it leaves a
-    # marker file), so a mistyped --out cannot wipe something else.
-    marker = out / ".alp-build"
-    if out.exists() and any(out.iterdir()):
-        if not marker.exists():
-            sys.exit(f"refusing to empty {out}: it is not empty and was not made by build.py")
-        for child in out.iterdir():
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
-    out.mkdir(parents=True, exist_ok=True)
-    write(marker, "made by build.py; safe to delete and rebuild\n")
+    # Only ever replace a folder this script made (it leaves a marker file), so a mistyped --out
+    # cannot wipe something else. Checked before any work, so a refusal changes nothing.
+    marker_name = ".alp-build"
+    if out.exists() and any(out.iterdir()) and not (out / marker_name).exists():
+        sys.exit(f"refusing to replace {out}: it is not empty and was not made by build.py")
+
+    # Everything is written to a fresh folder beside the target first. The target is replaced only
+    # when the build has no errors, so a failed build leaves the last good site exactly as it was.
+    out.parent.mkdir(parents=True, exist_ok=True)
+    stage = out.parent / f".{out.name}.building"
+    if stage.exists():
+        shutil.rmtree(stage)
+    stage.mkdir()
+    write(stage / marker_name, "made by build.py; safe to delete and rebuild\n")
 
     for page in site.cfg["pages"]:
         page_html = site.render_page(page, layout, partials, ver)
         if page["id"] == "notfound":
-            target = out / "404.html"
+            target = stage / "404.html"
         else:
-            target = out / page["slug"] / "index.html"
-        for m in VISIBLE_DASH.finditer(page_html):
-            fail(f"{page['file']}: long dash in output near: {page_html[max(0, m.start() - 40):m.start() + 20]!r}")
+            target = stage / page["slug"] / "index.html"
+        dash_check(page["file"], page_html)
         left = re.findall(r"\{\{[^}]*\}\}", page_html)
         if left:
             fail(f"{page['file']}: unfilled tokens {sorted(set(left))}")
@@ -569,19 +616,21 @@ def main():
             fail(f"{page['file']}: duplicate ids {dupes}")
         write(target, page_html)
 
-    write(out / "assets" / "site.css", css)
-    write(out / "assets" / "site.js", js)
+    write(stage / "assets" / "site.css", css)
+    write(stage / "assets" / "site.js", js)
     for folder in ("fonts", "img"):
         src = ASSETS / folder
         if src.is_dir():
-            shutil.copytree(src, out / "assets" / folder)
-    write(out / ".nojekyll", "")
+            shutil.copytree(src, stage / "assets" / folder)
+    write(stage / ".nojekyll", "")
 
     if ERRORS:
-        print("BUILD FAILED")
+        shutil.rmtree(stage, ignore_errors=True)
+        print("BUILD FAILED (nothing written; the output folder is unchanged)")
         for e in ERRORS:
             print("  -", e)
         sys.exit(1)
+    swap_into_place(stage, out)
     n_sections = sum(len(v) for v in site.sections.values())
     n_links = sum(len(v) for v in site.backlinks.values())
     print(f"built {len(site.cfg['pages'])} pages, {n_sections} sections, {n_links} backlinks, "

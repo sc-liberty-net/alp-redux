@@ -1314,7 +1314,9 @@ def _(page):
     panel = page.evaluate("""() => {
       const panel = document.querySelector('.trail__panel');
       const box = panel.getBoundingClientRect();
-      return [getComputedStyle(panel).animationName, Math.round(box.right), document.documentElement.clientWidth];
+      // the panel's frame is the dialog, which fills the window less any space kept for a scrollbar
+      return [getComputedStyle(panel).animationName, Math.round(box.right),
+              Math.round(document.querySelector('dialog[data-trail]').getBoundingClientRect().right)];
     }""")
     assert panel[0] == "none" and panel[1] == panel[2], panel   # in place at once, against the right edge
     page.keyboard.press("Escape")
@@ -1382,6 +1384,169 @@ def _(page):
     panel = page.evaluate("""() => [getComputedStyle(document.querySelector('.trail__panel')).animationName,
       getComputedStyle(document.querySelector('dialog[data-trail]'), '::backdrop').animationName]""")
     assert panel == ["none", "none"], panel
+
+
+# ---------- the pill stays out of the way; the panel stays closed when the page comes back ----------
+
+# Every section name on the page, put in the pill one at a time: [name, the name's own box is
+# cut short, the pill's width, the most the pill may be]. The pill is shown for the measurement.
+PILL_FITS = """() => {
+  const pill = document.querySelector('[data-pill]');
+  const part = document.querySelector('[data-pill-section]');
+  pill.hidden = false;
+  const most = parseFloat(getComputedStyle(pill).maxWidth);
+  const out = Array.from(document.querySelectorAll('[data-section][id]')).map(s => {
+    part.textContent = s.getAttribute('data-title') || '';
+    return [part.textContent, part.scrollWidth > part.clientWidth + 0.5, pill.getBoundingClientRect().width, most];
+  });
+  part.textContent = '';
+  return out;
+}"""
+
+
+@suite.test("phone: the pill shows each section name whole unless the pill has reached the window's width",
+            path="theplan/", width=375, height=667, mobile=True)
+def _(page):
+    for path in ("", "principles/", "theplan/", "whitepaper/", "massie/"):
+        go(page, path)
+        rows = page.evaluate(PILL_FITS)
+        assert rows, path
+        cut = [row for row in rows if row[1] and row[2] < row[3] - 1]
+        assert cut == [], (path, cut)
+
+
+# Waits for the page to stop moving: two frames running with the window in the same place.
+SETTLED = """() => new Promise(done => {
+  let last = -1, same = 0, frames = 0;
+  const step = () => {
+    const y = window.scrollY;
+    same = y === last ? same + 1 : 0;
+    last = y;
+    if (same >= 2 || ++frames > 90) { done(); } else { requestAnimationFrame(step); }
+  };
+  requestAnimationFrame(step);
+})"""
+
+# The focused element when the pill, as drawn, lies over it (null when it does not).
+UNDER_PILL = """() => {
+  const pill = document.querySelector('[data-pill]');
+  const focus = document.activeElement;
+  if (!pill || pill.hidden || !focus || focus === document.body || pill.contains(focus)) { return null; }
+  if (parseFloat(getComputedStyle(pill).opacity) < 0.01) { return null; }
+  const a = pill.getBoundingClientRect();
+  const out = [];
+  for (const b of focus.getClientRects()) {
+    if (b.width && b.height && b.left < a.right && b.right > a.left && b.top < a.bottom && b.bottom > a.top) {
+      out.push(focus.tagName + ' ' + (focus.textContent || '').trim().slice(0, 40) + ' @' + Math.round(b.top));
+    }
+  }
+  return out.length ? out[0] : null;
+}"""
+
+
+@suite.test("phone: tabbing through the plan page, the pill never lies over the focused element",
+            path="theplan/", width=375, height=667, mobile=True)
+def _(page):
+    covered, stops = [], 0
+    page.locator("body").press("Tab")   # lets the page take the keyboard
+    for _ in range(160):
+        page.keyboard.press("Tab")
+        page.evaluate(SETTLED)
+        where = page.evaluate("""() => { const f = document.activeElement;
+          return f && f.closest ? (f.closest('main') ? 'main' : f.closest('footer') ? 'footer' : 'other') : 'other'; }""")
+        if where == "other":
+            if stops:
+                break
+            continue
+        stops += 1
+        hit = page.evaluate(UNDER_PILL)
+        if hit:
+            covered.append(hit)
+    assert stops > 20, stops
+    assert covered == [], covered
+
+
+@suite.test("phone: a press on a form button lying under the pill reaches the button", width=375, height=667, mobile=True)
+def _(page):
+    button = ".form [data-join-next]"
+    assert page.locator(button).count() == 1
+    page.evaluate("""s => { window.__hits = 0;
+      document.querySelector(s).addEventListener('click', () => { window.__hits += 1; }); }""", button)
+    # the button's middle level with the pill's middle, which sits a fixed way up from the window's foot
+    page.evaluate("s => document.querySelector(s).scrollIntoView({block: 'end', behavior: 'instant'})", button)
+    page.evaluate(SETTLED)
+    assert holds(page, PILL_HIDDEN, False), seen(page)
+    pill = page.locator("[data-pill]").bounding_box()
+    box = page.locator(button).bounding_box()
+    page.evaluate("dy => window.scrollBy({top: dy, behavior: 'instant'})",
+                  (box["y"] + box["height"] / 2) - (pill["y"] + pill["height"] / 2))
+    page.evaluate(SETTLED)
+    assert holds(page, PILL_HIDDEN, False), seen(page)
+    pill = page.locator("[data-pill]").bounding_box()
+    box = page.locator(button).bounding_box()
+    x = box["x"] + min(box["width"] - 4, max(4, pill["x"] + pill["width"] / 2 - box["x"]))
+    y = pill["y"] + pill["height"] / 2
+    assert box["y"] < y < box["y"] + box["height"] and pill["x"] < x < pill["x"] + pill["width"], (box, pill)
+    # someone filling in the form: a field has the keyboard
+    field = page.locator(".form input:visible").first
+    field.focus()
+    page.keyboard.type("A")
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+    page.mouse.up()
+    assert page.evaluate("window.__hits") == 1, page.evaluate(
+        "([x, y]) => document.elementFromPoint(x, y).outerHTML.slice(0, 80)", [x, y])
+
+
+@suite.test("the panel left open when following a route link is closed when Back brings the page back")
+def _(page):
+    without_page_animation(page)
+    click_at(page, ".trail-btn")
+    assert panel_is(page, True), seen(page)
+    page.evaluate("document.querySelector('dialog[data-trail] a[href*=\"theplan\"]').click()")
+    assert holds(page, "() => document.documentElement.getAttribute('data-page') === 'theplan' && document.readyState === 'complete'",
+                 timeout=10000), page.url
+    holds(page, PAGE_ANIMATION_OVER)
+    without_page_animation(page)
+    assert back_to(page, "home"), "the Back button did not bring the home page back"
+    assert panel_is(page, False), seen(page)
+
+
+# The panel's entrance, held at its first frame: [animation name, how far it is shifted across and
+# down as a share of its own width and height]. (The shift is read from the style: some browsers
+# give an element's box before a paused animation's first frame is applied to it.)
+PANEL_FIRST_FRAME = """() => {
+  const panel = document.querySelector('.trail__panel');
+  const moves = panel.getAnimations();
+  const name = getComputedStyle(panel).animationName;
+  if (!moves.length) { return [name, null, null]; }
+  moves[0].pause();
+  moves[0].currentTime = 0;
+  const shift = new DOMMatrix(getComputedStyle(panel).transform);
+  const across = shift.m41 / panel.offsetWidth, down = shift.m42 / panel.offsetHeight;
+  moves[0].finish();
+  return [name, Math.round(across * 100) / 100, Math.round(down * 100) / 100];
+}"""
+
+
+@suite.test("the panel enters by one animation at every width, rising on a phone and sliding in on a wide screen",
+            path="whitepaper/", width=375, height=812)
+def _(page):
+    page.evaluate("document.querySelector('dialog[data-trail]').showModal()")
+    phone = page.evaluate(PANEL_FIRST_FRAME)
+    assert phone[1:] == [0, 1], phone                                         # starts one height down: below the window
+    page.evaluate("document.querySelector('dialog[data-trail]').close()")
+    page.set_viewport_size({"width": 1024, "height": 812})
+    page.evaluate("document.querySelector('dialog[data-trail]').showModal()")
+    wide = page.evaluate(PANEL_FIRST_FRAME)
+    assert wide[1:] == [1, 0], wide                                           # starts one width across: beyond the right edge
+    assert phone[0] == wide[0], (phone, wide)
+    # crossing the width with the panel open does not play the entrance again
+    page.set_viewport_size({"width": 375, "height": 812})
+    page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+    running = page.evaluate("Array.from(document.querySelector('.trail__panel').getAnimations()).filter(a => a.playState === 'running').length")
+    assert running == 0, running
 
 
 if __name__ == "__main__":

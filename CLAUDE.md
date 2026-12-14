@@ -20,8 +20,8 @@ framework. `README.md` describes the site; this file is how to work on it.
 
 ## Definition Of Done
 
-`python -I tools/verify.py` ends with `ALL CHECKS PASSED`. It rebuilds the site, then runs the link
-check, the browser tests in Chrome and Firefox, the layout audits and the label-case check.
+`python -I tools/verify.py` ends with `ALL CHECKS PASSED`. It builds the site in a temporary folder, runs the link
+check, the browser tests in Chrome and Firefox, the layout audits and the label-case checks there, and copies the build into `docs/` only when every check passes.
 `REQUIREMENTS.md` lists the owner's decisions; the publish check reads it.
 
 ## Tools
@@ -29,7 +29,7 @@ check, the browser tests in Chrome and Firefox, the layout audits and the label-
 | Tool | Job |
 | --- | --- |
 | `build.py` | Build the site into `docs/` (`--modules <name> --out <folder>` builds a test copy with one feature module) |
-| `tools/verify.py` | Build, then run every check and print one line per check |
+| `tools/verify.py` | Build in a temporary folder, run every check, print one line per check, and update `docs/` only on a pass |
 | `tools/check.py` | Broken links, missing anchors and missing files (`--external` also tests outside links, slowly) |
 | `tools/audit.py` | Layout faults at phone, tablet and desktop widths in both themes: overflow, contrast, touch sizes |
 | `tools/shot.py`, `tools/shots.py` | Screenshot one page, or every page, at a chosen width, theme and browser |

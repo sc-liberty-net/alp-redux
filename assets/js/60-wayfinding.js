@@ -377,6 +377,14 @@ function startTrail() {
   trailToggles = $$('[data-trail-toggle]');
   trailStatus = findTrailStatus();
   trail.addEventListener('close', onTrailClosed);
+  /* Firefox's Back button can bring the page back with the panel still open, as it was when a
+     route link inside it was followed. The reader came back to the page, not to the panel. */
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && trail.open) {
+      ALP.closeDialog(trail);
+      showTrailState();
+    }
+  });
   showTrailState();
 }
 

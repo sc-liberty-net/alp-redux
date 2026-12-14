@@ -160,7 +160,7 @@ SPOT = r"""() => {
     y: window.scrollY, form: form.top, formBottom: form.bottom,
     header: header ? header.getBoundingClientRect().bottom : 0,
     /* the room the stylesheet keeps clear at the top of the window when something is scrolled to */
-    allowance: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
+    allowance: parseFloat(getComputedStyle(document.getElementById('main') || document.documentElement).scrollMarginTop) || 0,
     focusTop: box ? box.top : null, focusBottom: box ? box.bottom : null,
     height: window.innerHeight,
   };

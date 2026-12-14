@@ -116,6 +116,8 @@
 }
 
 
+/* Screen only: on paper the light values hold whatever theme is showing, so print is dark ink. */
+@media screen {
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #060e20;
@@ -146,9 +148,12 @@
   --shadow-pop: 0 4px 10px rgb(0 0 0 / 0.36), 0 24px 60px rgb(0 0 0 / 0.56);
   --grain-opacity: 0.6;
 }
+}
 
 @media (prefers-color-scheme: dark) {
 
+/* Screen only: on paper the light values hold whatever theme is showing, so print is dark ink. */
+@media screen {
 :root:not([data-theme]) {
   color-scheme: dark;
   --bg: #060e20;
@@ -179,12 +184,15 @@
   --shadow-pop: 0 4px 10px rgb(0 0 0 / 0.36), 0 24px 60px rgb(0 0 0 / 0.56);
   --grain-opacity: 0.6;
 }
+}
 
 }
 
 
 /* Inside a navy panel the same token names take light-on-navy values, so every component
-   works there without its own rules. The panel colour itself follows the theme. */
+   works there without its own rules. The panel colour itself follows the theme. Screen only:
+   printers leave out backgrounds, so on paper a panel takes the page's dark ink. */
+@media screen {
 .on-panel {
   color-scheme: dark;
   --bg: var(--panel-bg);
@@ -207,6 +215,7 @@
   background-color: var(--panel-bg);
   color: var(--ink);
 }
+}
 
 /* 10-base.css */
 /* Reset, document defaults, type, links, focus and small utilities. */
@@ -217,10 +226,33 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 1.25rem);
+  /* The scrollbar's room is kept even while a dialog stops the page scrolling, so nothing shifts. */
+  scrollbar-gutter: stable;
 }
 html.motion-off { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* While a dialog is open the page behind it stays put. */
+html.has-dialog { overflow: hidden; }
+
+/* Room for the sticky header when the page is moved to something: an in-page link's target, or
+   a control in the page that takes the keyboard. It sits on the targets, not on the page, so
+   focus inside the header (which is always on screen) never scrolls the page. */
+main,
+main [id],
+.site-footer [id],
+[data-section],
+main :where(form, [data-join-step], [data-field], [data-required-group]),
+main :where(a[href], button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+/* With JavaScript off nothing can add motion-off, so a request for less motion is honoured here. */
+@media (prefers-reduced-motion: reduce) {
+  html.no-js *, html.no-js *::before, html.no-js *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 
 body {
   margin: 0;
@@ -414,7 +446,7 @@ section { position: relative; }
 .where__section { color: var(--accent-text); font-weight: 560; overflow: hidden; text-overflow: ellipsis; }
 .where__section:not(:empty)::before { content: "/"; margin-right: 0.5rem; color: var(--line-2); }
 @media (min-width: 75rem) {
-  .js .where { display: flex; position: absolute; left: calc(var(--gutter) + 3.85rem); max-width: 20rem; }
+  .js .where { display: flex; position: absolute; left: calc(var(--gutter) + 3.85rem); max-width: 24rem; }
   .js .site-header__bar { position: relative; }
   .js .site-header.is-deep .brand__name { opacity: 0; transform: translateY(-0.4rem); }
   .js .site-header.is-deep .where { opacity: 1; transform: none; }
@@ -463,6 +495,12 @@ section { position: relative; }
   .site-header .site-header__donate, .site-header__tools > .theme-btn { display: none; }
   .brand .mark { width: 2.2rem; }
   .brand__name { font-size: 1.02rem; }
+}
+/* At 320px the wordmark and the tools do not both fit; the eagle carries the brand there
+   (the link keeps its name for screen readers). The footer wordmark stays. */
+@media (max-width: 22.49rem) {
+  .site-header .brand__name { display: none; }
+  .site-header .brand { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
 }
 /* Without JavaScript there is no menu dialog, so the links stay in the bar and wrap. */
 .no-js .site-header__bar { flex-wrap: wrap; height: auto; min-height: var(--header-h); padding-block: 0.4rem; row-gap: 0; }
@@ -553,7 +591,10 @@ dialog { color: var(--ink); }
 .menu__list a { display: grid; gap: 0.15rem; padding: 0.95rem 0; text-decoration: none; }
 .menu__label { font-family: var(--font-display); font-size: var(--step-2); font-weight: 560; line-height: 1.15; transition: transform var(--t-med) var(--ease-out), color var(--t-fast) ease; }
 .menu__sum { font-size: var(--step--1); color: var(--ink-3); }
-.menu__list a:hover .menu__label { transform: translateX(0.35rem); }
+/* Mouse only: on a touch screen :hover sticks to whichever row lies under the menu button. */
+@media (hover: hover) {
+  .menu__list a:hover .menu__label { transform: translateX(0.35rem); }
+}
 .menu__list a[aria-current="page"] .menu__label { color: var(--accent-text); }
 .menu__actions { display: grid; gap: 0.6rem; margin-top: auto; }
 
@@ -573,6 +614,7 @@ html.motion-off .menu[open] .menu__panel, html.motion-off .menu[open]::backdrop 
 }
 .page-lede {
   max-width: 36rem;
+  text-wrap: balance;
   margin-top: 1.25rem;
   font-size: var(--step-1);
   line-height: 1.45;
@@ -956,17 +998,35 @@ a.xref[target="_blank"]::after {
 @media (pointer: coarse) {
   .btn--sm { min-height: 2.75rem; }
   .brand { min-height: 2.75rem; }
-  .crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .site-footer__links a { padding-block: 0.65rem; }
   .site-footer__mail { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .backlinks a { align-items: center; min-height: 2.75rem; }
-  .shows__list { gap: 0; }
-  .shows__list a { display: inline-block; padding-block: 0.6rem; }
-  .shows__list li::before { top: calc(0.6rem + 0.72em); }
 }
+/* Breadcrumb links and "Where This Shows Up" links are stand-alone, so they get the 44px target
+   with any pointer. The crumb's extra height and width hang outside its row (negative margins),
+   so the row itself keeps its size. */
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block: -0.75rem;
+  padding-inline: 0.3rem;
+  margin-inline: -0.3rem;
+}
+.shows__list { gap: 0; }
+.shows__list a { display: inline-block; min-height: 2.75rem; padding-block: 0.6rem; }
+/* the hover tint stays behind the words, not the padding */
+.shows__list a.xref { background-origin: content-box; background-clip: content-box; }
+.shows__list li::before { top: calc(0.6rem + 0.72em); }
 
 /* 40-sections.css */
 /* Page sections, in the order the pages use them. */
+
+/* Short ledes are balanced, so no browser leaves one word alone on the last line (Firefox does
+   not do text-wrap: pretty). Long body copy keeps pretty. .page-lede is in 20-layout.css. */
+.hero__sub, .section-lede, .trio__line, .bento__text, .media__text, .band__text, .join__lede {
+  text-wrap: balance;
+}
 
 /* =====================================================================
    HOME
@@ -1002,13 +1062,15 @@ a.xref[target="_blank"]::after {
   .hero__grid { grid-template-columns: minmax(0, 54rem) minmax(0, 1fr); }
 }
 .hero__title {
-  font-size: var(--step-5);
+  /* On a phone the size follows the column, so the headline sets as two even lines with
+     "America First" whole; from about 36rem up the type scale's step wins. */
+  font-size: min(var(--step-5), (100vw - 2 * var(--gutter)) / 11.2);
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.024em;
   padding-bottom: 0.06em;
 }
-.hero__title em { color: var(--accent-text); padding-right: 0.03em; }
+.hero__title em { color: var(--accent-text); padding-right: 0.03em; white-space: nowrap; }
 .hero__sub {
   max-width: 33rem;
   margin: 1.4rem 0 0;
@@ -1431,7 +1493,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   line-height: 1;
   font-variant-numeric: lining-nums;
   transform: translateX(-50%);
-  transition: background-color var(--t-med) ease, color var(--t-med) ease, transform var(--t-med) var(--ease-spring);
+  transition: transform var(--t-med) var(--ease-spring);
 }
 .path__title { margin-bottom: 1rem; font-size: var(--step-4); }
 .path__body p { max-width: 38rem; color: var(--ink-2); }
@@ -1822,7 +1884,6 @@ html.anim [data-reveal="left"].is-in { animation-name: reveal-left; }
 html.anim [data-reveal="right"].is-in { animation-name: reveal-right; }
 html.anim [data-reveal="scale"].is-in { animation-name: reveal-scale; }
 html.anim [data-reveal="fade"].is-in { animation-name: reveal-fade; }
-html.anim [data-reveal="clip"].is-in { animation-name: reveal-clip; }
 [data-reveal-delay="120"] { --reveal-delay: 120ms; }
 [data-reveal-delay="250"] { --reveal-delay: 250ms; }
 [data-reveal-delay="350"] { --reveal-delay: 350ms; }
@@ -1834,7 +1895,8 @@ html.anim [data-reveal="clip"].is-in { animation-name: reveal-clip; }
 @keyframes reveal-right { from { opacity: 0; transform: translateX(2.5rem); } }
 @keyframes reveal-scale { from { opacity: 0; transform: scale(0.92); } }
 @keyframes reveal-fade { from { opacity: 0; } }
-@keyframes reveal-clip { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+/* Entrances move and fade, nothing else. There is no "clip" entrance: a wipe would have to animate
+   clip-path, and the site animates only transform and opacity. An unknown value rises like the rest. */
 
 /* ---------- children arriving one after another ---------- */
 html.anim [data-stagger]:not(.is-in) > * { opacity: 0; }
@@ -1863,6 +1925,29 @@ html.anim [data-split].is-split.is-in .w__i {
 }
 @keyframes word-up { from { transform: translateY(125%); } }
 
+/* ---------- the block at the top of a page: entrances from the stylesheet alone ----------
+   The headline, the line under it and the buttons are the first screen. They must not wait for
+   the script to say they are in view: on a slow connection that would leave the first screen
+   blank until it arrives. Here they play at once, from the page head's "anim" class alone, and
+   the backwards fill keeps each one hidden only for its own short delay. The headline rises as
+   one block (the script leaves it unsplit). Settled ones (Pause, then Play) never play again.
+   The selectors are a step more specific than the general entrance rules above, which a late
+   script's "is-in" would otherwise switch on over these. */
+html.anim :is(.hero, .page-head) :is([data-reveal], [data-split]),
+html.anim :is(.hero, .page-head) [data-stagger] > * { opacity: 1; }
+html.anim :is(.hero, .page-head) :is([data-reveal], [data-split]):not(.is-settled) {
+  animation: reveal-up 0.9s var(--ease-out) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+html.anim :is(.hero, .page-head) [data-reveal="left"]:not(.is-settled) { animation-name: reveal-left; }
+html.anim :is(.hero, .page-head) [data-reveal="right"]:not(.is-settled) { animation-name: reveal-right; }
+html.anim :is(.hero, .page-head) [data-reveal="scale"]:not(.is-settled) { animation-name: reveal-scale; }
+html.anim :is(.hero, .page-head) [data-reveal="fade"]:not(.is-settled) { animation-name: reveal-fade; }
+html.anim :is(.hero, .page-head) [data-stagger]:not(.is-settled) > * {
+  animation: reveal-up 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
 /* ---------- arrived for good: an entrance never plays twice ----------
    The script marks things .is-settled when motion is paused, or was off from the start. When
    Play Motion brings "anim" back, they stay exactly as they are instead of animating in again.
@@ -1871,12 +1956,13 @@ html.anim [data-reveal].is-settled,
 html.anim [data-stagger].is-settled > *,
 html.anim [data-split].is-split.is-settled .w__i { animation: none; }
 
-/* ---------- a paragraph that lights up word by word as it is read ---------- */
+/* ---------- a paragraph that lights up word by word as it is read ----------
+   A word waits faint and comes up to full strength. Only its opacity changes, never its colour. */
 html.anim [data-read].is-split .rw {
-  color: color-mix(in srgb, currentColor 27%, transparent);
-  transition: color 0.4s ease;
+  opacity: 0.27;
+  transition: opacity 0.4s ease;
 }
-html.anim [data-read].is-split .rw.is-lit { color: inherit; }
+html.anim [data-read].is-split .rw.is-lit { opacity: 1; }
 
 /* ---------- the one marquee ---------- */
 html.anim [data-marquee].is-ready > * {
@@ -1886,8 +1972,12 @@ html.anim [data-marquee].is-ready > * {
   justify-content: space-around;
   animation: marquee var(--marquee-duration, 48s) linear infinite;
 }
-html.anim [data-marquee].is-ready:hover > *,
 html.anim [data-marquee].is-ready:focus-within > * { animation-play-state: paused; }
+/* Resting a mouse on the strip holds it still. A touch screen has no hover to end: a tap would
+   leave the strip stopped until the next tap somewhere else, so there it keeps moving. */
+@media (hover: hover) {
+  html.anim [data-marquee].is-ready:hover > * { animation-play-state: paused; }
+}
 @keyframes marquee { to { transform: translateX(-100%); } }
 
 /* ---------- the plan's line: fills as you scroll, stops light up as you reach them ----------
@@ -1940,12 +2030,15 @@ html.anim .hero:not(.has-flag)::before { animation: reveal-fade 0.6s 1.2s ease b
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---------- motion off ---------- */
+/* Animations are cut to an instant rather than removed, so a script waiting for animationend
+   (the join form's steps) still hears it. Transitions are removed outright: no script waits for
+   transitionend, and with none at all a style change lands at once and one already under way
+   (the ribbons' fade, over a second long) is dropped. */
 html.motion-off *, html.motion-off *::before, html.motion-off *::after {
   animation-duration: 0.001ms !important;
   animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
-  transition-delay: 0s !important;
+  transition: none !important;
 }
 html.motion-off::view-transition-group(*),
 html.motion-off::view-transition-old(*),
@@ -1965,8 +2058,10 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   html.anim [data-reveal].is-in,
   html.anim [data-stagger].is-in > *,
   html.anim [data-split].is-split.is-in .w__i,
-  html.anim .hero:not(.has-flag)::before { animation: none; }
-  html.anim [data-read].is-split .rw { color: inherit; transition: none; }
+  html.anim .hero:not(.has-flag)::before,
+  html.anim :is(.hero, .page-head) :is([data-reveal], [data-split]):not(.is-settled),
+  html.anim :is(.hero, .page-head) [data-stagger]:not(.is-settled) > * { animation: none; }
+  html.anim [data-read].is-split .rw { opacity: 1; transition: none; }
   html.anim .path__line-fill { transform: none; }
 }
 
@@ -2029,24 +2124,45 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
     opacity: 0;
     visibility: hidden;   /* hidden from the keyboard too, until it is on */
     transition: opacity var(--t-med) ease, visibility 0s linear var(--t-med);
+    /* The names are unseen until the ruler is pointed at, but their boxes lie over the page's own
+       text. So the ruler takes no clicks of its own: each link offers only its tick (the strip
+       below) until the names are showing. Otherwise an unseen link would take the clicks and taps
+       meant for the page under it. */
+    pointer-events: none;
   }
   .js .rail.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
   .rail ol { display: grid; }
   .rail a {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.6rem;
     height: 1.5rem;
     color: var(--ink);
     text-decoration: none;
+    --tuck: -0.85rem;   /* how far the drawn tick stops short of its full length: the name sits that much closer */
   }
+  .rail a:hover, .rail a.is-active { --tuck: 0rem; }
+  /* the strip that can always be pointed at or pressed: from the window's edge to the end of the longest tick */
+  .rail a::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: -0.5rem;
+    width: 2.1rem;
+    pointer-events: auto;
+  }
+  .rail:hover a, .rail:focus-within a { pointer-events: auto; }
+  /* The tick is laid out at its full length and drawn shorter until its section is current, so
+     growing it is a change of scale alone and moves nothing else. */
   .rail__tick {
     flex: none;
-    width: 0.75rem; height: 2px;
+    width: 1.6rem; height: 2px;
     border-radius: 2px;
     background: var(--ink-3);
     opacity: 0.55;
-    transition: width var(--t-med) var(--ease-out), background-color var(--t-fast) ease, opacity var(--t-fast) ease;
+    transform: scaleX(0.46875);   /* 0.75rem of the 1.6rem */
+    transform-origin: left;
+    transition: transform var(--t-med) var(--ease-out), background-color var(--t-fast) ease, opacity var(--t-fast) ease;
   }
   .rail__label {
     padding: 0.12rem 0.6rem;
@@ -2058,20 +2174,27 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
     line-height: 1.4;
     white-space: nowrap;
     opacity: 0;
-    transform: translateX(-0.4rem);
+    transform: translateX(calc(var(--tuck) - 0.4rem));
     pointer-events: none;
     transition: opacity var(--t-fast) ease, transform var(--t-med) var(--ease-out);
   }
   .rail a:hover .rail__tick,
-  .rail a.is-active .rail__tick { width: 1.6rem; background: var(--accent); opacity: 1; }
+  .rail a.is-active .rail__tick { transform: none; background: var(--accent); opacity: 1; }
   .rail:hover .rail__label,
-  .rail:focus-within .rail__label { opacity: 1; transform: none; }
+  .rail:focus-within .rail__label { opacity: 1; transform: translateX(var(--tuck)); }
   .rail a.is-active .rail__label { color: var(--accent-text); }
 }
-@media (min-width: 100rem) {
-  /* room to spare: the current section's name stays in view */
-  .rail a.is-active .rail__label { opacity: 1; transform: none; background: transparent; box-shadow: none; padding-left: 0; }
-  .rail:hover a.is-active .rail__label { background: var(--surface); box-shadow: var(--shadow-1); padding-left: 0.6rem; }
+@media (min-width: 120rem) {
+  /* Room to spare: the current section's name stays in view. Only from this width is the margin
+     beside the page wide enough for it, and even then a long name is cut short sooner than let
+     run over the page's own text. */
+  .rail a.is-active .rail__label {
+    max-width: calc((100vw - var(--container)) / 2 - 10.2rem);   /* the margin, less the ruler's place in it (7rem), the tick and gap (2.2rem) and 1rem clear */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 1; transform: none; background: transparent; box-shadow: none; padding-left: 0;
+  }
+  .rail:hover a.is-active .rail__label { max-width: none; background: var(--surface); box-shadow: var(--shadow-1); padding-left: 0.6rem; }
 }
 
 /* ---------- "On This Page", inline (the white paper) ---------- */
@@ -2080,6 +2203,7 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   top: calc(var(--header-h) + 1.5rem);
   max-height: calc(100dvh - var(--header-h) - 3rem);
   overflow-y: auto;
+  overflow-x: hidden;   /* a name sliding back beside its tick overhangs the list for a moment; that must not call up a scrollbar */
   overscroll-behavior: contain;
   padding-right: 0.5rem;
 }
@@ -2103,17 +2227,29 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   text-decoration: none;
   transition: color var(--t-fast) ease;
 }
+/* Each tick is laid out at its full length and drawn at half of it until its section is current,
+   so growing it is a change of scale alone. The name sits against the drawn end of the tick: at
+   rest it is pulled back over the half that is not drawn, and has that half's width given back on
+   its right, so it wraps just where it would beside a short tick. */
 .toc__tick, .trail__tick {
   flex: none;
-  width: 0.75rem; height: 2px;
+  width: 1.5rem; height: 2px;
   border-radius: 2px;
   background: var(--line-2);
   translate: 0 -0.3em;
-  transition: width var(--t-med) var(--ease-out), background-color var(--t-fast) ease;
+  transform: scaleX(0.5);
+  transform-origin: left;
+  transition: transform var(--t-med) var(--ease-out), background-color var(--t-fast) ease;
+}
+.toc__label, .trail__label {
+  margin-right: -0.75rem;
+  transform: translateX(-0.75rem);
+  transition: transform var(--t-med) var(--ease-out);
 }
 .toc a:hover, .trail__sections a:hover { color: var(--ink); }
 .toc a.is-active, .trail__sections a.is-active { color: var(--ink); font-weight: 640; }
-.toc a.is-active .toc__tick, .trail__sections a.is-active .trail__tick { width: 1.5rem; background: var(--accent); }
+.toc a.is-active .toc__tick, .trail__sections a.is-active .trail__tick { transform: none; background: var(--accent); }
+.toc a.is-active .toc__label, .trail__sections a.is-active .trail__label { margin-right: 0; transform: none; }
 
 /* ---------- the route across the bottom of every page ---------- */
 .route { padding-block: clamp(3rem, 2rem + 4vw, 5rem); border-top: 1px solid var(--line); }
@@ -2256,17 +2392,21 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   background: var(--bg);
   box-shadow: var(--shadow-pop);
 }
-.trail[open] .trail__panel { animation: sheet-in var(--t-med) var(--ease-out) both; }
+/* One entrance at every width, only the side it comes in from changes: so a window resized across
+   the width with the panel open does not play the entrance a second time. */
+.trail__panel { --trail-from: translateY(100%); }
+.trail[open] .trail__panel { animation: trail-in var(--t-med) var(--ease-out) both; }
 .trail[open]::backdrop { animation: fade-in var(--t-med) ease both; }
+@keyframes trail-in { from { transform: var(--trail-from); } to { transform: none; } }
 @media (min-width: 48rem) {
   .trail__panel {
+    --trail-from: translateX(100%);
     inset: 0 0 0 auto;
     width: min(26rem, 100%);
     max-height: none;
     padding: 0.75rem 1.75rem 1.75rem;
     border-radius: var(--r-card) 0 0 var(--r-card);
   }
-  .trail[open] .trail__panel { animation-name: drawer-in; }
 }
 .trail__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; }
 .trail__title { font-size: var(--step-2); }
@@ -2298,6 +2438,9 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  /* as wide as its words: placed at the middle, it would otherwise be held to the half of the
+     window right of that point, and cut every section name short */
+  width: max-content;
   max-width: calc(100vw - 1.5rem);
   min-height: 2.9rem;
   padding: 0.35rem 0.8rem 0.35rem 0.9rem;
@@ -2314,7 +2457,9 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   animation: pill-in var(--t-med) var(--ease-out) backwards;
 }
 @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 1rem); } }
-@media (min-width: 62rem) { .pill { display: none; } }
+/* it steps aside at the width where the ruler at the left edge takes over, and not before: between
+   the two there would be nothing on the page to say which section is being read */
+@media (min-width: 64rem) { .pill { display: none; } }
 /* reading progress, as a small ring */
 .pill__dot {
   flex: none;
@@ -2336,8 +2481,11 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
 }
 .pill__icon { display: grid; color: var(--ink-2); }
 .pill__icon .icon { width: 1.1rem; height: 1.1rem; }
-/* out of the way while someone is typing in the form */
-body:has(.form :focus-visible) .pill { opacity: 0; pointer-events: none; }
+/* Out of the way while the keyboard is in the page or the footer, so it never covers what has the
+   focus, and while the form is in use. For the form, any focus inside it counts: a button pressed
+   with a finger or the mouse takes the focus without showing it, and if the pill came back between
+   the press and the release, the press would land on the pill and be lost. */
+body:has(main :focus-visible, footer :focus-visible, .form:focus-within) .pill { opacity: 0; pointer-events: none; }
 
 /* ---------- motion off ----------
    The motion stylesheet stills the whole page when it is there. These lines still this module's
@@ -2349,8 +2497,8 @@ html.motion-off .trail[open]::backdrop { animation: none; }
 html.motion-off .progress__bar,
 html.motion-off .trail-btn__fill,
 html.motion-off .rail, html.motion-off .rail__tick, html.motion-off .rail__label,
-html.motion-off .toc a, html.motion-off .toc__tick,
-html.motion-off .trail__sections a, html.motion-off .trail__tick,
+html.motion-off .toc a, html.motion-off .toc__tick, html.motion-off .toc__label,
+html.motion-off .trail__sections a, html.motion-off .trail__tick, html.motion-off .trail__label,
 html.motion-off .route__dot, html.motion-off .trail__dot,
 html.motion-off .route__next, html.motion-off .route__next-arrow { transition: none; }
 
@@ -2399,6 +2547,9 @@ html.motion-off .route__next, html.motion-off .route__next-arrow { transition: n
 .pop[data-placement="bottom"] { transform: translateY(-6px) scale(0.98); transform-origin: var(--pop-x, 50%) 0; }
 .pop.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
 .pop.is-fixed, .tip.is-fixed, .hint.is-fixed { position: fixed; }
+/* A card or tooltip for something in the page (not the header) is drawn under the pinned header,
+   so when the page carries it up there it slides beneath the header instead of over it. */
+.pop.is-under-header, .tip.is-under-header { z-index: calc(var(--z-header) - 1); }
 
 /* The notch: a small square turned on its corner, half tucked under the edge that faces the target. */
 .pop::before, .hint::before {
@@ -2578,6 +2729,11 @@ a.is-hinted, .term.is-hinted { border-radius: 6px; }
 .sheet .pop__sum { font-size: 1rem; }
 .sheet__actions { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; margin-top: 1.25rem; }
 
+/* ---------- without JavaScript ----------
+   No script, no glossary card. The dotted underline and the help cursor would promise one, so a
+   glossary word reads as plain text. */
+.no-js .term, .no-js .term:hover { background: transparent; cursor: inherit; text-decoration: none; }
+
 /* ---------- motion off ----------
    With motion off (the visitor's system asks for less motion, or they pressed Pause Motion)
    every popup is simply there or not there. The motion module has a wider rule for this; these
@@ -2750,6 +2906,13 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
   .form__nav .btn--accent { margin-left: 0; }
 }
 .form__fine { margin: 1rem 0 0; font-size: var(--step--1); line-height: 1.5; color: var(--ink-3); }
+/* A step that is shorter than the one before it pulls this small print up to where the pointer
+   was left after pressing Continue or Back. Until the pointer moves again (80-form.js takes the
+   class off then) its link is not treated as pointed at, so no preview opens over the buttons.
+   Only where there is a pointer that can hover; a finger or the Tab key reaches the link as ever. */
+@media (hover: hover) {
+  .form.is-settling .form__fine { pointer-events: none; }
+}
 
 /* after a clean run through all three steps */
 .form.is-done > :not(.form__done):not(.form__head):not([data-join-status]) { display: none; }
@@ -2781,3 +2944,35 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
 /* its own keyframes, so the panel still arrives properly when the motion stylesheet is absent */
 html:not(.motion-off) .form.is-done .form__done { animation: form-done-in 0.5s var(--ease-out) backwards; }
 @keyframes form-done-in { from { opacity: 0; transform: translateY(1.25rem); } }
+
+/* 90-print.css */
+/* Paper. Dark ink on white whatever theme is showing (the dark tokens and the navy panel tokens
+   are screen only, in 00-tokens.css), and nothing printed that only works on a screen.
+   Revealed content is handled in 50-motion.css. */
+
+@media print {
+  html { scroll-behavior: auto; }
+  body { background: none; color: var(--ink); }
+
+  .skip,
+  .site-header__tools,
+  .progress,
+  .rail,
+  .pill,
+  .motion-btn,
+  [data-motion-toggle],
+  .site-footer__motion,
+  .ticker,
+  dialog,
+  .hero__flag { display: none !important; }
+
+  .site-header { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  /* The concept banner stays, as dark text with a rule under it. */
+  .ribbon { background: none; color: var(--ink); border-bottom: 1px solid var(--line-2); }
+
+  /* Panels and filled buttons lose their fill on paper, so they keep an outline instead. */
+  .on-panel { background: none !important; color: var(--ink); border: 1px solid var(--line-2); box-shadow: none; }
+  .site-footer.on-panel { border-width: 1px 0 0; }
+  .btn--accent { --btn-bg: transparent; --btn-fg: var(--ink); --btn-bd: var(--ink); box-shadow: none; }
+}

@@ -34,6 +34,54 @@ def _(page):
     assert page.evaluate(THEME) == "light"
 
 
+@suite.test("a page brought back by the Back button follows a theme chosen on another page")
+def _(page):
+    assert page.evaluate(THEME) == "light"
+    page.evaluate("""() => {
+      localStorage.setItem('alp:theme', 'dark');
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }));
+    }""")
+    assert page.evaluate(THEME) == "light"                                  # an ordinary page show changes nothing
+    page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))")
+    assert page.evaluate(THEME) == "dark"
+    assert page.locator(".site-header [data-theme-toggle]").get_attribute("aria-label") == "Switch To Light Theme"
+    assert page.evaluate("document.querySelector('meta[name=\"theme-color\"]').getAttribute('content')") == "#060e20"
+    assert page.evaluate("localStorage.getItem('alp:theme')") == "dark"
+
+
+@suite.test("the theme follows the Back button for real, from the back cache", engines=("firefox",))
+def _(page):
+    page.goto(page.alp_base + "theplan/", wait_until="load")
+    page.evaluate("window.__fromCache = 'marker'")
+    page.goto(page.alp_base + "principles/", wait_until="load")
+    page.locator(".site-header [data-theme-toggle]").click()
+    assert page.evaluate(THEME) == "dark"
+    page.evaluate("history.back()")
+    page.wait_for_timeout(1000)
+    restored = page.evaluate("window.__fromCache === 'marker'")
+    assert restored is True, "the page was reloaded, not restored from the back cache, so this proves nothing"
+    assert page.evaluate(THEME) == "dark"
+    assert page.locator(".site-header [data-theme-toggle]").get_attribute("aria-label") == "Switch To Light Theme"
+
+
+@suite.test("Back and Forward between pages leave a clean console")
+def _(page):
+    # The harness fails a test on any script error, so an abandoned page transition that nobody
+    # caught ("Transition was skipped") fails this test.
+    page.goto(page.alp_base + "theplan/", wait_until="load")
+    page.wait_for_timeout(300)
+    page.goto(page.alp_base + "principles/", wait_until="load")
+    page.wait_for_timeout(300)
+    seen = []
+    for move in ("history.back()", "history.forward()", "history.back()"):
+        box = page.evaluate("(() => { const r = document.querySelector('h1').getBoundingClientRect(); return [r.left + 4, r.top + r.height / 2]; })()")
+        page.mouse.click(box[0], box[1])                                  # Firefox moves through history only after a real interaction
+        page.evaluate(move)
+        page.wait_for_timeout(1000)
+        seen.append(page.evaluate("location.pathname").rsplit("/", 2)[-2])   # page.url lags behind a back-cache restore in Firefox
+    assert seen[0] == "theplan", seen                                      # the moves really happened
+
+
 @suite.test("desktop shows the nav links and no menu button")
 def _(page):
     assert page.locator(".site-nav").is_visible()

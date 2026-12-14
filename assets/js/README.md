@@ -48,7 +48,9 @@ Events on `document`: `alp:theme` (`detail.theme` is `light` or `dark`), `alp:mo
 `alp:deep` (`detail.deep`: the page head has scrolled away).
 
 The inline script in the page head runs before first paint. It adds `js`, sets `data-theme`, and adds
-either `motion-off` or `anim`. `anim` is what hides things that will animate in.
+either `motion-off` or `anim`. `anim` is what hides things that will animate in. If `site.js` fails
+to load, an `onerror` on its script tag swaps `js` and `anim` back to `no-js`, so the page falls back
+to its no-JavaScript state (the join form hidden, the link to the party's form shown).
 
 ## 50 Motion
 
@@ -57,9 +59,9 @@ from `<html>` so nothing stays hidden (core does the same when this module is mi
 
 | Hook | Behaviour |
 | --- | --- |
-| `[data-reveal]` (values: none, `left`, `right`, `scale`, `fade`, `clip`) | Gets `.is-in` the first time it comes into frame, and at once if it is already above the window. `data-reveal-delay="ms"` becomes `--reveal-delay` |
+| `[data-reveal]` (values: none, `left`, `right`, `scale`, `fade`) | Gets `.is-in` the first time it comes into frame, and at once if it is already above the window. `data-reveal-delay="ms"` becomes `--reveal-delay` |
 | `[data-stagger]` | Each child gets `--i` (0, 1, 2 ...); the container gets `.is-in` when it comes into frame |
-| `[data-split]` | Headline. Each word is wrapped as `<span class="w"><span class="w__i" style="--i:N">word</span></span>` (inline children such as `<em>` are kept), then the element gets `.is-split`, then `.is-in` when in frame. The heading still reads as one phrase to a screen reader |
+| `[data-split]` | Headline. Each word is wrapped as `<span class="w"><span class="w__i" style="--i:N">word</span></span>` (inline children such as `<em>` are kept), then the element gets `.is-split`, then `.is-in` when in frame. The heading still reads as one phrase to a screen reader. Not done for a headline inside `.hero` or `.page-head`: that one makes its entrance whole, from the stylesheet alone, so it shows before the script arrives |
 | `[data-read]` | Paragraph. Each word is wrapped in `<span class="rw">` (links, `<strong>` and glossary buttons kept working), the element gets `.is-split`, and words gain `.is-lit` in order as the paragraph travels up the window |
 | `[data-path]` | `--path-progress` (0 to 1) on the element as the reader moves through it; each `[data-path-step]` has `.is-reached` once its marker passes the reading line |
 | `[data-stack]` | Gets `.is-stackable` only while every `.stack__card` fits in the window below the header; each card then gets `--stack-p` (0 to 1) as the next card covers it |
@@ -67,10 +69,13 @@ from `<html>` so nothing stays hidden (core does the same when this module is mi
 | `[data-parallax]` | `--px` and `--py` (-1 to 1) follow the pointer across the hero, on hover devices only |
 | `[data-marquee]` | Its first child is cloned once (the copy is `aria-hidden` and unfocusable), `--marquee-duration` is set from the width (about 60px a second), and it gets `.is-ready` |
 | `canvas[data-flag]` | The hero ribbons. Draws while the hero is on screen and the tab is visible; one still frame when motion is off. Adds `.has-flag` to the nearest `.hero` after the first frame. Colours come from the theme tokens and follow `alp:theme` |
-| `[data-motion-toggle]` | Button. Toggles motion for the whole site, saves `alp:motion` (`on` or `off`), sets `aria-pressed` (`true` while paused), keeps `aria-label`, `data-tip` and any `[data-motion-label]` text at "Pause Motion" or "Play Motion", and fires `alp:motion` |
+| `[data-motion-toggle]` | Button. Toggles motion for the whole site, saves `alp:motion` (`on` or `off`), removes any `aria-pressed` (the name changes instead, so a pressed state would contradict it), keeps `aria-label`, `data-tip` and any `[data-motion-label]` text at "Pause Motion" or "Play Motion", and fires `alp:motion` |
 
 Turning motion off marks every reveal as arrived and lights every word, removes `anim` and adds
 `motion-off`. Turning it on does the reverse without hiding anything already shown.
+If the script starts after the page head has given up waiting and taken `anim` away, it marks everything
+as arrived and puts `anim` back. While a page is open the script also follows the system reduce-motion
+setting, unless `alp:motion` holds a choice made with the button.
 
 ## 60 Wayfinding
 
@@ -101,11 +106,22 @@ Cards come from `ALP.data.index`. Each entry has `kind` (`page`, `section`, `ext
 `data-preview="off"` means no card. `data-preview="hover"` means a card on hover and keyboard focus
 only. Without the attribute, a touch tap on an `a.xref` opens a bottom sheet with the card and
 Open and Close buttons instead of following the link at once. `[data-preview-anchor]` on an ancestor
-makes the card position against that ancestor (for links that cover a whole card).
+makes the card position against that ancestor (for links that cover a whole card). The build sets
+`data-preview="off"` on the route stops inside `dialog[data-trail]` (a card there would cover the
+other stops), and the home page sets it on the What We Stand For rows and the four plan cells.
 
 Cards are added to `document.body`, or to the open `<dialog>` the trigger sits in. A card is tied to
 its trigger with `aria-describedby`, added to whatever is already there and removed again on close.
 One-time hints are remembered in `alp:hints`, show one at a time, and never cover what they point at.
+
+Placement and timing:
+- Cards open below their trigger when there is room, and above it near the bottom of the window. Tooltips prefer above.
+- A card for something in the page stays below the pinned header and is drawn under it, never over it.
+- A hover card opens only after the mouse itself moves: a link that slides under a resting mouse opens nothing.
+  One passive `pointermove` listener only notes where the mouse is.
+- Word and link hints wait until the reader has passed the page head (`alp:deep`) or pressed a key or the mouse,
+  and steer away from headings and links.
+- The route-ring hint goes after 8 seconds or about half a screen of scrolling.
 
 ## 80 Form
 
@@ -115,3 +131,5 @@ The script shows one step at a time, checks each before moving on, puts messages
 problem. On a clean finish it adds `.is-done`, shows `[data-join-done]` and focuses it.
 `[data-join-reset]` starts over. Nothing is sent anywhere, and nothing typed is stored.
 Without JavaScript the form is hidden and a link to the party's own form shows in its place.
+The form carries `onsubmit="return false"`, so it can never navigate or send, whether or not the
+script has started. Step 2 is named "Where You Live" ("Where You Are" is the route panel).

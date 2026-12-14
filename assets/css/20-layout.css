@@ -74,7 +74,7 @@
 .where__section { color: var(--accent-text); font-weight: 560; overflow: hidden; text-overflow: ellipsis; }
 .where__section:not(:empty)::before { content: "/"; margin-right: 0.5rem; color: var(--line-2); }
 @media (min-width: 75rem) {
-  .js .where { display: flex; position: absolute; left: calc(var(--gutter) + 3.85rem); max-width: 20rem; }
+  .js .where { display: flex; position: absolute; left: calc(var(--gutter) + 3.85rem); max-width: 24rem; }
   .js .site-header__bar { position: relative; }
   .js .site-header.is-deep .brand__name { opacity: 0; transform: translateY(-0.4rem); }
   .js .site-header.is-deep .where { opacity: 1; transform: none; }
@@ -123,6 +123,12 @@
   .site-header .site-header__donate, .site-header__tools > .theme-btn { display: none; }
   .brand .mark { width: 2.2rem; }
   .brand__name { font-size: 1.02rem; }
+}
+/* At 320px the wordmark and the tools do not both fit; the eagle carries the brand there
+   (the link keeps its name for screen readers). The footer wordmark stays. */
+@media (max-width: 22.49rem) {
+  .site-header .brand__name { display: none; }
+  .site-header .brand { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
 }
 /* Without JavaScript there is no menu dialog, so the links stay in the bar and wrap. */
 .no-js .site-header__bar { flex-wrap: wrap; height: auto; min-height: var(--header-h); padding-block: 0.4rem; row-gap: 0; }
@@ -213,7 +219,10 @@ dialog { color: var(--ink); }
 .menu__list a { display: grid; gap: 0.15rem; padding: 0.95rem 0; text-decoration: none; }
 .menu__label { font-family: var(--font-display); font-size: var(--step-2); font-weight: 560; line-height: 1.15; transition: transform var(--t-med) var(--ease-out), color var(--t-fast) ease; }
 .menu__sum { font-size: var(--step--1); color: var(--ink-3); }
-.menu__list a:hover .menu__label { transform: translateX(0.35rem); }
+/* Mouse only: on a touch screen :hover sticks to whichever row lies under the menu button. */
+@media (hover: hover) {
+  .menu__list a:hover .menu__label { transform: translateX(0.35rem); }
+}
 .menu__list a[aria-current="page"] .menu__label { color: var(--accent-text); }
 .menu__actions { display: grid; gap: 0.6rem; margin-top: auto; }
 
@@ -233,6 +242,7 @@ html.motion-off .menu[open] .menu__panel, html.motion-off .menu[open]::backdrop 
 }
 .page-lede {
   max-width: 36rem;
+  text-wrap: balance;
   margin-top: 1.25rem;
   font-size: var(--step-1);
   line-height: 1.45;

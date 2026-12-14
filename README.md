@@ -73,7 +73,9 @@ To rebuild after a change, with Python 3:
 python -I build.py
 ```
 
-To rebuild and run every check (needs `pip install playwright`, then `playwright install chromium`, and Firefox):
+To rebuild and run every check (needs `pip install playwright`, then `playwright install chromium`, and Firefox).
+It builds and checks in a temporary folder and copies the result into `docs/` only when it ends
+`ALL CHECKS PASSED`; a failed build or check leaves `docs/` as it was:
 
 ```
 python -I tools/verify.py

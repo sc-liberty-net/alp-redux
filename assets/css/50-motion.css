@@ -59,6 +59,29 @@ html.anim [data-split].is-split.is-in .w__i {
 }
 @keyframes word-up { from { transform: translateY(125%); } }
 
+/* ---------- the block at the top of a page: entrances from the stylesheet alone ----------
+   The headline, the line under it and the buttons are the first screen. They must not wait for
+   the script to say they are in view: on a slow connection that would leave the first screen
+   blank until it arrives. Here they play at once, from the page head's "anim" class alone, and
+   the backwards fill keeps each one hidden only for its own short delay. The headline rises as
+   one block (the script leaves it unsplit). Settled ones (Pause, then Play) never play again.
+   The selectors are a step more specific than the general entrance rules above, which a late
+   script's "is-in" would otherwise switch on over these. */
+html.anim :is(.hero, .page-head) :is([data-reveal], [data-split]),
+html.anim :is(.hero, .page-head) [data-stagger] > * { opacity: 1; }
+html.anim :is(.hero, .page-head) :is([data-reveal], [data-split]):not(.is-settled) {
+  animation: reveal-up 0.9s var(--ease-out) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+html.anim :is(.hero, .page-head) [data-reveal="left"]:not(.is-settled) { animation-name: reveal-left; }
+html.anim :is(.hero, .page-head) [data-reveal="right"]:not(.is-settled) { animation-name: reveal-right; }
+html.anim :is(.hero, .page-head) [data-reveal="scale"]:not(.is-settled) { animation-name: reveal-scale; }
+html.anim :is(.hero, .page-head) [data-reveal="fade"]:not(.is-settled) { animation-name: reveal-fade; }
+html.anim :is(.hero, .page-head) [data-stagger]:not(.is-settled) > * {
+  animation: reveal-up 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
 /* ---------- arrived for good: an entrance never plays twice ----------
    The script marks things .is-settled when motion is paused, or was off from the start. When
    Play Motion brings "anim" back, they stay exactly as they are instead of animating in again.
@@ -141,20 +164,19 @@ html.anim .hero:not(.has-flag)::before { animation: reveal-fade 0.6s 1.2s ease b
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---------- motion off ---------- */
+/* Animations are cut to an instant rather than removed, so a script waiting for animationend
+   (the join form's steps) still hears it. Transitions are removed outright: no script waits for
+   transitionend, and with none at all a style change lands at once and one already under way
+   (the ribbons' fade, over a second long) is dropped. */
 html.motion-off *, html.motion-off *::before, html.motion-off *::after {
   animation-duration: 0.001ms !important;
   animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
-  transition-delay: 0s !important;
+  transition: none !important;
 }
 html.motion-off::view-transition-group(*),
 html.motion-off::view-transition-old(*),
 html.motion-off::view-transition-new(*) { animation: none !important; }
-/* Shortening a transition does not touch one that is already under way. The ribbons take over a
-   second to fade in, so Pause Motion pressed early would leave them still fading: with no
-   transition at all, the browser drops the one in flight and they show at once. */
-html.motion-off .hero__flag { transition: none !important; }
 html.motion-off .hero__mark { transform: none; }
 html.motion-off .stack.is-stackable .stack__card { transform: none; }
 
@@ -170,7 +192,9 @@ html.motion-off .stack.is-stackable .stack__card { transform: none; }
   html.anim [data-reveal].is-in,
   html.anim [data-stagger].is-in > *,
   html.anim [data-split].is-split.is-in .w__i,
-  html.anim .hero:not(.has-flag)::before { animation: none; }
+  html.anim .hero:not(.has-flag)::before,
+  html.anim :is(.hero, .page-head) :is([data-reveal], [data-split]):not(.is-settled),
+  html.anim :is(.hero, .page-head) [data-stagger]:not(.is-settled) > * { animation: none; }
   html.anim [data-read].is-split .rw { opacity: 1; transition: none; }
   html.anim .path__line-fill { transform: none; }
 }

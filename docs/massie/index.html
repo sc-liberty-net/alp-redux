@@ -42,8 +42,8 @@
   setTimeout(function () { if (!window.ALP_READY) { d.classList.remove('anim'); } }, 2500);
 })();
 </script>
-<link rel="stylesheet" href="../assets/site.css?v=7df0ceb815">
-<script src="../assets/site.js?v=7df0ceb815" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=0946a9f3ca">
+<script src="../assets/site.js?v=0946a9f3ca" defer onerror="var c=document.documentElement.classList;c.remove('js','anim');c.add('no-js')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip To Content</a>
@@ -53,13 +53,13 @@
   <path style="fill:var(--logo-accent, #C8102E)" d="M233.93 270.22L296.45 292.97C293.21 348.99 283.73 404.47 268.19 458.39L192.51 485.94C217.71 416.7 231.69 343.87 233.93 270.22Z"/></symbol></svg>
 <p id="note-new-tab" hidden>Opens in a new tab.</p>
 
-<div class="ribbon" role="note" aria-label="About this site">
+<div class="ribbon" role="note" aria-label="About This Site">
   <p class="container ribbon__text"><strong>Unofficial Redesign Concept.</strong> The official site is <a href="https://americanlibertyparty.com/" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="official" data-preview="off">americanlibertyparty.com</a>.</p>
 </div>
 
 <header class="site-header" data-header>
   <div class="container site-header__bar">
-    <a class="brand" href="../" aria-label="American Liberty Party, home">
+    <a class="brand" href="../" aria-label="American Liberty Party, Home">
       <svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#alp-mark"/></svg>
       <span class="brand__name" aria-hidden="true">American Liberty Party</span>
     </a>
@@ -87,7 +87,7 @@
   <div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
 </header>
 
-<nav class="rail" aria-label="On this page" data-rail><ol><li><a href="#the-man" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">The Man</span></a></li><li><a href="#record" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">The Record</span></a></li><li><a href="#common-ground" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">Common Ground</span></a></li><li><a href="#two-paths" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">Two Paths To 2028</span></a></li><li><a href="#join" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">Join The ALP</span></a></li></ol></nav>
+<nav class="rail" aria-label="On This Page" data-rail><ol><li><a href="#the-man" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">The Man</span></a></li><li><a href="#record" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">The Record</span></a></li><li><a href="#common-ground" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">Common Ground</span></a></li><li><a href="#two-paths" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">Two Paths To 2028</span></a></li><li><a href="#join" data-rail-link><span class="rail__tick" aria-hidden="true"></span><span class="rail__label">Join The ALP</span></a></li></ol></nav>
 
 <main id="main" tabindex="-1">
 <header class="page-head page-head--massie">
@@ -142,7 +142,7 @@
     <div class="record__head">
       <h2 class="section-title" data-reveal>The Record</h2>
       <p class="section-lede" data-reveal>The same independence shows in Congress, even when it means breaking with his own party.</p>
-      <aside class="backlinks" aria-label="Referenced from"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../principles/#freedom" data-ref="principles#freedom" data-backlink="off"><span class="backlinks__doc">Our Principles</span>Freedom</a></li><li><a href="../principles/#justice" data-ref="principles#justice" data-backlink="off"><span class="backlinks__doc">Our Principles</span>Justice</a></li><li><a href="../theplan/#issue-focused" data-ref="theplan#issue-focused" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>Issue-Focused</a></li></ul></aside>
+      <aside class="backlinks" aria-label="Referenced From"><h3 class="backlinks__title">Referenced From</h3><ul><li><a href="../principles/#freedom" data-ref="principles#freedom" data-backlink="off"><span class="backlinks__doc">Our Principles</span>Freedom</a></li><li><a href="../principles/#justice" data-ref="principles#justice" data-backlink="off"><span class="backlinks__doc">Our Principles</span>Justice</a></li><li><a href="../theplan/#issue-focused" data-ref="theplan#issue-focused" data-backlink="off"><span class="backlinks__doc">So What&#x27;s The Plan?</span>Issue-Focused</a></li></ul></aside>
     </div>
     <ol class="record__list" data-stagger>
       <li class="record__row">
@@ -222,15 +222,15 @@
       </div>
 
       <div class="join__form">
-        <form class="form" data-join novalidate aria-labelledby="join-form-title">
+        <form class="form" data-join novalidate onsubmit="return false" aria-labelledby="join-form-title">
           <div class="form__head">
-            <h3 class="form__title" id="join-form-title">Sign Up</h3>
+            <h3 class="form__title" id="join-form-title">Join The ALP</h3>
             <span class="tag tag--demo" tabindex="0" data-tip="This form checks your entries, then stops. Nothing is sent or stored.">Concept Demo</span>
           </div>
 
-          <ol class="form__steps" aria-label="Form progress">
+          <ol class="form__steps" aria-label="Form Progress">
             <li class="is-current" data-join-tab="1" aria-current="step"><span class="form__step-n" aria-hidden="true">1</span><span class="form__step-t">Who You Are</span></li>
-            <li data-join-tab="2"><span class="form__step-n" aria-hidden="true">2</span><span class="form__step-t">Where You Are</span></li>
+            <li data-join-tab="2"><span class="form__step-n" aria-hidden="true">2</span><span class="form__step-t">Where You Live</span></li>
             <li data-join-tab="3"><span class="form__step-n" aria-hidden="true">3</span><span class="form__step-t">How You Will Help</span></li>
           </ol>
 
@@ -261,7 +261,7 @@
           </fieldset>
 
           <fieldset class="form__step" data-join-step="2" hidden>
-            <legend class="form__legend">Where You Are</legend>
+            <legend class="form__legend">Where You Live</legend>
             <div class="field" data-field>
               <label class="field__label" for="join-state">State</label>
               <div class="field__select">
@@ -291,7 +291,7 @@
             <legend class="form__legend">How You Will Help</legend>
             <div class="field" data-field data-field-group>
               <p class="field__hint" id="join-interests-hint">Check all that apply.</p>
-              <div class="chips chips--pick" role="group" aria-label="What you want to do with the ALP" aria-describedby="join-interests-hint join-interests-error" data-required-group="interests" data-msg="Pick at least one way to help.">
+              <div class="chips chips--pick" role="group" aria-label="What You Want To Do With The ALP" aria-describedby="join-interests-hint join-interests-error" data-required-group="interests" data-msg="Pick at least one way to help.">
                 <label class="chip"><input type="checkbox" name="interests" value="Voter"><span>Voter</span></label><label class="chip"><input type="checkbox" name="interests" value="Volunteer"><span>Volunteer</span></label><label class="chip"><input type="checkbox" name="interests" value="Donor"><span>Donor</span></label><label class="chip"><input type="checkbox" name="interests" value="Run As A Candidate"><span>Run As A Candidate</span></label><label class="chip"><input type="checkbox" name="interests" value="State Chapter Leadership"><span>State Chapter Leadership</span></label><label class="chip"><input type="checkbox" name="interests" value="Phone Banking"><span>Phone Banking</span></label><label class="chip"><input type="checkbox" name="interests" value="Staff/Admin"><span>Staff/Admin</span></label><label class="chip"><input type="checkbox" name="interests" value="Fundraiser"><span>Fundraiser</span></label><label class="chip"><input type="checkbox" name="interests" value="Staying Informed"><span>Staying Informed</span></label><label class="chip"><input type="checkbox" name="interests" value="Other (Email Us With Context)"><span>Other (Email Us With Context)</span></label>
               </div>
               <p class="field__error" id="join-interests-error" data-error hidden></p>
@@ -303,7 +303,7 @@
             <button class="btn btn--accent" type="button" data-join-next>Continue<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
             <button class="btn btn--accent" type="submit" data-join-submit hidden>Join The ALP<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
           </div>
-          <p class="form__fine">Concept demo: nothing is sent. To sign up for real, use <a class="xref" href="https://americanlibertyparty.com/" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="official-join">the official sign-up form</a>.</p>
+          <p class="form__fine">Concept demo: nothing is sent. To sign up for real, use <a class="xref" href="https://americanlibertyparty.com/" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="official-join">the official form</a>.</p>
           <p class="visually-hidden" role="status" aria-live="polite" data-join-status></p>
 
           <div class="form__done" data-join-done hidden tabindex="-1">
@@ -311,7 +311,7 @@
             <h3 class="form__done-title">That Is How It Would Work</h3>
             <p>This concept checked your entries and stopped. Nothing was sent or stored, so you are not signed up yet.</p>
             <div class="form__done-actions">
-              <a class="btn btn--accent" href="https://americanlibertyparty.com/" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="official-join" data-preview="off">Sign Up On The Official Site<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a>
+              <a class="btn btn--accent" href="https://americanlibertyparty.com/" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="official-join" data-preview="off">Use The Official Form<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a>
               <button class="btn btn--quiet" type="button" data-join-reset>Start Over</button>
             </div>
           </div>
@@ -327,13 +327,13 @@
 </section>
 
 
-<section class="route" aria-labelledby="route-title" data-route><div class="container route__grid"><div class="route__head"><h2 class="route__title" id="route-title">Your Route Through The Site</h2><p class="route__count"><span data-route-visited>1</span> of 5 pages visited</p></div><ol class="route__track" style="--stops:5;--here:4"><li class="route__stop is-before" data-route-stop="home"><a href="../" data-ref="home" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Home</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="principles"><a href="../principles/" data-ref="principles" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Principles</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="theplan"><a href="../theplan/" data-ref="theplan" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">The Plan</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="whitepaper"><a href="../whitepaper/" data-ref="whitepaper" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">White Paper</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-current" data-route-stop="massie"><a href="../massie/" data-ref="massie" data-backlink="off" aria-current="page"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Massie</span><span class="route__state" data-route-state>You Are Here</span></a></li></ol><a class="route__next route__next--end" href="#join" data-preview="off"><span class="route__next-label">End Of The Route</span><span class="route__next-title">Join The ALP</span><span class="route__next-sum">You have seen the case. Add your name.</span><span class="route__next-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></a></div></section>
+<section class="route" aria-labelledby="route-title" data-route><div class="container route__grid"><div class="route__head"><h2 class="route__title" id="route-title">Your Route Through The Site</h2><p class="route__count"><span data-route-visited>1</span> Of 5 Pages Visited</p></div><ol class="route__track" style="--stops:5;--here:4"><li class="route__stop is-before" data-route-stop="home"><a href="../" data-ref="home" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Home</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="principles"><a href="../principles/" data-ref="principles" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Principles</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="theplan"><a href="../theplan/" data-ref="theplan" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">The Plan</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-before" data-route-stop="whitepaper"><a href="../whitepaper/" data-ref="whitepaper" data-backlink="off"><span class="route__dot" aria-hidden="true"></span><span class="route__name">White Paper</span><span class="route__state" data-route-state></span></a></li><li class="route__stop is-current" data-route-stop="massie"><a href="../massie/" data-ref="massie" data-backlink="off" aria-current="page"><span class="route__dot" aria-hidden="true"></span><span class="route__name">Massie</span><span class="route__state" data-route-state>You Are Here</span></a></li></ol><a class="route__next route__next--end" href="#join" data-preview="off"><span class="route__next-label">End Of The Route</span><span class="route__next-title">Join The ALP</span><span class="route__next-sum">You have seen the case. Add your name.</span><span class="route__next-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></a></div></section>
 </main>
 
 <footer class="site-footer on-panel">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <a class="brand brand--lg" href="../" aria-label="American Liberty Party, home">
+      <a class="brand brand--lg" href="../" aria-label="American Liberty Party, Home">
         <svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="#alp-mark"/></svg>
         <span class="brand__name" aria-hidden="true">American Liberty Party</span>
       </a>
@@ -345,7 +345,7 @@
     </nav>
     <div class="site-footer__col">
       <h2 class="site-footer__h">Connect</h2>
-      <ul class="social"><li><a href="https://x.com/ALPNational" target="_blank" rel="noopener" data-tip="@ALPNational on X"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg><span class="visually-hidden">X (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/alpnational" target="_blank" rel="noopener" data-tip="@alpnational on Instagram"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span class="visually-hidden">Instagram (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/alpnational" target="_blank" rel="noopener" data-tip="ALP National on Facebook"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"/></svg><span class="visually-hidden">Facebook (opens in a new tab)</span></a></li></ul>
+      <ul class="social"><li><a href="https://x.com/ALPNational" target="_blank" rel="noopener" data-tip="@ALPNational On X"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg><span class="visually-hidden">X (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/alpnational" target="_blank" rel="noopener" data-tip="@alpnational On Instagram"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg><span class="visually-hidden">Instagram (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/alpnational" target="_blank" rel="noopener" data-tip="ALP National On Facebook"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"/></svg><span class="visually-hidden">Facebook (opens in a new tab)</span></a></li></ul>
       <p><a class="btn btn--accent btn--sm" href="https://secure.anedot.com/mises-pac/alp" target="_blank" rel="noopener" aria-describedby="note-new-tab" data-ext="donate">Donate</a></p>
     </div>
     <div class="site-footer__col site-footer__concept">
@@ -356,11 +356,11 @@
   <div class="container site-footer__legal">
     <p>On the official site: Mises Caucus · Paid for by Mises PAC. 7450 Maynardville Pike, Unit 70873, Knoxville, TN 37938-9998.</p>
     <p>Type: Baskervville and Archivo, SIL Open Font License. Icons: Phosphor, MIT License.</p>
-    <p class="site-footer__motion"><button class="text-btn" type="button" data-motion-toggle aria-pressed="false"><span class="motion-btn__pause"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><span class="motion-btn__play"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span data-motion-label>Pause Motion</span></button></p>
+    <p class="site-footer__motion"><button class="text-btn" type="button" data-motion-toggle><span class="motion-btn__pause"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><span class="motion-btn__play"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span data-motion-label>Pause Motion</span></button></p>
   </div>
 </footer>
 
-<dialog class="trail" id="trail" data-trail aria-labelledby="trail-title"><div class="trail__panel"><header class="trail__head"><h2 class="trail__title" id="trail-title">Where You Are</h2><button class="icon-btn" type="button" data-trail-close aria-label="Close"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></header><div class="trail__group"><h3 class="trail__h">Your Route <span class="trail__count"><span data-route-visited>1</span>/5</span></h3><ol class="trail__route"><li class="trail__stop is-before" data-route-stop="home"><a href="../" data-ref="home" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Home</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="principles"><a href="../principles/" data-ref="principles" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Principles</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="theplan"><a href="../theplan/" data-ref="theplan" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">The Plan</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="whitepaper"><a href="../whitepaper/" data-ref="whitepaper" data-backlink="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">White Paper</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-current" data-route-stop="massie"><a href="../massie/" data-ref="massie" data-backlink="off" aria-current="page"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Massie</span><span class="trail__state" data-route-state>You Are Here</span></a></li></ol></div><div class="trail__group"><h3 class="trail__h">On This Page</h3><ol class="trail__sections" data-rail><li><a href="#the-man" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Man</span></a></li><li><a href="#record" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Record</span></a></li><li><a href="#common-ground" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Common Ground</span></a></li><li><a href="#two-paths" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Two Paths To 2028</span></a></li><li><a href="#join" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Join The ALP</span></a></li></ol></div><button class="trail__reset" type="button" data-route-reset>Clear Visited Pages</button></div></dialog>
+<dialog class="trail" id="trail" data-trail aria-labelledby="trail-title"><div class="trail__panel"><header class="trail__head"><h2 class="trail__title" id="trail-title">Where You Are</h2><button class="icon-btn" type="button" data-trail-close aria-label="Close"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></header><div class="trail__group"><h3 class="trail__h">Your Route <span class="trail__count"><span data-route-visited>1</span>/5</span></h3><ol class="trail__route"><li class="trail__stop is-before" data-route-stop="home"><a href="../" data-ref="home" data-backlink="off" data-preview="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Home</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="principles"><a href="../principles/" data-ref="principles" data-backlink="off" data-preview="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Principles</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="theplan"><a href="../theplan/" data-ref="theplan" data-backlink="off" data-preview="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">The Plan</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-before" data-route-stop="whitepaper"><a href="../whitepaper/" data-ref="whitepaper" data-backlink="off" data-preview="off"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">White Paper</span><span class="trail__state" data-route-state></span></a></li><li class="trail__stop is-current" data-route-stop="massie"><a href="../massie/" data-ref="massie" data-backlink="off" data-preview="off" aria-current="page"><span class="trail__dot" aria-hidden="true"></span><span class="trail__name">Massie</span><span class="trail__state" data-route-state>You Are Here</span></a></li></ol></div><div class="trail__group"><h3 class="trail__h">On This Page</h3><ol class="trail__sections" data-rail><li><a href="#the-man" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Man</span></a></li><li><a href="#record" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">The Record</span></a></li><li><a href="#common-ground" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Common Ground</span></a></li><li><a href="#two-paths" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Two Paths To 2028</span></a></li><li><a href="#join" data-rail-link><span class="trail__tick" aria-hidden="true"></span><span class="trail__label">Join The ALP</span></a></li></ol></div><button class="trail__reset" type="button" data-route-reset>Clear Visited Pages</button></div></dialog>
 
 <dialog class="menu" id="menu" data-menu aria-labelledby="menu-title">
   <div class="menu__panel">
@@ -372,7 +372,7 @@
       </button>
       <button class="icon-btn" type="button" data-menu-close aria-label="Close Menu"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
     </header>
-    <nav aria-label="All pages">
+    <nav aria-label="All Pages">
       <ul class="menu__list"><li><a href="../"><span class="menu__label">Home</span><span class="menu__sum">Why the party exists, what it stands for and how to join.</span></a></li><li><a href="../principles/"><span class="menu__label">Our Principles</span><span class="menu__sum">The three commitments the party is built on: America First, Freedom and Justice.</span></a></li><li><a href="../theplan/"><span class="menu__label">So What&#x27;s The Plan?</span><span class="menu__sum">Four moves to turn an existing party into a lasting home for the coalition by 2028.</span></a></li><li><a href="../whitepaper/"><span class="menu__label">The White Paper</span><span class="menu__sum">A section-by-section digest of the six-page strategy paper behind the plan.</span></a></li><li><a href="../massie/" aria-current="page"><span class="menu__label">Recruit Massie!</span><span class="menu__sum">Why the coalition wants the Kentucky congressman to run for president.</span></a></li></ul>
     </nav>
     <div class="menu__actions">
@@ -389,7 +389,7 @@
     <span class="pill__section" data-pill-section></span>
   </span>
   <span class="pill__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg></span>
-  <span class="visually-hidden">Open your route and this page's sections</span>
+  <span class="visually-hidden">Open Your Route &amp; This Page's Sections</span>
 </button>
 </body>
 </html>

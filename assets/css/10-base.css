@@ -6,10 +6,33 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 1.25rem);
+  /* The scrollbar's room is kept even while a dialog stops the page scrolling, so nothing shifts. */
+  scrollbar-gutter: stable;
 }
 html.motion-off { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* While a dialog is open the page behind it stays put. */
+html.has-dialog { overflow: hidden; }
+
+/* Room for the sticky header when the page is moved to something: an in-page link's target, or
+   a control in the page that takes the keyboard. It sits on the targets, not on the page, so
+   focus inside the header (which is always on screen) never scrolls the page. */
+main,
+main [id],
+.site-footer [id],
+[data-section],
+main :where(form, [data-join-step], [data-field], [data-required-group]),
+main :where(a[href], button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+/* With JavaScript off nothing can add motion-off, so a request for less motion is honoured here. */
+@media (prefers-reduced-motion: reduce) {
+  html.no-js *, html.no-js *::before, html.no-js *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 
 body {
   margin: 0;

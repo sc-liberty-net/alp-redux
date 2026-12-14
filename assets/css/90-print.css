@@ -1,0 +1,30 @@
+/* Paper. Dark ink on white whatever theme is showing (the dark tokens and the navy panel tokens
+   are screen only, in 00-tokens.css), and nothing printed that only works on a screen.
+   Revealed content is handled in 50-motion.css. */
+
+@media print {
+  html { scroll-behavior: auto; }
+  body { background: none; color: var(--ink); }
+
+  .skip,
+  .site-header__tools,
+  .progress,
+  .rail,
+  .pill,
+  .motion-btn,
+  [data-motion-toggle],
+  .site-footer__motion,
+  .ticker,
+  dialog,
+  .hero__flag { display: none !important; }
+
+  .site-header { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  /* The concept banner stays, as dark text with a rule under it. */
+  .ribbon { background: none; color: var(--ink); border-bottom: 1px solid var(--line-2); }
+
+  /* Panels and filled buttons lose their fill on paper, so they keep an outline instead. */
+  .on-panel { background: none !important; color: var(--ink); border: 1px solid var(--line-2); box-shadow: none; }
+  .site-footer.on-panel { border-width: 1px 0 0; }
+  .btn--accent { --btn-bg: transparent; --btn-fg: var(--ink); --btn-bd: var(--ink); box-shadow: none; }
+}

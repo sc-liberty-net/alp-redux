@@ -42,6 +42,9 @@
 .pop[data-placement="bottom"] { transform: translateY(-6px) scale(0.98); transform-origin: var(--pop-x, 50%) 0; }
 .pop.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
 .pop.is-fixed, .tip.is-fixed, .hint.is-fixed { position: fixed; }
+/* A card or tooltip for something in the page (not the header) is drawn under the pinned header,
+   so when the page carries it up there it slides beneath the header instead of over it. */
+.pop.is-under-header, .tip.is-under-header { z-index: calc(var(--z-header) - 1); }
 
 /* The notch: a small square turned on its corner, half tucked under the edge that faces the target. */
 .pop::before, .hint::before {

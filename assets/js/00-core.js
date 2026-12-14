@@ -39,6 +39,26 @@ setTimeout(function () {
   if (!window.ALP_READY) { root.classList.remove('anim'); }
 }, 0);
 
+/* ---------- page-to-page transitions ----------
+   When the browser abandons a cross-page transition (Back, Forward, a page restored from the back
+   cache), its promises reject and nobody is listening, so the console reports an error that is not
+   one. Catching them here keeps the console for real faults. */
+function quietTransition(event) {
+  var t = event.viewTransition;
+  var ignore = function () { /* the transition was skipped; the page itself is fine */ };
+  if (!t) { return; }
+  ['ready', 'finished', 'updateCallbackDone'].forEach(function (name) {
+    if (t[name] && t[name].catch) { t[name].catch(ignore); }
+  });
+}
+window.addEventListener('pagereveal', quietTransition);
+window.addEventListener('pageswap', quietTransition);
+/* Chromium rejects one it skips without handing it to either event; only this hears that one. */
+window.addEventListener('unhandledrejection', function (event) {
+  var r = event.reason;
+  if (r && r.name === 'AbortError' && /transition/i.test(String(r.message))) { event.preventDefault(); }
+});
+
 /* ---------- theme ---------- */
 var THEME_COLOR = { light: '#f3f5f9', dark: '#060e20' };
 
@@ -60,6 +80,15 @@ doc.addEventListener('click', function (event) {
   var btn = event.target.closest && event.target.closest('[data-theme-toggle]');
   if (!btn) { return; }
   applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+});
+
+/* A page brought back by the Back button is shown exactly as it was left. If the theme was switched
+   on another page in the meantime, follow that choice here too. */
+window.addEventListener('pageshow', function (event) {
+  var saved;
+  if (!event.persisted) { return; }
+  saved = store.get('alp:theme');
+  if (saved === 'light' || saved === 'dark') { applyTheme(saved, false); }
 });
 
 /* Follow the system while the visitor has not chosen for themselves. */

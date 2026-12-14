@@ -437,7 +437,7 @@ function goTo(join, stepIndex, direction) {
 
 /* How much of the top of the window the fixed header covers, as the stylesheet declares it. */
 function headerAllowance() {
-  return parseFloat(window.getComputedStyle(root).scrollPaddingTop) || 0;
+  return parseFloat(window.getComputedStyle(document.getElementById('main') || root).scrollMarginTop) || 0;
 }
 
 /* From a list that runs from large to small, the first block that fits in the room there is. */

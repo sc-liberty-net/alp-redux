@@ -261,6 +261,12 @@ def reload_with_hints_seen(page, seen):
     page.wait_for_timeout(350)
 
 
+def engage(page):
+    """Act like a reader who has started using the page (a key press). Hints about words and links
+    only start looking once the reader has engaged, so nothing pops up over the page as it opens."""
+    page.keyboard.press("Shift")
+
+
 # True when an element holds exactly the build's icon of that name (compared as the browser writes both out).
 ICON_IS = """([s, name]) => {
   const holder = document.createElement('span');
@@ -521,9 +527,11 @@ def _(page):
 def _(page):
     link = 'main a.xref[data-ref="whitepaper#why-not-new"]'
     scroll_into_view(page, link)
+    # Each pointer moves (pointermove) and so arrives (pointerover), as a real one does.
     send = """([s, type]) => {
         const e = document.querySelector(s);
         const r = e.getClientRects()[0];
+        document.body.dispatchEvent(new PointerEvent('pointermove', {bubbles: true, pointerType: type, clientX: r.left - 6, clientY: r.top - 6}));
         e.dispatchEvent(new PointerEvent('pointerover', {bubbles: true, pointerType: type, clientX: r.left + 2, clientY: r.top + 2}));
     }"""
     page.evaluate(send, [link, "touch"])
@@ -534,6 +542,32 @@ def _(page):
 
 
 # ---------- preview cards: Escape and dialogs ----------
+
+@suite.test("a link that slides under a resting mouse opens no card until the mouse itself moves",
+            path="theplan/", storage=NO_HINTS)
+def _(page):
+    page.evaluate("""() => document.querySelector('main').insertAdjacentHTML('afterbegin',
+        '<p style="margin: 0; padding: 30rem 2rem 12rem">' +
+        '<a id="t-slide" class="xref" href="../principles/" data-ref="principles">A Sliding Link</a></p>')""")
+    top = page.evaluate("Math.round(document.querySelector('#t-slide').getBoundingClientRect().top + window.scrollY)")
+    scroll_to(page, top - 300)
+    wait_still(page, "#t-slide")
+    link = rect(page, "#t-slide")
+    x, y = (link["left"] + link["right"]) / 2, (link["top"] + link["bottom"]) / 2 + 120
+    page.mouse.move(x, y, steps=3)
+    page.wait_for_timeout(400)
+    assert not is_open(page), "the resting place chosen for the mouse already shows a card"
+    # The page moves under the resting mouse (here it scrolls; a form step that got shorter does the
+    # same) and the link comes to rest under the mouse.
+    page.evaluate("window.scrollBy({top: -120, left: 0, behavior: 'instant'})")
+    page.wait_for_timeout(900)
+    assert page.evaluate("document.querySelector('#t-slide').matches(':hover')"), "the link did not end up under the mouse"
+    assert not is_open(page), "a card opened for a link the mouse never moved onto"
+    # The reader moves the mouse a little: now it is a real rest on the link.
+    page.mouse.move(x + 3, y, steps=2)
+    wait_open(page)
+    assert page.evaluate(CARD)["title"] == entry(page, "principles")["t"]
+
 
 @suite.test("Escape closes a card inside an open dialog and leaves the dialog open; a second Escape closes the dialog",
             width=375, height=812, mobile=True, storage=NO_HINTS)
@@ -628,24 +662,52 @@ def _(page):
 
 # ---------- preview cards: placement ----------
 
-@suite.test("a card goes above its link, or below when the link is near the top of the window", storage=NO_HINTS)
+@suite.test("a card goes below its link when there is room, so it does not hide what was just read, and above near the bottom of the window",
+            path="theplan/", storage=NO_HINTS)
 def _(page):
-    near_top = "a.site-header__donate"
-    point_at(page, near_top)
-    wait_open(page)
-    card = page.evaluate(CARD)
-    assert card["placement"] == "bottom", card
-    assert_beside(card, rect(page, near_top), CARD_GAP)
-    assert_inside_window(page, card)
-
     roomy = 'main a.xref[data-ref="whitepaper#opportunity"]'
     point_at(page, roomy)
-    page.wait_for_function("t => { const e = document.querySelector('.pop.is-open .pop__title'); return !!e && e.textContent === t; }",
-                           arg=entry(page, "whitepaper#opportunity")["t"])
+    wait_open(page)
+    card = page.evaluate(CARD)
+    target = rect(page, roomy, 0)
+    assert target["top"] - card["height"] - CARD_GAP > 120, "the test link has no room above it either: nothing to choose"
+    assert card["placement"] == "bottom", ("the card opened above its link although there was room below", card, target)
+    assert_beside(card, target, CARD_GAP)
+    assert_inside_window(page, card)
+
+    # Near the bottom of the window there is no room below, so it goes above.
+    park(page)
+    wait_shut(page)
+    page.evaluate("s => document.querySelector(s).scrollIntoView({block: 'end', behavior: 'instant'})", roomy)
+    page.evaluate("window.scrollBy({top: -30, left: 0, behavior: 'instant'})")
+    point_at(page, roomy, scroll=False)
     wait_open(page)
     card = page.evaluate(CARD)
     assert card["placement"] == "top", card
     assert_beside(card, rect(page, roomy, 0), CARD_GAP)
+    assert_inside_window(page, card)
+
+
+@suite.test("a popup for something that only peeks into the bottom of the window sits one gap above it, not further",
+            path="theplan/", storage=NO_HINTS)
+def _(page):
+    # A button pinned so that only its top pixel shows at the bottom of the window. Pinned, so that
+    # keyboard focus does not scroll it into view first; its tooltip goes through the same placing
+    # as a card does.
+    page.evaluate("""() => {
+        document.querySelector('main').insertAdjacentHTML('afterbegin',
+          '<p style="margin: 2rem"><a id="t-before" href="#t-low">Before</a> <button id="t-low" type="button" data-tip="Peeking Out" ' +
+          'style="position: fixed; left: 200px; height: 40px; margin: 0; z-index: 30">Peeking Out</button></p>');
+        document.querySelector('#t-low').style.top = (document.documentElement.clientHeight - 1) + 'px';
+    }""")
+    v = view(page)
+    tab_to(page, "#t-low")
+    wait_open(page, "tip")
+    target = rect(page, "#t-low")
+    assert v["h"] - 1.5 < target["top"] < v["h"], ("the button is not peeking in by a pixel", target, v)
+    tip = page.evaluate(BOX, "tip")
+    assert tip["placement"] == "top", tip
+    assert_beside(tip, target, TIP_GAP)
 
 
 @suite.test("a card for a link at the right edge stays 12px inside the window and its notch still points at the link",
@@ -676,11 +738,12 @@ def _(page):
     assert_beside(card, rect(page, link, 0), CARD_GAP)
 
 
-@suite.test("a link that covers a whole card places its preview against that card's box", storage=NO_HINTS)
+@suite.test("a link that covers a whole card places its preview against that card's box", path="theplan/", storage=NO_HINTS)
 def _(page):
-    link = "[data-preview-anchor] a.stretched"
+    # (The home page's trio and bento links have previews turned off: they would only repeat their card.)
+    link = '[data-preview-anchor] a.stretched:not([data-preview="off"])'
     box_of = RECT.replace("document.querySelector(s)", "document.querySelector(s).closest('[data-preview-anchor]')")
-    key = attr(page, link, "data-ref")
+    key = attr(page, link, "data-ref") or "ext:" + attr(page, link, "data-ext")
     point_at(page, link)
     wait_open(page)
     card = page.evaluate(CARD)
@@ -752,6 +815,58 @@ def _(page):
     assert abs((target["top"] - target_after["top"]) - 140) <= NEAR, "the page did not scroll"
     assert abs((card["top"] - card_after["top"]) - 140) <= NEAR, ("the card did not move with the page", card, card_after)
     assert abs(card["left"] - card_after["left"]) <= NEAR
+
+
+@suite.test("a card the page carries up to the pinned header changes sides below it, and slides under the header, never over it",
+            path="theplan/", storage=NO_HINTS)
+def _(page):
+    link = 'main a.xref[data-ref="whitepaper#why-not-new"]'
+    header_bottom = lambda: page.evaluate("document.querySelector('[data-header]').getBoundingClientRect().bottom")  # noqa: E731
+    # The link near the bottom of the window: no room below, so the card held open by keyboard focus goes above.
+    page.evaluate("s => document.querySelector(s).scrollIntoView({block: 'end', behavior: 'instant'})", link)
+    page.evaluate("window.scrollBy({top: 1200, left: 0, behavior: 'instant'})")
+    page.wait_for_timeout(200)
+    page.evaluate("s => document.querySelector(s).scrollIntoView({block: 'end', behavior: 'instant'})", link)
+    page.evaluate("window.scrollBy({top: 30, left: 0, behavior: 'instant'})")
+    wait_still(page, link)
+    tab_to(page, link)
+    wait_open(page)
+    card = page.evaluate(CARD)
+    assert card["placement"] == "top", card
+    z = page.evaluate("""() => [getComputedStyle(document.querySelector('.pop.is-open')).zIndex,
+                                getComputedStyle(document.querySelector('[data-header]')).zIndex].map(Number)""")
+    assert z[0] < z[1], ("a card for a link in the page is drawn above the pinned header", z)
+
+    # Scroll until the link is just under the header. Above it there is no longer room for the card,
+    # which would now lie over the header: it must come back down, below the link.
+    target = rect(page, link, 0)
+    page.evaluate("y => window.scrollBy({top: y, left: 0, behavior: 'instant'})", target["top"] - (header_bottom() + 30))
+    page.wait_for_function("""([s, hb]) => {
+        const p = document.querySelector('.pop.is-open');
+        if (!p) return false;
+        const r = p.getBoundingClientRect(), b = document.querySelector(s).getClientRects()[0];
+        return p.getAttribute('data-placement') === 'bottom' && Math.abs(r.top - (b.bottom + 10)) <= 1.5 && r.top >= hb;
+    }""", arg=[link, header_bottom()], timeout=4000)
+
+    # Further, the link goes under the header. The card goes with it, under the header too: wherever
+    # it is, no part of the header's area shows the card on top.
+    target = rect(page, link, 0)
+    page.evaluate("y => window.scrollBy({top: y, left: 0, behavior: 'instant'})", target["bottom"] - header_bottom() + 6)
+    page.wait_for_timeout(400)
+    over = page.evaluate("""() => {
+        const p = document.querySelector('.pop.is-open');
+        if (!p) return 'closed';
+        const r = p.getBoundingClientRect(), h = document.querySelector('[data-header]').getBoundingClientRect();
+        const hits = [];
+        for (let x = Math.max(r.left, 1) + 4; x < Math.min(r.right, innerWidth) - 4; x += 24) {
+          for (let y = Math.max(r.top, h.top) + 2; y < Math.min(r.bottom, h.bottom) - 1; y += 6) {
+            const e = document.elementFromPoint(x, y);
+            if (e && p.contains(e)) hits.push([x, y]);
+          }
+        }
+        return hits.length;
+    }""")
+    assert over == "closed" or over == 0, ("the card is drawn over the pinned header", over)
 
 
 @suite.test("a popup for something in the pinned header stays beside it while the page scrolls underneath",
@@ -1176,6 +1291,7 @@ def _(page):
 def _(page):
     assert seen_hints(page) == []
     spot = 'main button.term[data-term="mises-caucus"]'
+    engage(page)
     scroll_into_view(page, spot)
     wait_open(page, "hint")
     first = page.evaluate(BOX, "hint")
@@ -1197,6 +1313,7 @@ def _(page):
 
     # The same place after a reload: the hint that was seen stays away.
     page.reload(wait_until="load")
+    engage(page)
     scroll_into_view(page, spot)
     page.wait_for_timeout(2400)
     again = page.evaluate(BOX, "hint")
@@ -1216,6 +1333,7 @@ def _(page):
 def _(page):
     reload_with_hints_seen(page, ["term", "trail"])
     link = "main a.xref[data-ref]"
+    engage(page)
     # Bring the link into view, and note how long after that the hint turns up.
     page.evaluate("""s => {
         window.__hintAfter = null;
@@ -1245,8 +1363,8 @@ def _(page):
         .filter(a => !a.classList.contains('is-hinted'))
         .flatMap(a => Array.from(a.getClientRects()))
         .map(r => ({left: r.left, top: r.top, right: r.right, bottom: r.bottom}))""")
-    under = [o for o in others if 0 <= o["top"] - target["bottom"] < 40 and o["left"] < hint["right"] and o["right"] > hint["left"]]
-    assert under, "the test expected another marked link right under the hinted one"
+    under = [o for o in others if -0.5 <= o["top"] - target["bottom"] < 40 and o["left"] < hint["right"] and o["right"] > hint["left"]]
+    assert under, ("the test expected another marked link right under the hinted one", target, hint, others[:4])
     assert all(overlap(hint, other) == 0 for other in others), ("the hint hides another marked link", hint, others)
 
     # A link in the ordinary flow of the page gets its hint in page coordinates, so the hint travels
@@ -1272,6 +1390,7 @@ def _(page):
     assert page.evaluate("document.querySelectorAll('.is-hinted').length") == 0
 
     page.reload(wait_until="load")
+    engage(page)
     scroll_into_view(page, link)
     page.wait_for_timeout(2400)
     assert not is_open(page, "hint"), "a hint that was already seen came back"
@@ -1279,6 +1398,7 @@ def _(page):
 
 @suite.test("the glossary hint points at a dotted word", path="theplan/", storage={"alp:hints": '["xref","trail"]'})
 def _(page):
+    engage(page)
     scroll_into_view(page, "main button.term[data-term]")
     wait_open(page, "hint")
     hint = page.evaluate(BOX, "hint")
@@ -1292,7 +1412,69 @@ def _(page):
     assert page.evaluate("document.querySelectorAll('.is-hinted').length") == 0
 
 
-@suite.test("the route hint points at the ring in the header once the reader is past the page head, and stays with it",
+# Every heading and link in the window that a box overlaps (the hint's own target left out).
+COVERS = """kind => {
+    const p = document.querySelector('.' + kind + '.is-open');
+    if (!p) return null;
+    const r = p.getBoundingClientRect();
+    const hit = [];
+    document.querySelectorAll('h1, h2, h3, h4').forEach(e => {
+      if (e.contains(document.querySelector('.is-hinted'))) return;
+      for (const q of e.getClientRects()) {
+        if (q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom) { hit.push(e.textContent.trim().slice(0, 40)); break; }
+      }
+    });
+    return hit;
+}"""
+
+
+@suite.test("no glossary hint over the page as it opens; it waits until the reader has passed the page head",
+            path="theplan/", height=1000, storage={"alp:hints": '["xref","trail"]'})
+def _(page):
+    # Dotted words are in view on the first screen. A hint there would sit on the page's opening lines.
+    first = page.evaluate("""() => Array.from(document.querySelectorAll('main button.term[data-term]'))
+        .some(b => { const r = b.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; })""")
+    assert first, "no dotted word on the first screen: the test proves nothing here"
+    page.wait_for_timeout(2600)
+    assert not is_open(page, "hint"), "a hint popped up over the page before the reader had done anything"
+    assert seen_hints(page) == ["xref", "trail"]
+
+    # Past the page head, a dotted word further down gets the hint.
+    word = page.evaluate("""() => {
+        const all = Array.from(document.querySelectorAll('main button.term[data-term]'));
+        const far = all.find(b => b.getBoundingClientRect().top + scrollY > innerHeight * 1.2);
+        if (!far) return null;
+        far.id = far.id || 't-far-word';
+        return '#' + far.id;
+    }""")
+    assert word, "no dotted word below the first screen"
+    scroll_to(page, 1200)
+    page.wait_for_function("() => document.querySelector('[data-header]').classList.contains('is-deep')")
+    scroll_into_view(page, word)
+    wait_open(page, "hint")
+    assert page.evaluate(BOX, "hint")["text"] == HINT_TEXT["term"]
+    assert page.evaluate(COVERS, "hint") == [], "the hint lies on a heading"
+
+
+@suite.test("a glossary hint goes above its word rather than over a heading just below it",
+            path="theplan/", storage={"alp:hints": '["xref","trail"]'})
+def _(page):
+    page.evaluate("""() => document.querySelector('main').insertAdjacentHTML('afterbegin',
+        '<div style="padding: 16rem 2rem 30rem"><p style="margin: 0">A sentence with a ' +
+        '<button id="t-word" type="button" class="term" data-term="mises-caucus">dotted word</button> in it.</p>' +
+        '<h2 id="t-head" style="margin: 0.25rem 0 0">A Heading Right Under The Word</h2></div>')""")
+    scroll_to(page, 0)
+    engage(page)
+    wait_open(page, "hint")
+    target = page.evaluate(HINTED)
+    assert page.evaluate("document.querySelector('#t-word').classList.contains('is-hinted')"), target
+    hint = page.evaluate(BOX, "hint")
+    assert overlap(hint, rect(page, "#t-head")) == 0, ("the hint covers the heading under its word", hint)
+    assert hint["placement"] == "top", hint
+    assert_beside(hint, target, HINT_GAP)
+
+
+@suite.test("the route hint points at the ring in the header once the reader is past the page head, and stays with it a while",
             storage={"alp:hints": '["xref","term"]'})
 def _(page):
     ring = ".site-header [data-trail-toggle]"
@@ -1309,11 +1491,29 @@ def _(page):
     assert_beside(hint, target, HINT_GAP)
     assert_inside_window(page, hint)
     assert hint["position"] == "fixed", "the ring is pinned to the window, so its hint must be too"
-    scroll_to(page, 2600)
+    scroll_to(page, 1700)
     after = page.evaluate(BOX, "hint")
     assert after is not None and abs(after["top"] - hint["top"]) <= NEAR and abs(after["left"] - hint["left"]) <= NEAR, (hint, after)
     assert has_class(page, ring, "is-hinted")
     assert seen_hints(page) == ["xref", "term", "trail"]
+
+    # The ring never leaves the window, so its hint goes once the reader moves on: a screen further down.
+    scroll_to(page, 1700 + view(page)["h"])
+    wait_shut(page, "hint", timeout=3000)
+    assert not has_class(page, ring, "is-hinted")
+    assert seen_hints(page) == ["xref", "term", "trail"]
+
+
+@suite.test("the route hint goes by itself after a few seconds, even if the reader does not move",
+            storage={"alp:hints": '["xref","term"]'})
+def _(page):
+    scroll_to(page, 1600)
+    wait_open(page, "hint")
+    page.wait_for_timeout(6000)
+    assert is_open(page, "hint"), "the route hint went too soon to be read"
+    wait_shut(page, "hint", timeout=4000)
+    assert seen_hints(page) == ["xref", "term", "trail"]
+    assert page.evaluate("document.querySelectorAll('.is-hinted').length") == 0
 
 
 @suite.test("the route hint is skipped when the ring cannot be seen", storage={"alp:hints": '["xref","term"]'})
@@ -1369,6 +1569,7 @@ def _(page):
 @suite.test("on a phone the marked-link hint says Tap", path="principles/", width=375, height=812, mobile=True,
             storage={"alp:hints": '["term","trail"]'})
 def _(page):
+    engage(page)
     scroll_into_view(page, "main a.xref[data-ref]")
     wait_open(page, "hint")
     hint = page.evaluate(BOX, "hint")
@@ -1390,6 +1591,7 @@ def _(page):
 @suite.test("no hint while a dialog is open; it comes once the dialog has closed", path="principles/",
             storage={"alp:hints": '["term","trail"]'})
 def _(page):
+    engage(page)
     page.evaluate("ALP.openDialog(document.querySelector('[data-menu]'))")
     scroll_into_view(page, "main a.xref[data-ref]")
     page.wait_for_timeout(2400)
@@ -1477,6 +1679,7 @@ def _(page):
     # Use everything the script does, so that anything it sets up late is caught too. The hint goes
     # first: it is the one thing here that turns up by itself, a little after its word comes into view.
     word = 'main button.term[data-term="mises-caucus"]'
+    engage(page)
     scroll_into_view(page, word)
     wait_open(page, "hint")
     page.locator(".hint__close").click()
@@ -1500,14 +1703,16 @@ def _(page):
     # even when the asking itself happens inside a helper of the core script.
     asked = page.evaluate("window.__asked")
     heard = [what for what, lines in asked if any(first < n <= last for n in lines)]
-    for expected in ["click", "pointerover", "pointerout", "pointerdown", "focusin", "focusout", "keydown"]:
+    for expected in ["click", "pointerover", "pointerout", "pointerdown", "pointermove", "focusin", "focusout", "keydown"]:
         assert expected in heard, "the test did not see the script's own " + expected + " listener"
-    for banned in ["scroll", "scrollend", "wheel", "touchmove", "mousemove", "pointermove"]:
+    # (pointermove is allowed: one listener that only notes where the mouse is, so that a link sliding
+    # under a resting mouse is not taken for a hover.)
+    for banned in ["scroll", "scrollend", "wheel", "touchmove", "mousemove"]:
         assert banned not in heard, "the script listens for " + banned
     assert "a repeating timer" not in heard, "the script started a repeating timer"
     # One set of listeners for the whole page, not one per link: about a hundred things on this page show a popup.
     triggers = page.evaluate("document.querySelectorAll('a[data-ref], a[data-ext], button.term, [data-tip]').length")
-    assert triggers > 20 and heard.count("pointerover") == 1 and heard.count("click") <= 6, (triggers, heard)
+    assert triggers > 20 and heard.count("pointerover") == 1 and heard.count("pointermove") == 1 and heard.count("click") <= 6, (triggers, heard)
 
 
 @suite.test("without JavaScript a glossary word reads as plain text and every previewed link is still a real link",

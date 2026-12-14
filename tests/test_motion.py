@@ -111,7 +111,13 @@ RECORDER = r"""(() => {
     if (rec.count) rec.rects.push(String(new Error().stack));
     return box.call(this);
   };
-  add.call(document, 'animationstart', (event) => rec.animations.push(event.animationName), true);
+  rec.entered = [];
+  add.call(document, 'animationstart', (event) => {
+    rec.animations.push(event.animationName);
+    const e = event.target;
+    rec.entered.push({ name: event.animationName, lead: !!(e.closest && e.closest('.hero, .page-head')),
+                       who: e.tagName.toLowerCase() + '.' + String(e.getAttribute('class') || '') + (event.pseudoElement || '') });
+  }, true);
 })();"""
 
 ENTRANCES = ("reveal-up", "reveal-left", "reveal-right", "reveal-scale", "reveal-fade", "word-up")
@@ -288,10 +294,10 @@ def _(page):
     assert page.evaluate("window.ALP_READY") is True
     now = classes(page)
     assert "anim" in now and "motion-off" not in now, now
-    assert becomes_true(page, "() => window.__rec.animations.includes('word-up') && window.__rec.animations.includes('reveal-up')"), \
-        page.evaluate("window.__rec.animations")
+    assert becomes_true(page, "() => window.__rec.entered.some((a) => a.name === 'reveal-up' && a.who.startsWith('h1.hero__title'))"), \
+        page.evaluate("window.__rec.entered")
     for button in page.evaluate(TOGGLES):
-        assert button["pressed"] == "false" and button["label"] == "Pause Motion", button
+        assert button["pressed"] is None and button["label"] == "Pause Motion", button
     hidden = hidden_after_settling(page, in_view=True)
     assert hidden == [], hidden
 
@@ -312,7 +318,7 @@ def _(page):
     buttons = page.evaluate(TOGGLES)
     assert len(buttons) == 2, buttons
     for button in buttons:
-        assert button["label"] == "Play Motion" and button["pressed"] == "true", button
+        assert button["label"] == "Play Motion" and button["pressed"] is None, button
     assert buttons[0]["tip"] == "Play Motion" and buttons[1]["text"] == "Play Motion", buttons
     page.wait_for_timeout(400)
     played = page.evaluate("window.__rec.animations")
@@ -337,7 +343,7 @@ def _(page):
     hidden = hidden_now(page)
     assert hidden == [], hidden
     for button in page.evaluate(TOGGLES):
-        assert button["label"] == "Play Motion" and button["pressed"] == "true", button
+        assert button["label"] == "Play Motion" and button["pressed"] is None, button
     assert becomes_true(page, HAS_FLAG)
 
 
@@ -346,7 +352,7 @@ def _(page):
     now = classes(page)
     assert "anim" in now and "motion-off" not in now, now
     for button in page.evaluate(TOGGLES):
-        assert button["label"] == "Pause Motion" and button["pressed"] == "false", button
+        assert button["label"] == "Pause Motion" and button["pressed"] is None, button
     assert becomes_true(page, HAS_FLAG)
     first = page.evaluate(FLAG)["sum"]
     assert becomes_true(page, when(FLAG, "s.sum !== was"), first), "the ribbons are not moving"
@@ -387,7 +393,7 @@ def _(page):
     assert len(page.evaluate(TOGGLES)) >= 1
     press_toggle(page)
     assert "motion-off" in classes(page)
-    assert all(b["label"] == "Play Motion" and b["pressed"] == "true" for b in page.evaluate(TOGGLES))
+    assert all(b["label"] == "Play Motion" and b["pressed"] is None for b in page.evaluate(TOGGLES))
 
 
 # Notes every value the class list of <html> takes, from before the page's own scripts run.
@@ -429,8 +435,11 @@ def _(page):
     hidden = hidden_now(page)
     assert hidden == [], hidden
     # reveal-fade is left out: while the script was awaited the hero's still stripes faded in, as they are meant to
-    played = [name for name in page.evaluate("window.__rec.animations") if name in ENTRANCES and name != "reveal-fade"]
+    entered = page.evaluate("window.__rec.entered")
+    played = [a for a in entered if a["name"] in ENTRANCES and a["name"] != "reveal-fade" and not a["lead"]]
     assert not played, played                                              # what was already on show did not make an entrance
+    lead = [a["who"] for a in entered if a["lead"] and a["name"] in ENTRANCES]
+    assert len(lead) == len(set(lead)), lead                               # the top of the page made its entrance once
 
 
 # ---------------------------------------------------------------------------------------------
@@ -599,12 +608,14 @@ def _(page):
                 ".map(a => a.animationName + ' on ' + String(a.effect.target.className) + (a.effect.pseudoElement || ''))")
     scroll_into_view(page, ".statement__text", settle=0)                  # some entrances have only just begun
     assert becomes_true(page, "q => eval(q).some(name => !name.includes('::'))", entering), "expected an entrance to be under way"
-    before = page.evaluate(waiting)
+    # The same elements are looked at on paper: an observer may still mark one as arrived in between.
+    before = page.evaluate("Array.from(document.querySelectorAll('[data-reveal]:not(.is-in)'))"
+                           ".map(e => { e.setAttribute('data-test-waiting', ''); return getComputedStyle(e).opacity; })")
     assert len(before) > 3 and all(o == "0" for o in before), before
     page.emulate_media(media="print")
     assert page.evaluate("matchMedia('print').matches") is True
     assert page.evaluate(entering) == [], page.evaluate(entering)
-    on_paper = page.evaluate(waiting)
+    on_paper = page.evaluate("Array.from(document.querySelectorAll('[data-test-waiting]')).map(e => getComputedStyle(e).opacity)")
     assert len(on_paper) == len(before) and all(o == "1" for o in on_paper), on_paper
     hidden = hidden_now(page)
     assert hidden == [], hidden
@@ -643,7 +654,7 @@ SPLIT = r"""async () => {
 }"""
 
 
-@suite.test("a split headline reads exactly as before, word by word, with its emphasis kept")
+@suite.test("the headline at the top of each page is left whole and reads exactly as before")
 def _(page):
     for path in PAGES[:5]:
         if path:
@@ -653,16 +664,30 @@ def _(page):
         assert len(heads) == 1, (path, heads)
         head = heads[0]
         assert head["text"] == head["rawText"], (path, head["text"], head["rawText"])
-        assert head["split"] is True, path
-        assert head["words"] == head["rawWords"] and len(head["words"]) >= 3, (path, head["words"])
-        assert head["shape"] is True and head["loose"] == 0, (path, head)
-        assert head["order"] == [str(n) for n in range(len(head["words"]))], (path, head["order"])
-        assert head["ems"] == head["rawEms"], (path, head["ems"], head["rawEms"])
+        assert head["split"] is False and head["words"] == [], (path, head)   # its entrance is the stylesheet's alone
         assert becomes_true(page, "() => document.querySelector('[data-split]').classList.contains('is-in')"), path
-    page.goto(page.alp_base, wait_until="load")
-    head = page.evaluate(SPLIT)[0]
-    assert head["text"] == HEADLINE, head["text"]
-    assert head["ems"] == [{"text": "America First", "words": ["America", "First"]}], head["ems"]
+
+
+LOWER_SPLIT = '<h2 class="section-title" data-split>The New Home For The <em>America First</em> Movement.</h2>'
+
+
+@suite.test("a split headline further down reads exactly as before, word by word, with its emphasis kept")
+def _(page):
+    serve_changed(page, lambda html: html.replace('<h2 class="section-title" data-reveal>', LOWER_SPLIT + '<h2 class="section-title" data-reveal>', 1))
+    heads = page.evaluate(SPLIT)
+    assert len(heads) == 2 and heads[0]["split"] is False, heads
+    head = heads[1]
+    assert head["text"] == head["rawText"] == HEADLINE, (head["text"], head["rawText"])
+    assert head["split"] is True
+    assert head["words"] == head["rawWords"] and len(head["words"]) >= 3, head["words"]
+    assert head["shape"] is True and head["loose"] == 0, head
+    assert head["order"] == [str(n) for n in range(len(head["words"]))], head["order"]
+    assert head["ems"] == head["rawEms"] == [{"text": "America First", "words": ["America", "First"]}], head["ems"]
+    assert page.evaluate("document.querySelectorAll('[data-split]')[1].classList.contains('is-in')") is False
+    scroll_into_view(page, "[data-split].section-title")
+    assert becomes_true(page, "() => document.querySelectorAll('[data-split]')[1].classList.contains('is-in')")
+    hidden = hidden_after_settling(page, in_view=True)
+    assert hidden == [], hidden
 
 
 READ = r"""() => {
@@ -1006,6 +1031,151 @@ def _(page):
 
 
 # ---------------------------------------------------------------------------------------------
+# The top of the page on a slow connection (B10)
+# ---------------------------------------------------------------------------------------------
+
+LEAD_HIDDEN = r"""() => Array.from(document.querySelectorAll(
+    ':is(.hero, .page-head) :is([data-reveal], [data-split]), :is(.hero, .page-head) [data-stagger] > *'))
+  .filter((e) => e.getClientRects().length && parseFloat(getComputedStyle(e).opacity) < 0.999)
+  .map((e) => e.tagName.toLowerCase() + '.' + String(e.getAttribute('class') || '') + ' opacity ' + getComputedStyle(e).opacity)"""
+
+
+def held_script_check(page, path):
+    held = []
+    script = page.evaluate("fetch(document.querySelector('script[src*=\"site.js\"]').src).then(r => r.text())")
+    page.route("**/assets/site.js*", lambda route: held.append(route))
+    page.goto(page.alp_base + path, wait_until="commit")
+    page.wait_for_selector("h1", state="attached")
+    page.wait_for_timeout(1800)                       # the entrances (under 1.4 s) are over; the head's 2.5 s fallback is not
+    state = page.evaluate("({cls: document.documentElement.className.split(/\\s+/), ready: window.ALP_READY === true, lead: (" + LEAD_HIDDEN + ")()})")
+    assert held, (path, "the script was never requested")
+    assert "anim" in state["cls"] and not state["ready"], (path, state)   # still waiting for the script
+    assert state["lead"] == [], (path, state["lead"])
+    for route in held:
+        route.fulfill(status=200, content_type="text/javascript; charset=utf-8", body=script)
+    assert becomes_true(page, "() => window.ALP_READY === true"), path
+    page.unroute("**/assets/site.js*")
+    page.wait_for_timeout(400)
+    assert page.evaluate(LEAD_HIDDEN) == [], path
+    entered = page.evaluate("window.__rec.entered")
+    lead = [a["who"] for a in entered if a["lead"] and a["name"] in ENTRANCES]
+    assert lead and len(lead) == len(set(lead)), (path, lead)            # played once, before the script, and not again
+
+
+@suite.test("with the script held back, the top of the page still makes its entrance and shows")
+def _(page):
+    page.add_init_script(RECORDER)
+    held_script_check(page, "")
+    held_script_check(page, "principles/")
+
+
+# ---------------------------------------------------------------------------------------------
+# A jump to a stacked card (B1)
+# ---------------------------------------------------------------------------------------------
+
+# Which card is at the reading line, where the page is scrolled to, and whether the cards are stacked.
+AT_LINE = r"""() => {
+  const hit = document.elementFromPoint(innerWidth / 2, innerHeight * 0.3);
+  const card = hit && hit.closest('.stack__card');
+  return { card: card ? card.id : null, y: Math.round(scrollY), hash: location.hash,
+           stackable: document.querySelector('[data-stack]').classList.contains('is-stackable') };
+}"""
+
+JUMPER = r"""(hash) => {
+  let a = document.getElementById('test-jumper');
+  if (!a) {
+    a = document.createElement('a');
+    a.id = 'test-jumper';
+    a.textContent = 'jump';
+    a.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483647;padding:12px;background:#ff0;color:#000';
+    document.body.appendChild(a);
+  }
+  a.setAttribute('href', hash);
+}"""
+
+
+def landed(page, card):
+    """Wait for the page to stop moving, then say which card is at the reading line."""
+    last = None
+    for _ in range(40):
+        rendered(page, 4)
+        now = page.evaluate(AT_LINE)
+        if last and now["y"] == last["y"]:
+            break
+        last = now
+    return now
+
+
+def jump_back_through_stack(page):
+    page.goto(page.alp_base + "principles/#justice", wait_until="load")
+    assert becomes_true(page, when(AT_LINE, "s.stackable && s.card === 'justice'")), page.evaluate(AT_LINE)
+    start = page.evaluate(AT_LINE)
+    for target in ("america-first", "freedom", "justice", "america-first"):
+        page.evaluate(JUMPER, "#" + target)
+        page.locator("#test-jumper").click()
+        now = landed(page, target)
+        assert now["card"] == target and now["hash"] == "#" + target and now["stackable"], (target, now, start)
+    page.evaluate("location.hash = '#freedom'")                           # typed into the address bar
+    now = landed(page, "freedom")
+    assert now["card"] == "freedom", now
+
+
+@suite.test("a jump to an earlier stacked card moves the page to it", path="theplan/", height=800)
+def _(page):
+    jump_back_through_stack(page)
+
+
+@suite.test("a jump to an earlier stacked card moves the page to it with motion paused",
+            path="theplan/", height=800, storage={"alp:motion": "off"})
+def _(page):
+    assert "motion-off" in classes(page)
+    jump_back_through_stack(page)
+
+
+# ---------------------------------------------------------------------------------------------
+# Motion off removes transitions outright (O1), and the ribbons follow a change of screen density (O7)
+# ---------------------------------------------------------------------------------------------
+
+@suite.test("motion off: no element keeps a transition, even one too short to see", reduced_motion=True)
+def _(page):
+    kept = page.evaluate("""() => Array.from(document.querySelectorAll('*'))
+      .filter((e) => { const s = getComputedStyle(e); return s.transitionProperty !== 'none' && s.transitionDuration !== '0s'; })
+      .slice(0, 6).map((e) => { const s = getComputedStyle(e); return e.tagName.toLowerCase() + '.' + String(e.getAttribute('class') || '') + ' ' + s.transitionProperty + ' ' + s.transitionDuration; })""")
+    assert kept == [], kept
+
+
+DENSITY = r"""(() => {
+  const real = window.matchMedia.bind(window);
+  const heard = [];
+  let ratio = 1;
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => ratio });
+  window.matchMedia = (query) => {
+    if (!/resolution/.test(query)) return real(query);
+    return {
+      media: query, matches: true,
+      addEventListener: (type, fn) => { if (type === 'change') heard.push(fn); },
+      removeEventListener: () => {}, addListener: (fn) => heard.push(fn), removeListener: () => {}
+    };
+  };
+  window.__density = (now) => { ratio = now; const told = heard.splice(0); told.forEach((fn) => fn({ matches: false })); return told.length; };
+})();"""
+
+
+@suite.test("the ribbons are redrawn sharp when the window moves to a screen of another density", width=800, height=600)
+def _(page):
+    page.add_init_script(DENSITY)
+    page.reload(wait_until="load")
+    assert becomes_true(page, HAS_FLAG)
+    before = page.evaluate(FLAG)
+    assert before["dpr"] == 1 and before["w"] == before["cssW"], before
+    assert page.evaluate("window.__density(2)") >= 1                     # the script was listening
+    after = page.evaluate(FLAG)
+    assert after["w"] == before["cssW"] * 2 and after["painted"] > 0, after
+    assert page.evaluate("window.__density(1)") >= 1                     # and listens again for the next change
+    assert page.evaluate(FLAG)["w"] == before["cssW"]
+
+
+# ---------------------------------------------------------------------------------------------
 # The marquee
 # ---------------------------------------------------------------------------------------------
 
@@ -1261,10 +1431,12 @@ def _(page):
 # ---------------------------------------------------------------------------------------------
 
 LISTEN = "() => { window.__said = []; document.addEventListener('alp:motion', (e) => window.__said.push(e.detail && e.detail.off)); }"
-PAUSED = [{"pressed": "true", "label": "Play Motion", "tip": "Play Motion", "text": None},
-          {"pressed": "true", "label": "Play Motion", "tip": None, "text": "Play Motion"}]
-PLAYING = [{"pressed": "false", "label": "Pause Motion", "tip": "Pause Motion", "text": None},
-           {"pressed": "false", "label": "Pause Motion", "tip": None, "text": "Pause Motion"}]
+# The name changes with each press, so the buttons carry no aria-pressed: "Play Motion, pressed"
+# would tell a screen reader the opposite of what is happening.
+PAUSED = [{"pressed": None, "label": "Play Motion", "tip": "Play Motion", "text": None},
+          {"pressed": None, "label": "Play Motion", "tip": None, "text": "Play Motion"}]
+PLAYING = [{"pressed": None, "label": "Pause Motion", "tip": "Pause Motion", "text": None},
+           {"pressed": None, "label": "Pause Motion", "tip": None, "text": "Pause Motion"}]
 
 
 @suite.test("Pause Motion stops everything, stays paused after a reload, and Play Motion hides nothing")

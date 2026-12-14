@@ -9,9 +9,9 @@
   "disclaimer": "Mises Caucus · Paid for by Mises PAC",
   "address": "7450 Maynardville Pike, Unit 70873, Knoxville, TN 37938-9998",
   "social": [
-    { "name": "X", "icon": "x", "url": "https://x.com/ALPNational", "tip": "@ALPNational on X" },
-    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/alpnational", "tip": "@alpnational on Instagram" },
-    { "name": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/alpnational", "tip": "ALP National on Facebook" }
+    { "name": "X", "icon": "x", "url": "https://x.com/ALPNational", "tip": "@ALPNational On X" },
+    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/alpnational", "tip": "@alpnational On Instagram" },
+    { "name": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/alpnational", "tip": "ALP National On Facebook" }
   ],
   "nav_order": ["massie", "principles", "theplan"],
   "route_order": ["home", "principles", "theplan", "whitepaper", "massie"],
@@ -95,12 +95,6 @@
       "url": "https://x.com/ALPNational/status/2109709373136355789",
       "meta": "Video post on X, Oct 12, 2026",
       "summary": "A clip of Joe Kent asked for an update on earlier conversations."
-    },
-    "email": {
-      "title": "Contact The Party",
-      "url": "https://americanlibertyparty.com/",
-      "meta": "On americanlibertyparty.com, opens in a new tab",
-      "summary": "The party lists its contact address on its own site."
     }
   },
   "glossary": {

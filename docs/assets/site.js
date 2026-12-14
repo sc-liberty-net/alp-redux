@@ -1,4 +1,4 @@
-window.ALP_DATA = {"base":"https://sc-liberty-net.github.io/alp-redux/","path":"/alp-redux/","route":["home","principles","theplan","whitepaper","massie"],"pages":{"home":{"t":"Home","r":"Home","u":""},"principles":{"t":"Our Principles","r":"Principles","u":"principles/"},"theplan":{"t":"So What's The Plan?","r":"The Plan","u":"theplan/"},"whitepaper":{"t":"The White Paper","r":"White Paper","u":"whitepaper/"},"massie":{"t":"Recruit Massie!","r":"Massie","u":"massie/"},"notfound":{"t":"Page Not Found","r":"Not Found","u":""}},"index":{"ext:official":{"kind":"ext","t":"americanlibertyparty.com","s":"The party's own website. This page is an unofficial redesign concept of it.","m":"The official site, opens in a new tab","href":"https://americanlibertyparty.com/"},"ext:official-join":{"kind":"ext","t":"The Official Sign-Up Form","s":"The live form on the party's own site. Sign-ups made there reach the party.","m":"On americanlibertyparty.com, opens in a new tab","href":"https://americanlibertyparty.com/"},"ext:donate":{"kind":"ext","t":"Donate","s":"The party's own donation page, hosted by Anedot. This concept handles no money.","m":"Anedot, opens in a new tab","href":"https://secure.anedot.com/mises-pac/alp"},"ext:whitepaper-pdf":{"kind":"ext","t":"The White Paper (PDF)","s":"The full text: Building a Durable Third Lane for the America First, Liberty, MAHA, and Independent Coalition.","m":"PDF, 6 pages, on americanlibertyparty.com","href":"https://americanlibertyparty.com/wp-content/uploads/2026/10/alp-white-paper.pdf"},"ext:x-draft":{"kind":"ext","t":"The Draft Massie Post","s":"The party asks who else wants to draft Rep. Thomas Massie.","m":"Video post on X, Nov 3, 2026","href":"https://x.com/ALPNational/status/2117757317576003848"},"ext:x-baker":{"kind":"ext","t":"Josiah Baker On Real America's Voice","s":"Baker tells Eric Bolling how the ALP got its start and who the coalition is.","m":"Video post on X, Oct 12, 2026","href":"https://x.com/ALPNational/status/2109710409108484098"},"ext:x-kent":{"kind":"ext","t":"Joe Kent Takes A Question","s":"A clip of Joe Kent asked for an update on earlier conversations.","m":"Video post on X, Oct 12, 2026","href":"https://x.com/ALPNational/status/2109709373136355789"},"ext:email":{"kind":"ext","t":"Contact The Party","s":"The party lists its contact address on its own site.","m":"On americanlibertyparty.com, opens in a new tab","href":"https://americanlibertyparty.com/"},"term:ballot-access":{"kind":"term","t":"Ballot Access","s":"The rules a party or candidate must meet to be printed on a state's ballot: petition signatures, vote thresholds, filing deadlines. Every state sets its own."},"term:bylaws":{"kind":"term","t":"Bylaws","s":"A party's internal rulebook: who governs it, how officers and delegates are chosen, and how the rules themselves get changed."},"term:two-thirds":{"kind":"term","t":"Two-Thirds Vote","s":"A supermajority: two of every three delegates voting. The plan relies on one to change the Libertarian Party's bylaws and name at a national convention."},"term:mises-caucus":{"kind":"term","t":"Mises Caucus","s":"An organized caucus inside the Libertarian Party, named for the economist Ludwig von Mises. Its slate won the party's national leadership in 2022."},"term:parliamentarian":{"kind":"term","t":"Parliamentarian","s":"An expert in rules of order who advises a body on how to run its meetings and votes correctly."},"term:prime-act":{"kind":"term","t":"PRIME Act","s":"The Processing Revival and Intrastate Meat Exemption Act, a Massie bill that would let states allow custom-slaughtered meat to be sold within the state."},"term:maha":{"kind":"term","t":"MAHA","s":"Make America Healthy Again, the health-freedom movement associated with Robert F. Kennedy Jr."},"term:second-amendment":{"kind":"term","t":"Second Amendment","s":"The part of the Bill of Rights that protects the right of the people to keep and bear arms. Often shortened to 2A."},"term:kingmaker":{"kind":"term","t":"Kingmaker Strategy","s":"Using a ballot line and endorsements to tip close races, in exchange for concessions from the candidate who benefits."},"term:delegate":{"kind":"term","t":"Delegate","s":"A member chosen through a state party to vote at the national convention, where officers are elected and bylaws are changed."},"term:state-affiliate":{"kind":"term","t":"State Affiliate","s":"A state-level party organization recognized by the national party. Affiliates hold the ballot lines and send delegates to the national convention."},"term:third-lane":{"kind":"term","t":"Third Lane","s":"The white paper's phrase for a durable political home outside the two major parties."},"term:uniparty":{"kind":"term","t":"Uniparty","s":"The party's word for the two major parties acting as one establishment."},"home":{"kind":"page","t":"The New Home For The America First Movement","s":"Why the party exists, what it stands for and how to join.","k":"American Liberty Party","u":""},"home#why":{"kind":"section","t":"Why Now","s":"Promises of change went unkept, whoever held power. That is why the party is being built.","k":"Home","u":"#why"},"home#principles":{"kind":"section","t":"What We Stand For","s":"America First, Freedom and Justice: the three principles, one line each.","k":"Home","u":"#principles"},"home#plan":{"kind":"section","t":"So What's The Plan?","s":"Four moves, from an existing party's machinery to a renamed party in 2028.","k":"Home","u":"#plan"},"home#massie":{"kind":"section","t":"Draft Massie","s":"Why the coalition wants Rep. Thomas Massie to run for president.","k":"Home","u":"#massie"},"home#join":{"kind":"section","t":"Join The ALP","s":"The sign-up form in three short steps. In this concept it checks your entries and sends nothing.","k":"Home","u":"#join"},"principles":{"kind":"page","t":"Our Core Principles","s":"The three commitments the party is built on: America First, Freedom and Justice.","k":"American Liberty Party","u":"principles/"},"principles#america-first":{"kind":"section","t":"America First","s":"Government's first duty is to its own people: their rights, their security, their sovereignty and their interests.","k":"Our Principles","u":"principles/#america-first"},"principles#freedom":{"kind":"section","t":"Freedom","s":"A birthright, not a privilege: speech, conscience, opportunity and the life you choose, with equal respect for others.","k":"Our Principles","u":"principles/#freedom"},"principles#justice":{"kind":"section","t":"Justice","s":"One standard under the law: protection for the innocent, due process for the accused, accountability for the guilty.","k":"Our Principles","u":"principles/#justice"},"principles#join":{"kind":"section","t":"Join The ALP","s":"The sign-up form in three short steps. In this concept it checks your entries and sends nothing.","k":"Our Principles","u":"principles/#join"},"theplan":{"kind":"page","t":"The Path To Victory","s":"Four moves to turn an existing party into a lasting home for the coalition by 2028.","k":"American Liberty Party","u":"theplan/"},"theplan#head-start":{"kind":"section","t":"The Operational Head-Start","s":"The Mises Caucus already runs the Libertarian Party's machinery and will do the groundwork.","k":"So What's The Plan?","u":"theplan/#head-start"},"theplan#issue-focused":{"kind":"section","t":"Issue-Focused","s":"Built on what the 2024 coalition was promised: America First, anti-corruption, free speech and no new wars.","k":"So What's The Plan?","u":"theplan/#issue-focused"},"theplan#the-play":{"kind":"section","t":"The Play","s":"Take control of the Libertarian Party, then rename and rebuild it with a two-thirds vote at its 2028 convention.","k":"So What's The Plan?","u":"theplan/#the-play"},"theplan#leverage":{"kind":"section","t":"Strategic Leverage","s":"The party can endorse, run its own candidates or hold back, race by race. Leverage comes before electoral power.","k":"So What's The Plan?","u":"theplan/#leverage"},"theplan#why-it-works":{"kind":"section","t":"Why It Will Actually Work","s":"The research behind the plan: why this beats starting a new party, and how a real third lane gets built.","k":"So What's The Plan?","u":"theplan/#why-it-works"},"theplan#media":{"kind":"section","t":"Media & Insights","s":"Three posts from the party on X: the Draft Massie post, Josiah Baker on television, and a Joe Kent clip.","k":"So What's The Plan?","u":"theplan/#media"},"whitepaper":{"kind":"page","t":"The White Paper","s":"A section-by-section digest of the six-page strategy paper behind the plan.","k":"American Liberty Party","u":"whitepaper/"},"whitepaper#summary":{"kind":"section","t":"Executive Summary","s":"The coalition that is realigning politics has no lasting institution. The answer: repurpose the Libertarian Party.","k":"The White Paper","u":"whitepaper/#summary"},"whitepaper#opportunity":{"kind":"section","t":"The Political Opportunity","s":"The coalition already exists and agrees on ten priorities. What it lacks is infrastructure.","k":"The White Paper","u":"whitepaper/#opportunity"},"whitepaper#why-fail":{"kind":"section","t":"Why Existing Efforts Fail","s":"Campaigns are temporary and parties are permanent. Each independent run builds nothing that lasts.","k":"The White Paper","u":"whitepaper/#why-fail"},"whitepaper#why-not-new":{"kind":"section","t":"Why Not Build A New Party?","s":"Because it is the most expensive and least efficient path: nine things to build at once, in all fifty states.","k":"The White Paper","u":"whitepaper/#why-not-new"},"whitepaper#vehicle":{"kind":"section","t":"The Libertarian Party Is The Vehicle","s":"A weak party that owns valuable infrastructure: ballot lines, affiliates, conventions and decades of continuity.","k":"The White Paper","u":"whitepaper/#vehicle"},"whitepaper#proposal":{"kind":"section","t":"The Proposal","s":"Use the Mises Caucus to turn the Libertarian Party into the American Liberty Party in time for 2028.","k":"The White Paper","u":"whitepaper/#proposal"},"whitepaper#massie-opportunity":{"kind":"section","t":"The Thomas Massie Opportunity","s":"Massie is the strategy's natural focal point, whether he runs with the party or as a Republican.","k":"The White Paper","u":"whitepaper/#massie-opportunity"},"whitepaper#moment":{"kind":"section","t":"Why This Moment Is Different","s":"Three things earlier third-party efforts lacked: a coalition, independent media and existing infrastructure.","k":"The White Paper","u":"whitepaper/#moment"},"whitepaper#ask":{"kind":"section","t":"The Ask","s":"Arrive at the February 2028 convention with overwhelming support. That takes audiences, credibility and foot soldiers.","k":"The White Paper","u":"whitepaper/#ask"},"whitepaper#conclusion":{"kind":"section","t":"Conclusion","s":"The paper closes with urgency: stop debating and act, to revive and complete the American Revolution.","k":"The White Paper","u":"whitepaper/#conclusion"},"massie":{"kind":"page","t":"Draft Thomas Massie For President","s":"Why the coalition wants the Kentucky congressman to run for president.","k":"American Liberty Party","u":"massie/"},"massie#the-man":{"kind":"section","t":"The Man","s":"An MIT-educated inventor and entrepreneur who lives on a solar-powered Kentucky homestead he built himself.","k":"Recruit Massie!","u":"massie/#the-man"},"massie#record":{"kind":"section","t":"The Record","s":"Against runaway spending and reckless wars, for constitutional liberties, and a leader of the push to release the Epstein files.","k":"Recruit Massie!","u":"massie/#record"},"massie#common-ground":{"kind":"section","t":"Common Ground","s":"Americans who disagree on nearly everything else agree on him. That is why the coalition wants him to run.","k":"Recruit Massie!","u":"massie/#common-ground"},"massie#two-paths":{"kind":"section","t":"Two Paths To 2028","s":"Whether Massie runs with the ALP or as a Republican, the white paper argues the party matters to his campaign.","k":"Recruit Massie!","u":"massie/#two-paths"},"massie#join":{"kind":"section","t":"Join The ALP","s":"The sign-up form in three short steps. In this concept it checks your entries and sends nothing.","k":"Recruit Massie!","u":"massie/#join"},"notfound":{"kind":"page","t":"Page Not Found","s":"That page is not on the route.","k":"American Liberty Party","u":""}},"icons":{"arrow":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z\"/></svg>","arrow_up_right":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z\"/></svg>","close":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"/></svg>","file":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z\"/></svg>","pdf":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z\"/></svg>","link":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M87.5,151.52l64-64a12,12,0,0,1,17,17l-64,64a12,12,0,0,1-17-17Zm131-114a60.08,60.08,0,0,0-84.87,0L103.51,67.61a12,12,0,0,0,17,17l30.07-30.06a36,36,0,0,1,50.93,50.92L171.4,135.52a12,12,0,1,0,17,17l30.08-30.06A60.09,60.09,0,0,0,218.45,37.55ZM135.52,171.4l-30.07,30.08a36,36,0,0,1-50.92-50.93l30.06-30.07a12,12,0,0,0-17-17L37.55,133.58a60,60,0,0,0,84.88,84.87l30.06-30.07a12,12,0,0,0-17-17Z\"/></svg>","info":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>","signpost":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M246,106.65,212.33,69.3A16,16,0,0,0,200.44,64H136V32a8,8,0,0,0-16,0V64H40A16,16,0,0,0,24,80v64a16,16,0,0,0,16,16h80v64a8,8,0,0,0,16,0V160h64.44a16,16,0,0,0,11.89-5.3L246,117.35A8,8,0,0,0,246,106.65ZM200.44,144H40V80H200.44l28.8,32Z\"/></svg>","play":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z\"/></svg>","mail":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/></svg>","check":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/></svg>","x":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z\"/></svg>","path":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z\"/></svg>","cursor":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M88,24V16a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM16,104h8a8,8,0,0,0,0-16H16a8,8,0,0,0,0,16ZM124.42,39.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.31-7.16l-8,16A8,8,0,0,0,124.42,39.16Zm-96,81.69-16,8a8,8,0,0,0,7.16,14.31l16-8a8,8,0,1,0-7.16-14.31ZM219.31,184a16,16,0,0,1,0,22.63l-12.68,12.68a16,16,0,0,1-22.63,0L132.7,168,115,214.09c0,.1-.08.21-.13.32a15.83,15.83,0,0,1-14.6,9.59l-.79,0a15.83,15.83,0,0,1-14.41-11L32.8,52.92A16,16,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.32.13L168,132.69ZM208,195.31,156.69,144h0a16,16,0,0,1,4.93-26l.32-.14,45.95-17.64L48,48l52.2,159.86,17.65-46c0-.11.08-.22.13-.33a16,16,0,0,1,11.69-9.34,16.72,16.72,0,0,1,3-.28,16,16,0,0,1,11.3,4.69L195.31,208Z\"/></svg>","tap":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z\"/></svg>"}};
+window.ALP_DATA = {"base":"https://sc-liberty-net.github.io/alp-redux/","path":"/alp-redux/","route":["home","principles","theplan","whitepaper","massie"],"pages":{"home":{"t":"Home","r":"Home","u":""},"principles":{"t":"Our Principles","r":"Principles","u":"principles/"},"theplan":{"t":"So What's The Plan?","r":"The Plan","u":"theplan/"},"whitepaper":{"t":"The White Paper","r":"White Paper","u":"whitepaper/"},"massie":{"t":"Recruit Massie!","r":"Massie","u":"massie/"},"notfound":{"t":"Page Not Found","r":"Not Found","u":""}},"index":{"ext:official":{"kind":"ext","t":"americanlibertyparty.com","s":"The party's own website. This page is an unofficial redesign concept of it.","m":"The official site, opens in a new tab","href":"https://americanlibertyparty.com/"},"ext:official-join":{"kind":"ext","t":"The Official Sign-Up Form","s":"The live form on the party's own site. Sign-ups made there reach the party.","m":"On americanlibertyparty.com, opens in a new tab","href":"https://americanlibertyparty.com/"},"ext:donate":{"kind":"ext","t":"Donate","s":"The party's own donation page, hosted by Anedot. This concept handles no money.","m":"Anedot, opens in a new tab","href":"https://secure.anedot.com/mises-pac/alp"},"ext:whitepaper-pdf":{"kind":"ext","t":"The White Paper (PDF)","s":"The full text: Building a Durable Third Lane for the America First, Liberty, MAHA, and Independent Coalition.","m":"PDF, 6 pages, on americanlibertyparty.com","href":"https://americanlibertyparty.com/wp-content/uploads/2026/10/alp-white-paper.pdf"},"ext:x-draft":{"kind":"ext","t":"The Draft Massie Post","s":"The party asks who else wants to draft Rep. Thomas Massie.","m":"Video post on X, Nov 3, 2026","href":"https://x.com/ALPNational/status/2117757317576003848"},"ext:x-baker":{"kind":"ext","t":"Josiah Baker On Real America's Voice","s":"Baker tells Eric Bolling how the ALP got its start and who the coalition is.","m":"Video post on X, Oct 12, 2026","href":"https://x.com/ALPNational/status/2109710409108484098"},"ext:x-kent":{"kind":"ext","t":"Joe Kent Takes A Question","s":"A clip of Joe Kent asked for an update on earlier conversations.","m":"Video post on X, Oct 12, 2026","href":"https://x.com/ALPNational/status/2109709373136355789"},"term:ballot-access":{"kind":"term","t":"Ballot Access","s":"The rules a party or candidate must meet to be printed on a state's ballot: petition signatures, vote thresholds, filing deadlines. Every state sets its own."},"term:bylaws":{"kind":"term","t":"Bylaws","s":"A party's internal rulebook: who governs it, how officers and delegates are chosen, and how the rules themselves get changed."},"term:two-thirds":{"kind":"term","t":"Two-Thirds Vote","s":"A supermajority: two of every three delegates voting. The plan relies on one to change the Libertarian Party's bylaws and name at a national convention."},"term:mises-caucus":{"kind":"term","t":"Mises Caucus","s":"An organized caucus inside the Libertarian Party, named for the economist Ludwig von Mises. Its slate won the party's national leadership in 2022."},"term:parliamentarian":{"kind":"term","t":"Parliamentarian","s":"An expert in rules of order who advises a body on how to run its meetings and votes correctly."},"term:prime-act":{"kind":"term","t":"PRIME Act","s":"The Processing Revival and Intrastate Meat Exemption Act, a Massie bill that would let states allow custom-slaughtered meat to be sold within the state."},"term:maha":{"kind":"term","t":"MAHA","s":"Make America Healthy Again, the health-freedom movement associated with Robert F. Kennedy Jr."},"term:second-amendment":{"kind":"term","t":"Second Amendment","s":"The part of the Bill of Rights that protects the right of the people to keep and bear arms. Often shortened to 2A."},"term:kingmaker":{"kind":"term","t":"Kingmaker Strategy","s":"Using a ballot line and endorsements to tip close races, in exchange for concessions from the candidate who benefits."},"term:delegate":{"kind":"term","t":"Delegate","s":"A member chosen through a state party to vote at the national convention, where officers are elected and bylaws are changed."},"term:state-affiliate":{"kind":"term","t":"State Affiliate","s":"A state-level party organization recognized by the national party. Affiliates hold the ballot lines and send delegates to the national convention."},"term:third-lane":{"kind":"term","t":"Third Lane","s":"The white paper's phrase for a durable political home outside the two major parties."},"term:uniparty":{"kind":"term","t":"Uniparty","s":"The party's word for the two major parties acting as one establishment."},"home":{"kind":"page","t":"The New Home For The America First Movement","s":"Why the party exists, what it stands for and how to join.","k":"American Liberty Party","u":""},"home#why":{"kind":"section","t":"Why Now","s":"Promises of change went unkept, whoever held power. That is why the party is being built.","k":"Home","u":"#why"},"home#principles":{"kind":"section","t":"What We Stand For","s":"America First, Freedom and Justice: the three principles, one line each.","k":"Home","u":"#principles"},"home#plan":{"kind":"section","t":"So What's The Plan?","s":"Four moves, from an existing party's machinery to a renamed party in 2028.","k":"Home","u":"#plan"},"home#massie":{"kind":"section","t":"Draft Massie","s":"Why the coalition wants Rep. Thomas Massie to run for president.","k":"Home","u":"#massie"},"home#join":{"kind":"section","t":"Join The ALP","s":"The sign-up form in three short steps. In this concept it checks your entries and sends nothing.","k":"Home","u":"#join"},"principles":{"kind":"page","t":"Our Core Principles","s":"The three commitments the party is built on: America First, Freedom and Justice.","k":"American Liberty Party","u":"principles/"},"principles#america-first":{"kind":"section","t":"America First","s":"Government's first duty is to its own people: their rights, their security, their sovereignty and their interests.","k":"Our Principles","u":"principles/#america-first"},"principles#freedom":{"kind":"section","t":"Freedom","s":"A birthright, not a privilege: speech, conscience, opportunity and the life you choose, with equal respect for others.","k":"Our Principles","u":"principles/#freedom"},"principles#justice":{"kind":"section","t":"Justice","s":"One standard under the law: protection for the innocent, due process for the accused, accountability for the guilty.","k":"Our Principles","u":"principles/#justice"},"principles#join":{"kind":"section","t":"Join The ALP","s":"The sign-up form in three short steps. In this concept it checks your entries and sends nothing.","k":"Our Principles","u":"principles/#join"},"theplan":{"kind":"page","t":"The Path To Victory","s":"Four moves to turn an existing party into a lasting home for the coalition by 2028.","k":"American Liberty Party","u":"theplan/"},"theplan#head-start":{"kind":"section","t":"The Operational Head-Start","s":"The Mises Caucus won the Libertarian Party's leadership in 2022 and will do the groundwork.","k":"So What's The Plan?","u":"theplan/#head-start"},"theplan#issue-focused":{"kind":"section","t":"Issue-Focused","s":"Built on what the 2024 coalition was promised: America First, anti-corruption, free speech and no new wars.","k":"So What's The Plan?","u":"theplan/#issue-focused"},"theplan#the-play":{"kind":"section","t":"The Play","s":"Take control of the Libertarian Party, then rename and rebuild it with a two-thirds vote at its 2028 convention.","k":"So What's The Plan?","u":"theplan/#the-play"},"theplan#leverage":{"kind":"section","t":"Strategic Leverage","s":"The party can endorse, run its own candidates or hold back, race by race. Leverage comes before electoral power.","k":"So What's The Plan?","u":"theplan/#leverage"},"theplan#why-it-works":{"kind":"section","t":"Why It Will Actually Work","s":"The research behind the plan: why this beats starting a new party, and how a real third lane gets built.","k":"So What's The Plan?","u":"theplan/#why-it-works"},"theplan#media":{"kind":"section","t":"Media & Insights","s":"Three posts from the party on X: the Draft Massie post, Josiah Baker on television, and a Joe Kent clip.","k":"So What's The Plan?","u":"theplan/#media"},"whitepaper":{"kind":"page","t":"The White Paper","s":"A section-by-section digest of the six-page strategy paper behind the plan.","k":"American Liberty Party","u":"whitepaper/"},"whitepaper#summary":{"kind":"section","t":"Executive Summary","s":"The coalition that is realigning politics has no lasting institution. The answer: repurpose the Libertarian Party.","k":"The White Paper","u":"whitepaper/#summary"},"whitepaper#opportunity":{"kind":"section","t":"The Political Opportunity","s":"The coalition already exists and agrees on ten priorities. What it lacks is infrastructure.","k":"The White Paper","u":"whitepaper/#opportunity"},"whitepaper#why-fail":{"kind":"section","t":"Why Existing Efforts Fail","s":"Campaigns are temporary and parties are permanent. Each independent run builds nothing that lasts.","k":"The White Paper","u":"whitepaper/#why-fail"},"whitepaper#why-not-new":{"kind":"section","t":"Why Not Build A New Party?","s":"Because it is the most expensive and least efficient path: nine things to build at once, in all fifty states.","k":"The White Paper","u":"whitepaper/#why-not-new"},"whitepaper#vehicle":{"kind":"section","t":"The Libertarian Party Is The Vehicle","s":"A weak party that owns valuable infrastructure: ballot lines, affiliates, conventions and decades of continuity.","k":"The White Paper","u":"whitepaper/#vehicle"},"whitepaper#proposal":{"kind":"section","t":"The Proposal","s":"Use the Mises Caucus to turn the Libertarian Party into the American Liberty Party in time for 2028.","k":"The White Paper","u":"whitepaper/#proposal"},"whitepaper#massie-opportunity":{"kind":"section","t":"The Thomas Massie Opportunity","s":"Massie is the strategy's natural focal point, whether he runs with the party or as a Republican.","k":"The White Paper","u":"whitepaper/#massie-opportunity"},"whitepaper#moment":{"kind":"section","t":"Why This Moment Is Different","s":"Three things earlier third-party efforts lacked: a coalition, independent media and existing infrastructure.","k":"The White Paper","u":"whitepaper/#moment"},"whitepaper#ask":{"kind":"section","t":"The Ask","s":"Arrive at the February 2028 convention with overwhelming support. That takes audiences, credibility and foot soldiers.","k":"The White Paper","u":"whitepaper/#ask"},"whitepaper#conclusion":{"kind":"section","t":"Conclusion","s":"The paper closes with urgency: stop debating and act, to revive and complete the American Revolution.","k":"The White Paper","u":"whitepaper/#conclusion"},"massie":{"kind":"page","t":"Draft Thomas Massie For President","s":"Why the coalition wants the Kentucky congressman to run for president.","k":"American Liberty Party","u":"massie/"},"massie#the-man":{"kind":"section","t":"The Man","s":"An MIT-educated inventor and entrepreneur who lives on a solar-powered Kentucky homestead he built himself.","k":"Recruit Massie!","u":"massie/#the-man"},"massie#record":{"kind":"section","t":"The Record","s":"Against runaway spending and reckless wars, for constitutional liberties, and a leader of the push to release the Epstein files.","k":"Recruit Massie!","u":"massie/#record"},"massie#common-ground":{"kind":"section","t":"Common Ground","s":"Americans who disagree on nearly everything else agree on him. That is why the coalition wants him to run.","k":"Recruit Massie!","u":"massie/#common-ground"},"massie#two-paths":{"kind":"section","t":"Two Paths To 2028","s":"Whether Massie runs with the ALP or as a Republican, the white paper argues the party matters to his campaign.","k":"Recruit Massie!","u":"massie/#two-paths"},"massie#join":{"kind":"section","t":"Join The ALP","s":"The sign-up form in three short steps. In this concept it checks your entries and sends nothing.","k":"Recruit Massie!","u":"massie/#join"},"notfound":{"kind":"page","t":"Page Not Found","s":"That page is not on the route.","k":"American Liberty Party","u":""}},"icons":{"arrow":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z\"/></svg>","arrow_up_right":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z\"/></svg>","close":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"/></svg>","file":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z\"/></svg>","pdf":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z\"/></svg>","link":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M87.5,151.52l64-64a12,12,0,0,1,17,17l-64,64a12,12,0,0,1-17-17Zm131-114a60.08,60.08,0,0,0-84.87,0L103.51,67.61a12,12,0,0,0,17,17l30.07-30.06a36,36,0,0,1,50.93,50.92L171.4,135.52a12,12,0,1,0,17,17l30.08-30.06A60.09,60.09,0,0,0,218.45,37.55ZM135.52,171.4l-30.07,30.08a36,36,0,0,1-50.92-50.93l30.06-30.07a12,12,0,0,0-17-17L37.55,133.58a60,60,0,0,0,84.88,84.87l30.06-30.07a12,12,0,0,0-17-17Z\"/></svg>","info":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>","signpost":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M246,106.65,212.33,69.3A16,16,0,0,0,200.44,64H136V32a8,8,0,0,0-16,0V64H40A16,16,0,0,0,24,80v64a16,16,0,0,0,16,16h80v64a8,8,0,0,0,16,0V160h64.44a16,16,0,0,0,11.89-5.3L246,117.35A8,8,0,0,0,246,106.65ZM200.44,144H40V80H200.44l28.8,32Z\"/></svg>","play":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z\"/></svg>","mail":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/></svg>","check":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/></svg>","x":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z\"/></svg>","path":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z\"/></svg>","cursor":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M88,24V16a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM16,104h8a8,8,0,0,0,0-16H16a8,8,0,0,0,0,16ZM124.42,39.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.31-7.16l-8,16A8,8,0,0,0,124.42,39.16Zm-96,81.69-16,8a8,8,0,0,0,7.16,14.31l16-8a8,8,0,1,0-7.16-14.31ZM219.31,184a16,16,0,0,1,0,22.63l-12.68,12.68a16,16,0,0,1-22.63,0L132.7,168,115,214.09c0,.1-.08.21-.13.32a15.83,15.83,0,0,1-14.6,9.59l-.79,0a15.83,15.83,0,0,1-14.41-11L32.8,52.92A16,16,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.32.13L168,132.69ZM208,195.31,156.69,144h0a16,16,0,0,1,4.93-26l.32-.14,45.95-17.64L48,48l52.2,159.86,17.65-46c0-.11.08-.22.13-.33a16,16,0,0,1,11.69-9.34,16.72,16.72,0,0,1,3-.28,16,16,0,0,1,11.3,4.69L195.31,208Z\"/></svg>","tap":"<svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z\"/></svg>"}};
 
 /* 00-core.js */
 ;(function () {
@@ -44,6 +44,26 @@ setTimeout(function () {
   if (!window.ALP_READY) { root.classList.remove('anim'); }
 }, 0);
 
+/* ---------- page-to-page transitions ----------
+   When the browser abandons a cross-page transition (Back, Forward, a page restored from the back
+   cache), its promises reject and nobody is listening, so the console reports an error that is not
+   one. Catching them here keeps the console for real faults. */
+function quietTransition(event) {
+  var t = event.viewTransition;
+  var ignore = function () { /* the transition was skipped; the page itself is fine */ };
+  if (!t) { return; }
+  ['ready', 'finished', 'updateCallbackDone'].forEach(function (name) {
+    if (t[name] && t[name].catch) { t[name].catch(ignore); }
+  });
+}
+window.addEventListener('pagereveal', quietTransition);
+window.addEventListener('pageswap', quietTransition);
+/* Chromium rejects one it skips without handing it to either event; only this hears that one. */
+window.addEventListener('unhandledrejection', function (event) {
+  var r = event.reason;
+  if (r && r.name === 'AbortError' && /transition/i.test(String(r.message))) { event.preventDefault(); }
+});
+
 /* ---------- theme ---------- */
 var THEME_COLOR = { light: '#f3f5f9', dark: '#060e20' };
 
@@ -65,6 +85,15 @@ doc.addEventListener('click', function (event) {
   var btn = event.target.closest && event.target.closest('[data-theme-toggle]');
   if (!btn) { return; }
   applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+});
+
+/* A page brought back by the Back button is shown exactly as it was left. If the theme was switched
+   on another page in the meantime, follow that choice here too. */
+window.addEventListener('pageshow', function (event) {
+  var saved;
+  if (!event.persisted) { return; }
+  saved = store.get('alp:theme');
+  if (saved === 'light' || saved === 'dark') { applyTheme(saved, false); }
 });
 
 /* Follow the system while the visitor has not chosen for themselves. */
@@ -169,6 +198,9 @@ var root = doc.documentElement;
 /* ---------- settings ---------- */
 
 var REVEALS = '[data-reveal], [data-stagger], [data-split]';
+/* The block at the top of a page. Its entrances run from the stylesheet alone (50-motion.css),
+   so a slow connection never leaves the first screen blank while this script is on its way. */
+var LEAD = '.hero, .page-head';
 
 /* Something has "come into view" once its top edge is clear of the bottom 8% of the window. The
    watched area also reaches far above the window, so whatever the reader has already passed
@@ -578,6 +610,41 @@ function stackPiece(stack) {
   cards.forEach(function (card) { sizeWatcher.observe(card); });
   sizeWatcher.observe(headerRuler);
   sizeWatcher.observe(windowRuler);
+
+  /* A jump to a card (the rail, the "Where You Are" panel, any #link) while the cards are stuck
+     would barely move the page: the browser measures the card where it is pinned, already under
+     the header. So the card is measured where the layout puts it with stacking off for a moment,
+     and the page is sent there. The browser still makes the jump itself (address, history,
+     keyboard place); this only corrects where it lands. The page's own scroll-behavior decides
+     whether the move glides or is instant, so paused or reduced motion jumps at once. */
+  function cardFor(id) {
+    var card = id ? doc.getElementById(id) : null;
+    return card && cards.indexOf(card) !== -1 ? card : null;
+  }
+  function hashId(hash) {
+    var id = (hash || '').slice(1);
+    try { return decodeURIComponent(id); } catch (err) { return id; }
+  }
+  function landOn(card) {
+    var top;
+    var allowance;
+    if (!card || !piece.stackable) { return; }
+    stack.classList.remove('is-stackable');
+    allowance = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(card).scrollMarginTop) || 0);
+    top = card.getBoundingClientRect().top + window.scrollY - allowance;
+    stack.classList.add('is-stackable');
+    window.scrollTo(0, Math.max(0, Math.round(top)));
+  }
+  /* On window, so it runs after every other click handler and can see one that cancelled the jump. */
+  window.addEventListener('click', guarded(function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    var card;
+    if (!link || event.defaultPrevented || !piece.stackable || !link.hash) { return; }
+    if (link.href.split('#')[0] !== location.href.split('#')[0]) { return; }
+    card = cardFor(hashId(link.hash));
+    if (card) { requestAnimationFrame(guarded(function () { landOn(card); })); }   /* after the browser's own jump */
+  }));
+  window.addEventListener('hashchange', guarded(function () { landOn(cardFor(hashId(location.hash))); }));
   return piece;
 }
 
@@ -865,6 +932,19 @@ function flyFlag(canvas) {
     resize(box.width, box.height);
   })).observe(canvas);
 
+  /* Moving the window to a screen with a different pixel density changes no size the observer
+     above can see, yet the canvas needs more or fewer drawing pixels to stay sharp. A query for
+     the current density stops matching when that happens; it is then asked again for the new one. */
+  function watchDensity() {
+    var query = window.matchMedia ? window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)') : null;
+    if (!query || !query.addEventListener) { return; }
+    query.addEventListener('change', guarded(function () {
+      if (width) { resize(width, height); }
+      watchDensity();
+    }), { once: true });
+  }
+  watchDensity();
+
   new IntersectionObserver(guarded(function (entries) {
     onScreen = entries[entries.length - 1].isIntersecting;
     refresh();
@@ -896,12 +976,14 @@ function setUpFlags() {
 
 /* ---------- the Pause Motion button ---------- */
 
-/* The label always names what a press will do next. */
+/* The label always names what a press will do next. Because the name changes, the button carries
+   no pressed state as well: "Play Motion, pressed" would tell a screen reader the opposite of
+   what is happening. */
 function labelMotionButtons() {
   var off = motionIsOff();
   var text = off ? 'Play Motion' : 'Pause Motion';
   ALP.$$('[data-motion-toggle]').forEach(function (button) {
-    button.setAttribute('aria-pressed', off ? 'true' : 'false');
+    button.removeAttribute('aria-pressed');
     button.setAttribute('aria-label', text);
     if (button.hasAttribute('data-tip')) { button.setAttribute('data-tip', text); }
     ALP.$$('[data-motion-label]', button).forEach(function (label) { label.textContent = text; });
@@ -964,21 +1046,49 @@ function watchMotionButtons() {
   }));
 }
 
+/* The system's "reduce motion" setting can change while the page is open. Follow it the way the
+   page head does when a page loads: a choice the visitor made with the button comes first. */
+function watchSystemSetting() {
+  var query = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (!query || !query.addEventListener) { return; }
+  query.addEventListener('change', guarded(function (event) {
+    var saved = ALP.store.get('alp:motion');
+    if (saved === 'on' || saved === 'off') { return; }
+    if (!!event.matches !== motionIsOff()) { setMotion(!!event.matches, false); }
+  }));
+}
+
 /* ---------- start ---------- */
 
 function startMotion() {
   ALP.$$('[data-marquee]').forEach(setUpMarquee);
-  ALP.$$('[data-split]').forEach(splitHeadline);
+  /* The headline at the top of a page makes its entrance from the stylesheet alone, so it shows
+     even while this script is still on its way. Splitting it now would only replay that entrance. */
+  ALP.$$('[data-split]').forEach(function (heading) {
+    if (!heading.closest(LEAD)) { splitHeadline(heading); }
+  });
   ALP.$$('[data-read]').forEach(function (paragraph) { pieces.push(readingPiece(paragraph)); });
   ALP.$$('[data-path]').forEach(function (path) { pieces.push(pathPiece(path)); });
   ALP.$$('[data-stack]').forEach(function (stack) { pieces.push(stackPiece(stack)); });
 
   labelMotionButtons();
-  if (motionIsOff()) { settleEverything(); } else { watchReveals(); }
+  if (motionIsOff()) {
+    settleEverything();
+  } else if (!root.classList.contains('anim')) {
+    /* Motion is wanted, but this script arrived so late that the page head gave up waiting and took
+       "anim" away, so the visitor is already looking at the whole page. Bring "anim" back the way
+       Play Motion does, with everything marked as arrived first: the ribbons, the marquee and the
+       button then agree with each other, and nothing on the page is hidden again. */
+    settleEverything();
+    root.classList.add('anim');
+  } else {
+    watchReveals();
+  }
   watchPieces();
   watchPointer();
   setUpFlags();
   watchMotionButtons();
+  watchSystemSetting();
 }
 
 if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
@@ -1363,6 +1473,10 @@ function onTrailClick(event) {
   /* close first, or the jump would happen out of sight behind the panel */
   var link = target.closest('a[href]');
   if (link && trail.contains(link) && jumpsWithinPage(link)) {
+    /* The reader is going to that section, and as the browser makes the jump it puts the
+       keyboard's place there too. Handing the focus back to the button that opened the panel
+       would take it away again: the next Tab would carry on from the header, not the section. */
+    trailOpener = null;
     ALP.closeDialog(trail);
     showTrailState();
   }
@@ -1375,6 +1489,14 @@ function startTrail() {
   trailToggles = $$('[data-trail-toggle]');
   trailStatus = findTrailStatus();
   trail.addEventListener('close', onTrailClosed);
+  /* Firefox's Back button can bring the page back with the panel still open, as it was when a
+     route link inside it was followed. The reader came back to the page, not to the panel. */
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && trail.open) {
+      ALP.closeDialog(trail);
+      showTrailState();
+    }
+  });
   showTrailState();
 }
 
@@ -1423,6 +1545,7 @@ var OPEN_AFTER = { card: 120, tip: 350 };    /* how long the mouse must rest bef
 var CLOSE_AFTER = 100;                       /* time allowed to move the mouse from a link onto its card */
 var DWELL = 1200;                            /* how long a link must be in view before a hint points at it */
 var FADE = 260;                              /* the CSS fade-out takes 240; after this a closed box leaves the page */
+var HINT_RETIRE = 8000;                      /* a hint for something in the pinned header goes after this long */
 
 var HINT_KEY = 'alp:hints';
 var HINT_IDS = ['xref', 'term', 'trail'];
@@ -1437,6 +1560,11 @@ var cardEl = null;
 var tipEl = null;
 /* The trigger the mouse is over right now, if any. */
 var hovered = null;
+/* The last place the mouse really moved to: { x, y, t } (t is the event's timeStamp), or null. */
+var lastMove = null;
+/* A trigger the mouse arrived on without moving (the page moved under a resting mouse). It opens
+   only once the mouse itself moves: { shows, x, y }, or null. */
+var stillOver = null;
 var lastPointerType = '';
 /* True after a press inside the open card: the reader is selecting its text, so it must stay. */
 var pressInBox = false;
@@ -1460,6 +1588,9 @@ var hintShown = false;
 /* Links and words a hint could point at: { el, id, timer, ready }. */
 var hintSpots = [];
 var hintSpotWatch = null;
+/* Words and links are only looked for once the reader has engaged with the page (passed the page
+   head, or pressed a key or the mouse), so no hint lands on the first screen as the page opens. */
+var spotsWaiting = false;
 var trailReady = false;
 var hintRetryTimer = 0;
 /* Features the reader has already used on this page view. Nobody needs a hint about those. */
@@ -1688,15 +1819,54 @@ function choosePlace(spot, size, view, gap, prefer, topLimit, mustClear) {
   if (mustClear && !fits) { return null; }
 
   /* The size we read is rounded to whole pixels, so allow one more pixel at the far edges. */
-  var maxX = Math.max(EDGE, Math.floor(view.w - EDGE - size.w) - 1);
   var maxY = Math.max(topLimit, Math.floor(view.h - EDGE - size.h) - 1);
-  var x = clamp(Math.round(spot.aimX - size.w / 2), EDGE, maxX);
-  var y = side === 'top' ? rect.top - gap - size.h : rect.bottom + gap;
-  y = clamp(Math.round(y), topLimit, maxY);
+  var across = placeAcross(spot, size, view);
+  /* Each side is held in only at its own far edge: a box above its target is kept below topLimit,
+     a box below its target is kept above the window's bottom. (Holding a box above its target off
+     the bottom edge too would push it away from a target that only peeks into the window.) */
+  var y = side === 'top' ? Math.max(Math.round(rect.top - gap - size.h), topLimit)
+    : Math.min(Math.round(rect.bottom + gap), maxY);
+  return { x: across.x, y: y, side: side, notch: across.notch };
+}
 
+/* Left to right: centred on the aim, but never closer than EDGE to the window's sides. */
+function placeAcross(spot, size, view) {
+  var maxX = Math.max(EDGE, Math.floor(view.w - EDGE - size.w) - 1);
+  var x = clamp(Math.round(spot.aimX - size.w / 2), EDGE, maxX);
   /* The little notch points at the target even when the box had to slide sideways. */
   var notch = clamp(Math.round(spot.aimX - x), 16, Math.max(16, size.w - 16));
-  return { x: x, y: y, side: side, notch: notch };
+  return { x: x, y: 0, side: 'top', notch: notch };
+}
+
+/* Is the target wholly above or below the window? That happens when the keyboard lands on a link
+   the browser has yet to scroll to (Chrome reports the focus first and then glides the page
+   there), and when the window changes size while an open card's link is scrolled out of view.
+   For something in the page, "above the window" starts at the bottom of the pinned header (top). */
+function isOutOfWindow(rect, view, top) {
+  return rect.bottom <= (top || 0) || rect.top >= view.h;
+}
+
+/* The highest a popup may reach in the window. A popup for something in the page stays below the
+   pinned header, and is drawn under it (is-under-header) if the page carries it up there; one for
+   something in the header itself, or in a dialog, only keeps EDGE from the window's top. */
+function headerLimit(el, footing) {
+  if (footing.type === 'dialog') { return 0; }
+  var header = siteHeader();
+  if (!header || header.contains(el)) { return 0; }
+  return Math.max(EDGE, Math.round(header.getBoundingClientRect().bottom) + 4);
+}
+
+/* The place for a box whose target is out of the window: beside the target where it is, not held
+   inside the window, so the two are together when the target is scrolled into view. Above, or
+   below when above would be off the top of the page (pageTop, in window coordinates). */
+function placeUnseen(spot, size, view, gap, pageTop) {
+  var at = placeAcross(spot, size, view);
+  at.y = Math.round(spot.rect.top - gap - size.h);
+  if (at.y < pageTop + EDGE) {
+    at.side = 'bottom';
+    at.y = Math.round(spot.rect.bottom + gap);
+  }
+  return at;
 }
 
 function writePlace(box, footing, origin, at, gap) {
@@ -1795,7 +1965,9 @@ function differs(a, b) { return Math.abs(a - b) > 0.5; }
 
 function disarmWatch(item) {
   if (item.io) { item.io.disconnect(); }
+  if (item.sizeWatch) { item.sizeWatch.disconnect(); }
   item.io = null;
+  item.sizeWatch = null;
 }
 
 /* What the target is measured against: its dialog, the window (null) or the page.
@@ -1821,21 +1993,31 @@ function armWatch(item) {
   for (var i = 0; i <= steps; i++) { thresholds.push(i / steps); }
 
   var io = null;
+  var check = function () {
+    if (item.io !== io) { return; }
+    var now = snapshot(item.anchor, frame);
+    var moved = differs(now.left, before.left) || differs(now.top, before.top) ||
+      differs(now.width, before.width) || differs(now.height, before.height);
+    if (moved) { item.moved(); return; }
+    /* The target is where it was but its footing changed size, so the rectangle we drew is stale. */
+    if (differs(now.frameWidth, before.frameWidth) || differs(now.frameHeight, before.frameHeight)) { armWatch(item); }
+  };
   try {
-    io = new IntersectionObserver(function () {
-      if (item.io !== io) { return; }
-      var now = snapshot(item.anchor, frame);
-      var moved = differs(now.left, before.left) || differs(now.top, before.top) ||
-        differs(now.width, before.width) || differs(now.height, before.height);
-      if (moved) { item.moved(); return; }
-      /* The target is where it was but its footing changed size, so the rectangle we drew is stale. */
-      if (differs(now.frameWidth, before.frameWidth) || differs(now.frameHeight, before.frameHeight)) { armWatch(item); }
-    }, { root: frame, rootMargin: before.margin.join('px ') + 'px', threshold: thresholds });
+    io = new IntersectionObserver(check, { root: frame, rootMargin: before.margin.join('px ') + 'px', threshold: thresholds });
   } catch (err) {
     return;
   }
   io.observe(item.anchor);
   item.io = io;
+
+  /* The rectangle's far sides are measured from the footing's far sides. When the page grows
+     above the target, the target and the bottom of the page move down together and the overlap
+     stays whole, so the observer above says nothing. A change in the footing's size is therefore
+     watched as well, and the target is looked at again when it happens. */
+  if (frame && 'ResizeObserver' in window) {
+    item.sizeWatch = new ResizeObserver(check);
+    item.sizeWatch.observe(frame);
+  }
 }
 
 /* ---------- cards and tooltips: placing ---------- */
@@ -1907,11 +2089,74 @@ function positionPopup(popup) {
   var view = viewport();
   var footing = footingFor(popup.trigger);
   var origin = footingOrigin(footing);
-  var at = choosePlace(spot, size, view, GAP[popup.kind], 'top', EDGE, false);
+  var limit = headerLimit(popup.trigger, footing);
+  var unseen = isOutOfWindow(spot.rect, view, limit);
+  /* A card opens below its link when there is room, so it does not hide the lines the reader has
+     just read (a heading or the sentence above). A tooltip opens above, as tooltips do. */
+  var prefer = popup.kind === 'card' ? 'bottom' : 'top';
+  var at = unseen ? placeUnseen(spot, size, view, GAP[popup.kind], origin.y)
+    : choosePlace(spot, size, view, GAP[popup.kind], prefer, limit || EDGE, false);
 
   popup.footing = footing;
+  popup.limit = limit;
+  popup.box.classList.toggle('is-under-header', limit > 0);
   writePlace(popup.box, footing, origin, at, GAP[popup.kind]);
+  if (unseen) { awaitArrival(popup); } else { stopArrival(popup); }
+  armEdge(popup);
   return true;
+}
+
+/* ---------- a popup carried up to the pinned header ----------
+   A popup for something in the page travels with the page. Scrolling can carry it up to the pinned
+   header (a card above its link, or a card held open by keyboard focus or a click). An
+   IntersectionObserver on the popup itself, against the window less the header, says when its top
+   reaches the header; then it is placed again: below its link, or, when the link has gone under the
+   header too, beside the link up there, where it slides under the header (is-under-header). */
+function stopEdge(popup) {
+  if (popup.edge) { popup.edge.disconnect(); }
+  popup.edge = null;
+  popup.edgeLimit = 0;
+}
+
+function armEdge(popup) {
+  if (!popup.limit || !('IntersectionObserver' in window)) { stopEdge(popup); return; }
+  if (popup.edge && popup.edgeLimit === popup.limit) { return; }
+  stopEdge(popup);
+  var io = null;
+  io = new IntersectionObserver(function () {
+    if (popup.edge !== io || current !== popup || popup.arrival) { return; }
+    /* Where the box's top is now, from where it was put (the easing-in transform left out). */
+    var top = parseFloat(popup.box.style.top) + footingOrigin(popup.footing).y;
+    var limit = headerLimit(popup.trigger, popup.footing);
+    if (top < limit - 1 || limit !== popup.limit) { popup.moved(); }
+  }, { rootMargin: '-' + popup.limit + 'px 0px 0px 0px', threshold: [0, 1] });
+  io.observe(popup.box);
+  popup.edge = io;
+  popup.edgeLimit = popup.limit;
+}
+
+/* A popup that was placed while its target was out of the window is placed again, properly, once
+   the target has come into view. No scroll listener: an IntersectionObserver on the target against
+   the window, kept only until the target has arrived (or the popup closes). */
+function stopArrival(popup) {
+  if (popup.arrival) { popup.arrival.disconnect(); }
+  popup.arrival = null;
+}
+
+function awaitArrival(popup) {
+  if (popup.arrival || !('IntersectionObserver' in window)) { return; }
+  var io = null;
+  io = new IntersectionObserver(function (entries) {
+    if (popup.arrival !== io) { return; }
+    var last = entries[entries.length - 1];
+    /* Wait until enough of the target shows for the box to sit at its proper distance from it. */
+    var enough = Math.min(24, last.boundingClientRect.height * 0.7);
+    if (!last.isIntersecting || last.intersectionRect.height < enough) { return; }
+    stopArrival(popup);
+    if (current === popup && positionPopup(popup)) { armWatch(popup); }
+  }, { rootMargin: '-' + (popup.limit || 0) + 'px 0px 0px 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+  io.observe(popup.anchor);
+  popup.arrival = io;
 }
 
 /* ---------- cards and tooltips: the link to the trigger for screen readers ---------- */
@@ -2060,6 +2305,11 @@ function openPopup(shows, reason, point) {
     described: null,
     textWatch: null,
     io: null,
+    sizeWatch: null,
+    arrival: null,
+    limit: 0,                 /* the pinned header's bottom, for something in the page (see headerLimit) */
+    edge: null,
+    edgeLimit: 0,
     moved: null
   };
   popup.moved = function () {
@@ -2092,6 +2342,8 @@ function closePopup(atOnce) {
   stopCloseTimer();
   pressInBox = false;
   disarmWatch(popup);
+  stopArrival(popup);
+  stopEdge(popup);
   if (popup.textWatch) { popup.textWatch.disconnect(); }
   popup.textWatch = null;
 
@@ -2310,25 +2562,31 @@ function isCovered(el) {
   return true;
 }
 
-/* Would a hint box at this place lie on top of another link or button near its target? (Marked
-   links often come in a short list, one under the other, and the hint should not hide the next one.) */
+/* How much would a hint box at this place hide? 2 when it lies on another link or button, 1 when
+   only on a heading, 0 when on neither. (Marked links often come in a short list, one under the
+   other, and the hint should not hide the next one; a dotted word often sits just under or over a
+   heading the reader is about to read. Hiding something to press is worse than hiding a heading.)
+   The whole page is looked at, so a link in the side rail beside the text counts too. */
 function liesOnAnother(hint, at, size) {
-  var near = hint.target.closest('section, article, aside, nav, header, footer, main') || doc.body;
-  var others = near.querySelectorAll('a[href], button');
+  var others = doc.querySelectorAll('a[href], button, h1, h2, h3, h4');
+  var worst = 0;
   for (var i = 0; i < others.length; i++) {
     var el = others[i];
     if (el === hint.target || el.contains(hint.target) || hint.box.contains(el)) { continue; }
+    var weight = /^H\d$/.test(el.nodeName) ? 1 : 2;
+    if (weight <= worst || !isOnScreen(el)) { continue; }   /* a hidden rail or menu hides nothing */
     var parts = el.getClientRects();
     for (var j = 0; j < parts.length; j++) {
       var r = parts[j];
-      if (r.right > at.x && r.left < at.x + size.w && r.bottom > at.y && r.top < at.y + size.h) { return true; }
+      if (r.right > at.x && r.left < at.x + size.w && r.bottom > at.y && r.top < at.y + size.h) { worst = weight; break; }
     }
+    if (worst === 2) { return worst; }
   }
-  return false;
+  return worst;
 }
 
 /* Put the hint below its target, or above when there is no room below or when it would hide a
-   neighbouring link there and would not above. It is never allowed to cover the target, and a hint
+   neighbouring link or heading there and would hide less above. It is never allowed to cover the target, and a hint
    for something in the page stays clear of the pinned header. Returns false when no such place exists. */
 function placeHint(hint) {
   var rect = hint.anchor.getBoundingClientRect();
@@ -2345,9 +2603,10 @@ function placeHint(hint) {
   var spot = { rect: rect, aimX: rect.left + rect.width / 2 };
   var at = choosePlace(spot, size, view, GAP.hint, 'bottom', topLimit, true);
   if (!at) { return false; }
-  if (at.side === 'bottom' && liesOnAnother(hint, at, size)) {
+  var below = at.side === 'bottom' ? liesOnAnother(hint, at, size) : 0;
+  if (below) {
     var above = choosePlace(spot, size, view, GAP.hint, 'top', topLimit, true);
-    if (above && above.side === 'top' && !liesOnAnother(hint, above, size)) { at = above; }
+    if (above && above.side === 'top' && liesOnAnother(hint, above, size) < below) { at = above; }
   }
 
   hint.footing = footing;
@@ -2372,6 +2631,9 @@ function dismissHint() {
   disarmWatch(hint);
   if (hint.viewWatch) { hint.viewWatch.disconnect(); }
   if (hint.dialogWatch) { hint.dialogWatch.disconnect(); }
+  if (hint.leaveWatch) { hint.leaveWatch.disconnect(); }
+  clearTimeout(hint.retireTimer);
+  detach(hint.mark);
   hint.target.classList.remove('is-hinted');
 
   /* If the keyboard was on "Got It", hand focus to the thing the hint was about. */
@@ -2409,6 +2671,32 @@ function watchHint(hint) {
     });
     hint.dialogWatch.observe(doc.body, { attributes: true, attributeFilter: ['open'], subtree: true });
   }
+
+  if (header && header.contains(hint.target)) { retireWhenMovedOn(hint); }
+}
+
+/* Something in the pinned header never leaves the window, so the rule above never takes its hint
+   down, and the hint would sit over the text at every scroll position. It goes instead once the
+   reader has moved on: after HINT_RETIRE (one timer, run once), or once they have scrolled half a
+   window away from where it appeared. That is noticed without a scroll listener: an invisible box
+   the size of the window is laid in the page where the window is now, and an IntersectionObserver
+   reports when less than half of it is still in the window. (It was marked seen when it showed.) */
+function retireWhenMovedOn(hint) {
+  hint.retireTimer = setTimeout(function () {
+    if (hintUp === hint) { dismissHint(); }
+  }, HINT_RETIRE);
+
+  var mark = make('div', '');
+  mark.setAttribute('aria-hidden', 'true');
+  mark.style.cssText = 'position:absolute;left:0;width:1px;visibility:hidden;pointer-events:none;' +
+    'top:' + Math.round(-footingOrigin({ type: 'page' }).y) + 'px;height:' + root.clientHeight + 'px';
+  doc.body.appendChild(mark);
+  hint.mark = mark;
+  hint.leaveWatch = new IntersectionObserver(function (entries) {
+    var last = entries[entries.length - 1];
+    if (hintUp === hint && last.intersectionRatio < 0.5) { dismissHint(); }
+  }, { threshold: [0, 0.5] });
+  hint.leaveWatch.observe(mark);
 }
 
 /* Try to show one hint. Returns true when it is now on screen. */
@@ -2419,7 +2707,8 @@ function showHint(id, target) {
 
   var hint = {
     id: id, target: target, anchor: target, box: hintEl,
-    footing: null, underPage: false, io: null, moved: null, viewWatch: null, dialogWatch: null
+    footing: null, underPage: false, io: null, moved: null, viewWatch: null, dialogWatch: null,
+    leaveWatch: null, retireTimer: 0, mark: null
   };
   var words = fillHint(hint.box, id);
   if (!placeHint(hint)) { hint.box.textContent = ''; return false; }
@@ -2500,8 +2789,29 @@ function collectHintSpots(list, id) {
 }
 
 function onDeep(event) {
-  trailReady = !!(event && event.detail && event.detail.deep);
+  var deep = !!(event && event.detail && event.detail.deep);
+  if (deep) { watchHintSpots(); }
+  trailReady = deep && readSeenHints().indexOf('trail') === -1;
   if (trailReady) { tryHints(); }
+}
+
+/* The reader has engaged with the page: start looking for words and links a hint could point at.
+   They are gathered now rather than at the start, so anything the page has added meanwhile counts. */
+function watchHintSpots() {
+  if (!spotsWaiting) { return; }
+  spotsWaiting = false;
+  if (!hintEl || hintShown) { return; }
+  var seen = readSeenHints();
+  var main = ALP.$('main');
+  if (!main) { return; }
+  if (seen.indexOf('xref') === -1) { collectHintSpots(ALP.$$('a.xref', main), 'xref'); }
+  if (seen.indexOf('term') === -1) { collectHintSpots(ALP.$$('button.term[data-term]', main), 'term'); }
+  if (!hintSpots.length) { return; }
+  hintSpotWatch = new IntersectionObserver(onHintSpotsSeen, {
+    rootMargin: '-' + headerHeight() + 'px 0px 0px 0px',
+    threshold: [0, 0.98]
+  });
+  hintSpots.forEach(function (spot) { hintSpotWatch.observe(spot.el); });
 }
 
 function setUpHints() {
@@ -2516,22 +2826,12 @@ function setUpHints() {
   hintEl.setAttribute('role', 'status');
   doc.body.appendChild(hintEl);
 
-  var main = ALP.$('main');
-  if (main && left.indexOf('xref') !== -1) { collectHintSpots(ALP.$$('a.xref', main), 'xref'); }
-  if (main && left.indexOf('term') !== -1) { collectHintSpots(ALP.$$('button.term[data-term]', main), 'term'); }
-  if (hintSpots.length) {
-    hintSpotWatch = new IntersectionObserver(onHintSpotsSeen, {
-      rootMargin: '-' + headerHeight() + 'px 0px 0px 0px',
-      threshold: [0, 0.98]
-    });
-    hintSpots.forEach(function (spot) { hintSpotWatch.observe(spot.el); });
-  }
-
-  if (left.indexOf('trail') !== -1) {
-    doc.addEventListener('alp:deep', onDeep);
-    var header = siteHeader();
-    if (header && header.classList.contains('is-deep')) { onDeep({ detail: { deep: true } }); }
-  }
+  /* Words and links wait until the reader has passed the page head (alp:deep) or pressed a key or
+     the mouse (onKeyDown, onPointerDown); the route ring waits for the page head too. */
+  spotsWaiting = left.indexOf('xref') !== -1 || left.indexOf('term') !== -1;
+  doc.addEventListener('alp:deep', onDeep);
+  var header = siteHeader();
+  if (header && header.classList.contains('is-deep')) { onDeep({ detail: { deep: true } }); }
 }
 
 /* ---------- events: one set of listeners on the document for every trigger ---------- */
@@ -2555,6 +2855,7 @@ function onPointerOver(event) {
     }
   }
 
+  stillOver = null;
   if (!shows || (current && current.trigger === shows.el)) { cancelPending(); return; }
   if (pending && pending.el === shows.el) { return; }
   cancelPending();
@@ -2562,6 +2863,36 @@ function onPointerOver(event) {
      card that was just put away with a click or Escape does not come straight back. */
   var cameFrom = event.relatedTarget ? findHoverTrigger(event.relatedTarget) : null;
   if (cameFrom && cameFrom.el === shows.el) { return; }
+  /* The page moved under a mouse that is resting (a step of the form got shorter, the page
+     scrolled, something above grew): the link came to the mouse, not the mouse to the link. Then
+     nothing opens until the mouse itself moves. */
+  if (!cameByMoving(event)) {
+    stillOver = { shows: shows, x: event.clientX, y: event.clientY };
+    return;
+  }
+  startPending(shows, { x: event.clientX, y: event.clientY });
+}
+
+/* Did this pointerover come from the mouse moving? A browser reports the move that crossed into an
+   element at a new spot, or with the same time stamp as the move itself; an arrival caused by the
+   page moving comes later, at the spot where the mouse was already resting. With no move seen yet,
+   it waits for one. */
+function cameByMoving(event) {
+  if (!lastMove) { return false; }
+  if (Math.abs(event.clientX - lastMove.x) > 0.5 || Math.abs(event.clientY - lastMove.y) > 0.5) { return true; }
+  return Math.abs(event.timeStamp - lastMove.t) < 1;
+}
+
+/* This only notes where the mouse is. The one time it does more is when a trigger slid under a
+   resting mouse (stillOver): the first real move over it opens its card as a normal rest would. */
+function onPointerMove(event) {
+  if (event.pointerType === 'touch') { return; }
+  lastMove = { x: event.clientX, y: event.clientY, t: event.timeStamp };
+  if (!stillOver) { return; }
+  if (Math.abs(event.clientX - stillOver.x) <= 0.5 && Math.abs(event.clientY - stillOver.y) <= 0.5) { return; }
+  var shows = stillOver.shows;
+  stillOver = null;
+  if (hovered !== shows.el || isGone(shows.el) || (current && current.trigger === shows.el)) { return; }
   startPending(shows, { x: event.clientX, y: event.clientY });
 }
 
@@ -2570,6 +2901,7 @@ function onPointerOut(event) {
   if (event.relatedTarget) { return; }                /* it went to another element: onPointerOver sees that */
   /* The mouse left the page altogether. */
   hovered = null;
+  stillOver = null;
   cancelPending();
   if (current && current.hover) {
     current.hover = false;
@@ -2580,7 +2912,9 @@ function onPointerOut(event) {
 function onPointerDown(event) {
   lastPointerType = event.pointerType || 'mouse';
   keyboardMode = false;
+  stillOver = null;
   cancelPending();                                    /* a press is not a rest */
+  watchHintSpots();                                   /* the reader is using the page */
   var target = elementOf(event.target);
   pressInBox = !!current && !!target && current.box.contains(target);
   if (!current || !target || pressInBox) { return; }
@@ -2648,6 +2982,7 @@ function stopKey(event) {
    underneath stays open and focus does not move. With nothing of ours open, Escape is left
    entirely alone (a hint is dismissed along the way, without stopping the key). */
 function onKeyDown(event) {
+  watchHintSpots();                                   /* the reader is using the page */
   var isEscape = event.key === 'Escape' || event.key === 'Esc';
   if (!isEscape) {
     keyboardMode = true;
@@ -2709,6 +3044,7 @@ function primeTerms() {
 function start() {
   doc.addEventListener('pointerover', onPointerOver);
   doc.addEventListener('pointerout', onPointerOut);
+  doc.addEventListener('pointermove', onPointerMove, { passive: true });
   doc.addEventListener('pointerdown', onPointerDown);
   doc.addEventListener('focusin', onFocusIn);
   doc.addEventListener('focusout', onFocusOut);
@@ -3092,17 +3428,88 @@ function playEntrance(join, direction) {
   join.entranceTimer = window.setTimeout(function () { stopEntrance(join); }, ENTRANCE_GUARD_MS);
 }
 
+/* ---------- one press, one move ---------- */
+
+/* A double click or a double tap is one gesture, but it arrives as two clicks. When the first of
+   them changes the step, everything in the form moves, and the second lands on whatever is under
+   the pointer by then: the next step's button (which then complains about a step nobody has read
+   yet), the news tick box, or the link under the buttons. So a click that comes straight after a
+   change of step, on the spot where the press that caused it was made, is dropped. "Straight
+   after" and "the same spot" are measured here, the way a computer tells a double click from two
+   clicks, because browsers do not agree on how they count the second click once the first has
+   changed the page. A click made from the keyboard has no spot and is never dropped. */
+var ECHO_MS = 500;
+var ECHO_PX = 30;
+
+function near(x1, y1, x2, y2, reach) {
+  return Math.abs(x1 - x2) < reach && Math.abs(y1 - y2) < reach;
+}
+
+function isEcho(join, event) {
+  var cause = join.movedBy;
+  return !!cause && event.detail > 0 && event.timeStamp - cause.at < ECHO_MS
+    && near(event.clientX, event.clientY, cause.x, cause.y, ECHO_PX);
+}
+
+/* ---------- a pointer left where it was ---------- */
+
+/* A change of step also changes the form's height, so the small print under the buttons slides
+   to wherever the pointer was left. Its link would then count as pointed at, and the site would
+   open that link's preview on top of the buttons, though nobody pointed at anything. While the
+   form carries .is-settling, 80-form.css lets the small print ignore the pointer. The class comes
+   off as soon as the pointer really moves (a browser also reports a "move" of no distance when
+   the page shifts under a pointer that is lying still, and that one does not count). */
+var REAL_MOVE_PX = 6;
+var settling = false;
+var restX = null;
+var restY = null;
+
+function settled() {
+  settling = false;
+  doc.removeEventListener('pointermove', pointerMoved, true);
+  doc.removeEventListener('pointerdown', pointerPressed, true);
+  joins.forEach(function (join) { join.form.classList.remove('is-settling'); });
+}
+
+function pointerMoved(event) {
+  if (restX === null) { restX = event.clientX; restY = event.clientY; return; }
+  if (near(event.clientX, event.clientY, restX, restY, REAL_MOVE_PX)) { return; }
+  settled();
+}
+
+/* A finger or a pen is not left lying on the page, and it reports no move before it presses. On a
+   screen that has both a mouse and touch, the first touch ends the wait at once, so that a tap on
+   the small print's link is not lost. */
+function pointerPressed(event) {
+  if (event.pointerType !== 'mouse') { settled(); }
+}
+
+/* Called whenever the form shows something else: another step, or the result panel. */
+function noteMove(join) {
+  var cause = join.press;         /* the press that did it, or null when the keyboard did */
+  join.movedBy = cause;
+  restX = cause ? cause.x : null;
+  restY = cause ? cause.y : null;
+  join.form.classList.add('is-settling');
+  if (!settling) {
+    settling = true;
+    doc.addEventListener('pointermove', pointerMoved, true);
+    doc.addEventListener('pointerdown', pointerPressed, true);
+  }
+}
+
 function goTo(join, stepIndex, direction) {
   join.current = stepIndex;
   paint(join);
   playEntrance(join, direction);
+  noteMove(join);
 }
 
 /* ---------- moving focus without making the page jump ---------- */
 
 /* How much of the top of the window the fixed header covers, as the stylesheet declares it. */
 function headerAllowance() {
-  return parseFloat(window.getComputedStyle(root).scrollPaddingTop) || 0;
+  return parseFloat(window.getComputedStyle(document.getElementById('main') || root).scrollMarginTop) || 0;
 }
 
 /* From a list that runs from large to small, the first block that fits in the room there is. */
@@ -3202,6 +3609,7 @@ function finish(join) {
   stopEntrance(join);
   join.finished = true;
   paint(join);
+  noteMove(join);
   landOn(join, join.done, []);
 }
 
@@ -3232,6 +3640,23 @@ function startOver(join) {
 function wire(join) {
   var form = join.form;
 
+  /* Heard on the way down, ahead of everything else in the form: the second click of a double
+     press is stopped here (see "one press, one move"), and every other click made with a pointer
+     is noted, in case it turns out to be the one that changes the step. */
+  form.addEventListener('click', function (event) {
+    if (isEcho(join, event)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    join.press = event.detail > 0 ? { at: event.timeStamp, x: event.clientX, y: event.clientY } : null;
+  }, true);
+  /* The press that begins such a click is not allowed to pull the keyboard away from the field it
+     has just been put on. */
+  form.addEventListener('mousedown', function (event) {
+    if (isEcho(join, event)) { event.preventDefault(); }
+  }, true);
+
   /* The Enter key in a text field, and the last button, both arrive here as the browser's
      "submit". It is never allowed through. Before the last step it means Continue, so Enter can
      never skip a check. */
@@ -3258,7 +3683,12 @@ function wire(join) {
      already used that key press. */
   form.addEventListener('keydown', function (event) {
     var isEscape = event.key === 'Escape' || event.key === 'Esc';
+    join.press = null;      /* whatever happens next is the keyboard's doing, not the last click's */
     if (isEscape && join.finished && !event.defaultPrevented) { reopen(join); }
+    /* A key held down reports itself over and over. Enter held a moment too long would carry on
+       into the step it has just opened and ask that one to move on as well, before anyone has
+       read it. One press of Enter is one Continue, however long it is held. */
+    if (event.key === 'Enter' && event.repeat && event.target.tagName !== 'TEXTAREA') { event.preventDefault(); }
   });
 
   form.addEventListener('input', function (event) { noteChange(join, event.target); });
@@ -3293,6 +3723,8 @@ function setUp(form) {
     current: 0,
     finished: false,
     waiting: [],            /* fields whose check is waiting for a press to end */
+    press: null,            /* the latest click made with a pointer: { at, x, y } */
+    movedBy: null,          /* the press that last changed the step, if a press did */
     entering: null,         /* the step that is sliding in, if any */
     entranceTimer: 0,
     sayTimer: 0

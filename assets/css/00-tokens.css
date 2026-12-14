@@ -115,6 +115,8 @@
 }
 
 /* @dark */
+/* Screen only: on paper the light values hold whatever theme is showing, so print is dark ink. */
+@media screen {
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #060e20;
@@ -145,10 +147,13 @@
   --shadow-pop: 0 4px 10px rgb(0 0 0 / 0.36), 0 24px 60px rgb(0 0 0 / 0.56);
   --grain-opacity: 0.6;
 }
+}
 /* @enddark */
 
 /* Inside a navy panel the same token names take light-on-navy values, so every component
-   works there without its own rules. The panel colour itself follows the theme. */
+   works there without its own rules. The panel colour itself follows the theme. Screen only:
+   printers leave out backgrounds, so on paper a panel takes the page's dark ink. */
+@media screen {
 .on-panel {
   color-scheme: dark;
   --bg: var(--panel-bg);
@@ -170,4 +175,5 @@
   --focus: #ffffff;
   background-color: var(--panel-bg);
   color: var(--ink);
+}
 }

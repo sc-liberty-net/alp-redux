@@ -29,6 +29,7 @@ var OPEN_AFTER = { card: 120, tip: 350 };    /* how long the mouse must rest bef
 var CLOSE_AFTER = 100;                       /* time allowed to move the mouse from a link onto its card */
 var DWELL = 1200;                            /* how long a link must be in view before a hint points at it */
 var FADE = 260;                              /* the CSS fade-out takes 240; after this a closed box leaves the page */
+var HINT_RETIRE = 8000;                      /* a hint for something in the pinned header goes after this long */
 
 var HINT_KEY = 'alp:hints';
 var HINT_IDS = ['xref', 'term', 'trail'];
@@ -43,6 +44,11 @@ var cardEl = null;
 var tipEl = null;
 /* The trigger the mouse is over right now, if any. */
 var hovered = null;
+/* The last place the mouse really moved to: { x, y, t } (t is the event's timeStamp), or null. */
+var lastMove = null;
+/* A trigger the mouse arrived on without moving (the page moved under a resting mouse). It opens
+   only once the mouse itself moves: { shows, x, y }, or null. */
+var stillOver = null;
 var lastPointerType = '';
 /* True after a press inside the open card: the reader is selecting its text, so it must stay. */
 var pressInBox = false;
@@ -66,6 +72,9 @@ var hintShown = false;
 /* Links and words a hint could point at: { el, id, timer, ready }. */
 var hintSpots = [];
 var hintSpotWatch = null;
+/* Words and links are only looked for once the reader has engaged with the page (passed the page
+   head, or pressed a key or the mouse), so no hint lands on the first screen as the page opens. */
+var spotsWaiting = false;
 var trailReady = false;
 var hintRetryTimer = 0;
 /* Features the reader has already used on this page view. Nobody needs a hint about those. */
@@ -296,8 +305,11 @@ function choosePlace(spot, size, view, gap, prefer, topLimit, mustClear) {
   /* The size we read is rounded to whole pixels, so allow one more pixel at the far edges. */
   var maxY = Math.max(topLimit, Math.floor(view.h - EDGE - size.h) - 1);
   var across = placeAcross(spot, size, view);
-  var y = side === 'top' ? rect.top - gap - size.h : rect.bottom + gap;
-  y = clamp(Math.round(y), topLimit, maxY);
+  /* Each side is held in only at its own far edge: a box above its target is kept below topLimit,
+     a box below its target is kept above the window's bottom. (Holding a box above its target off
+     the bottom edge too would push it away from a target that only peeks into the window.) */
+  var y = side === 'top' ? Math.max(Math.round(rect.top - gap - size.h), topLimit)
+    : Math.min(Math.round(rect.bottom + gap), maxY);
   return { x: across.x, y: y, side: side, notch: across.notch };
 }
 
@@ -312,9 +324,20 @@ function placeAcross(spot, size, view) {
 
 /* Is the target wholly above or below the window? That happens when the keyboard lands on a link
    the browser has yet to scroll to (Chrome reports the focus first and then glides the page
-   there), and when the window changes size while an open card's link is scrolled out of view. */
-function isOutOfWindow(rect, view) {
-  return rect.bottom <= 0 || rect.top >= view.h;
+   there), and when the window changes size while an open card's link is scrolled out of view.
+   For something in the page, "above the window" starts at the bottom of the pinned header (top). */
+function isOutOfWindow(rect, view, top) {
+  return rect.bottom <= (top || 0) || rect.top >= view.h;
+}
+
+/* The highest a popup may reach in the window. A popup for something in the page stays below the
+   pinned header, and is drawn under it (is-under-header) if the page carries it up there; one for
+   something in the header itself, or in a dialog, only keeps EDGE from the window's top. */
+function headerLimit(el, footing) {
+  if (footing.type === 'dialog') { return 0; }
+  var header = siteHeader();
+  if (!header || header.contains(el)) { return 0; }
+  return Math.max(EDGE, Math.round(header.getBoundingClientRect().bottom) + 4);
 }
 
 /* The place for a box whose target is out of the window: beside the target where it is, not held
@@ -550,14 +573,50 @@ function positionPopup(popup) {
   var view = viewport();
   var footing = footingFor(popup.trigger);
   var origin = footingOrigin(footing);
-  var unseen = isOutOfWindow(spot.rect, view);
+  var limit = headerLimit(popup.trigger, footing);
+  var unseen = isOutOfWindow(spot.rect, view, limit);
+  /* A card opens below its link when there is room, so it does not hide the lines the reader has
+     just read (a heading or the sentence above). A tooltip opens above, as tooltips do. */
+  var prefer = popup.kind === 'card' ? 'bottom' : 'top';
   var at = unseen ? placeUnseen(spot, size, view, GAP[popup.kind], origin.y)
-    : choosePlace(spot, size, view, GAP[popup.kind], 'top', EDGE, false);
+    : choosePlace(spot, size, view, GAP[popup.kind], prefer, limit || EDGE, false);
 
   popup.footing = footing;
+  popup.limit = limit;
+  popup.box.classList.toggle('is-under-header', limit > 0);
   writePlace(popup.box, footing, origin, at, GAP[popup.kind]);
   if (unseen) { awaitArrival(popup); } else { stopArrival(popup); }
+  armEdge(popup);
   return true;
+}
+
+/* ---------- a popup carried up to the pinned header ----------
+   A popup for something in the page travels with the page. Scrolling can carry it up to the pinned
+   header (a card above its link, or a card held open by keyboard focus or a click). An
+   IntersectionObserver on the popup itself, against the window less the header, says when its top
+   reaches the header; then it is placed again: below its link, or, when the link has gone under the
+   header too, beside the link up there, where it slides under the header (is-under-header). */
+function stopEdge(popup) {
+  if (popup.edge) { popup.edge.disconnect(); }
+  popup.edge = null;
+  popup.edgeLimit = 0;
+}
+
+function armEdge(popup) {
+  if (!popup.limit || !('IntersectionObserver' in window)) { stopEdge(popup); return; }
+  if (popup.edge && popup.edgeLimit === popup.limit) { return; }
+  stopEdge(popup);
+  var io = null;
+  io = new IntersectionObserver(function () {
+    if (popup.edge !== io || current !== popup || popup.arrival) { return; }
+    /* Where the box's top is now, from where it was put (the easing-in transform left out). */
+    var top = parseFloat(popup.box.style.top) + footingOrigin(popup.footing).y;
+    var limit = headerLimit(popup.trigger, popup.footing);
+    if (top < limit - 1 || limit !== popup.limit) { popup.moved(); }
+  }, { rootMargin: '-' + popup.limit + 'px 0px 0px 0px', threshold: [0, 1] });
+  io.observe(popup.box);
+  popup.edge = io;
+  popup.edgeLimit = popup.limit;
 }
 
 /* A popup that was placed while its target was out of the window is placed again, properly, once
@@ -579,7 +638,7 @@ function awaitArrival(popup) {
     if (!last.isIntersecting || last.intersectionRect.height < enough) { return; }
     stopArrival(popup);
     if (current === popup && positionPopup(popup)) { armWatch(popup); }
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  }, { rootMargin: '-' + (popup.limit || 0) + 'px 0px 0px 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
   io.observe(popup.anchor);
   popup.arrival = io;
 }
@@ -732,6 +791,9 @@ function openPopup(shows, reason, point) {
     io: null,
     sizeWatch: null,
     arrival: null,
+    limit: 0,                 /* the pinned header's bottom, for something in the page (see headerLimit) */
+    edge: null,
+    edgeLimit: 0,
     moved: null
   };
   popup.moved = function () {
@@ -765,6 +827,7 @@ function closePopup(atOnce) {
   pressInBox = false;
   disarmWatch(popup);
   stopArrival(popup);
+  stopEdge(popup);
   if (popup.textWatch) { popup.textWatch.disconnect(); }
   popup.textWatch = null;
 
@@ -983,25 +1046,31 @@ function isCovered(el) {
   return true;
 }
 
-/* Would a hint box at this place lie on top of another link or button near its target? (Marked
-   links often come in a short list, one under the other, and the hint should not hide the next one.) */
+/* How much would a hint box at this place hide? 2 when it lies on another link or button, 1 when
+   only on a heading, 0 when on neither. (Marked links often come in a short list, one under the
+   other, and the hint should not hide the next one; a dotted word often sits just under or over a
+   heading the reader is about to read. Hiding something to press is worse than hiding a heading.)
+   The whole page is looked at, so a link in the side rail beside the text counts too. */
 function liesOnAnother(hint, at, size) {
-  var near = hint.target.closest('section, article, aside, nav, header, footer, main') || doc.body;
-  var others = near.querySelectorAll('a[href], button');
+  var others = doc.querySelectorAll('a[href], button, h1, h2, h3, h4');
+  var worst = 0;
   for (var i = 0; i < others.length; i++) {
     var el = others[i];
     if (el === hint.target || el.contains(hint.target) || hint.box.contains(el)) { continue; }
+    var weight = /^H\d$/.test(el.nodeName) ? 1 : 2;
+    if (weight <= worst || !isOnScreen(el)) { continue; }   /* a hidden rail or menu hides nothing */
     var parts = el.getClientRects();
     for (var j = 0; j < parts.length; j++) {
       var r = parts[j];
-      if (r.right > at.x && r.left < at.x + size.w && r.bottom > at.y && r.top < at.y + size.h) { return true; }
+      if (r.right > at.x && r.left < at.x + size.w && r.bottom > at.y && r.top < at.y + size.h) { worst = weight; break; }
     }
+    if (worst === 2) { return worst; }
   }
-  return false;
+  return worst;
 }
 
 /* Put the hint below its target, or above when there is no room below or when it would hide a
-   neighbouring link there and would not above. It is never allowed to cover the target, and a hint
+   neighbouring link or heading there and would hide less above. It is never allowed to cover the target, and a hint
    for something in the page stays clear of the pinned header. Returns false when no such place exists. */
 function placeHint(hint) {
   var rect = hint.anchor.getBoundingClientRect();
@@ -1018,9 +1087,10 @@ function placeHint(hint) {
   var spot = { rect: rect, aimX: rect.left + rect.width / 2 };
   var at = choosePlace(spot, size, view, GAP.hint, 'bottom', topLimit, true);
   if (!at) { return false; }
-  if (at.side === 'bottom' && liesOnAnother(hint, at, size)) {
+  var below = at.side === 'bottom' ? liesOnAnother(hint, at, size) : 0;
+  if (below) {
     var above = choosePlace(spot, size, view, GAP.hint, 'top', topLimit, true);
-    if (above && above.side === 'top' && !liesOnAnother(hint, above, size)) { at = above; }
+    if (above && above.side === 'top' && liesOnAnother(hint, above, size) < below) { at = above; }
   }
 
   hint.footing = footing;
@@ -1045,6 +1115,9 @@ function dismissHint() {
   disarmWatch(hint);
   if (hint.viewWatch) { hint.viewWatch.disconnect(); }
   if (hint.dialogWatch) { hint.dialogWatch.disconnect(); }
+  if (hint.leaveWatch) { hint.leaveWatch.disconnect(); }
+  clearTimeout(hint.retireTimer);
+  detach(hint.mark);
   hint.target.classList.remove('is-hinted');
 
   /* If the keyboard was on "Got It", hand focus to the thing the hint was about. */
@@ -1082,6 +1155,32 @@ function watchHint(hint) {
     });
     hint.dialogWatch.observe(doc.body, { attributes: true, attributeFilter: ['open'], subtree: true });
   }
+
+  if (header && header.contains(hint.target)) { retireWhenMovedOn(hint); }
+}
+
+/* Something in the pinned header never leaves the window, so the rule above never takes its hint
+   down, and the hint would sit over the text at every scroll position. It goes instead once the
+   reader has moved on: after HINT_RETIRE (one timer, run once), or once they have scrolled half a
+   window away from where it appeared. That is noticed without a scroll listener: an invisible box
+   the size of the window is laid in the page where the window is now, and an IntersectionObserver
+   reports when less than half of it is still in the window. (It was marked seen when it showed.) */
+function retireWhenMovedOn(hint) {
+  hint.retireTimer = setTimeout(function () {
+    if (hintUp === hint) { dismissHint(); }
+  }, HINT_RETIRE);
+
+  var mark = make('div', '');
+  mark.setAttribute('aria-hidden', 'true');
+  mark.style.cssText = 'position:absolute;left:0;width:1px;visibility:hidden;pointer-events:none;' +
+    'top:' + Math.round(-footingOrigin({ type: 'page' }).y) + 'px;height:' + root.clientHeight + 'px';
+  doc.body.appendChild(mark);
+  hint.mark = mark;
+  hint.leaveWatch = new IntersectionObserver(function (entries) {
+    var last = entries[entries.length - 1];
+    if (hintUp === hint && last.intersectionRatio < 0.5) { dismissHint(); }
+  }, { threshold: [0, 0.5] });
+  hint.leaveWatch.observe(mark);
 }
 
 /* Try to show one hint. Returns true when it is now on screen. */
@@ -1092,7 +1191,8 @@ function showHint(id, target) {
 
   var hint = {
     id: id, target: target, anchor: target, box: hintEl,
-    footing: null, underPage: false, io: null, moved: null, viewWatch: null, dialogWatch: null
+    footing: null, underPage: false, io: null, moved: null, viewWatch: null, dialogWatch: null,
+    leaveWatch: null, retireTimer: 0, mark: null
   };
   var words = fillHint(hint.box, id);
   if (!placeHint(hint)) { hint.box.textContent = ''; return false; }
@@ -1173,8 +1273,29 @@ function collectHintSpots(list, id) {
 }
 
 function onDeep(event) {
-  trailReady = !!(event && event.detail && event.detail.deep);
+  var deep = !!(event && event.detail && event.detail.deep);
+  if (deep) { watchHintSpots(); }
+  trailReady = deep && readSeenHints().indexOf('trail') === -1;
   if (trailReady) { tryHints(); }
+}
+
+/* The reader has engaged with the page: start looking for words and links a hint could point at.
+   They are gathered now rather than at the start, so anything the page has added meanwhile counts. */
+function watchHintSpots() {
+  if (!spotsWaiting) { return; }
+  spotsWaiting = false;
+  if (!hintEl || hintShown) { return; }
+  var seen = readSeenHints();
+  var main = ALP.$('main');
+  if (!main) { return; }
+  if (seen.indexOf('xref') === -1) { collectHintSpots(ALP.$$('a.xref', main), 'xref'); }
+  if (seen.indexOf('term') === -1) { collectHintSpots(ALP.$$('button.term[data-term]', main), 'term'); }
+  if (!hintSpots.length) { return; }
+  hintSpotWatch = new IntersectionObserver(onHintSpotsSeen, {
+    rootMargin: '-' + headerHeight() + 'px 0px 0px 0px',
+    threshold: [0, 0.98]
+  });
+  hintSpots.forEach(function (spot) { hintSpotWatch.observe(spot.el); });
 }
 
 function setUpHints() {
@@ -1189,22 +1310,12 @@ function setUpHints() {
   hintEl.setAttribute('role', 'status');
   doc.body.appendChild(hintEl);
 
-  var main = ALP.$('main');
-  if (main && left.indexOf('xref') !== -1) { collectHintSpots(ALP.$$('a.xref', main), 'xref'); }
-  if (main && left.indexOf('term') !== -1) { collectHintSpots(ALP.$$('button.term[data-term]', main), 'term'); }
-  if (hintSpots.length) {
-    hintSpotWatch = new IntersectionObserver(onHintSpotsSeen, {
-      rootMargin: '-' + headerHeight() + 'px 0px 0px 0px',
-      threshold: [0, 0.98]
-    });
-    hintSpots.forEach(function (spot) { hintSpotWatch.observe(spot.el); });
-  }
-
-  if (left.indexOf('trail') !== -1) {
-    doc.addEventListener('alp:deep', onDeep);
-    var header = siteHeader();
-    if (header && header.classList.contains('is-deep')) { onDeep({ detail: { deep: true } }); }
-  }
+  /* Words and links wait until the reader has passed the page head (alp:deep) or pressed a key or
+     the mouse (onKeyDown, onPointerDown); the route ring waits for the page head too. */
+  spotsWaiting = left.indexOf('xref') !== -1 || left.indexOf('term') !== -1;
+  doc.addEventListener('alp:deep', onDeep);
+  var header = siteHeader();
+  if (header && header.classList.contains('is-deep')) { onDeep({ detail: { deep: true } }); }
 }
 
 /* ---------- events: one set of listeners on the document for every trigger ---------- */
@@ -1228,6 +1339,7 @@ function onPointerOver(event) {
     }
   }
 
+  stillOver = null;
   if (!shows || (current && current.trigger === shows.el)) { cancelPending(); return; }
   if (pending && pending.el === shows.el) { return; }
   cancelPending();
@@ -1235,6 +1347,36 @@ function onPointerOver(event) {
      card that was just put away with a click or Escape does not come straight back. */
   var cameFrom = event.relatedTarget ? findHoverTrigger(event.relatedTarget) : null;
   if (cameFrom && cameFrom.el === shows.el) { return; }
+  /* The page moved under a mouse that is resting (a step of the form got shorter, the page
+     scrolled, something above grew): the link came to the mouse, not the mouse to the link. Then
+     nothing opens until the mouse itself moves. */
+  if (!cameByMoving(event)) {
+    stillOver = { shows: shows, x: event.clientX, y: event.clientY };
+    return;
+  }
+  startPending(shows, { x: event.clientX, y: event.clientY });
+}
+
+/* Did this pointerover come from the mouse moving? A browser reports the move that crossed into an
+   element at a new spot, or with the same time stamp as the move itself; an arrival caused by the
+   page moving comes later, at the spot where the mouse was already resting. With no move seen yet,
+   it waits for one. */
+function cameByMoving(event) {
+  if (!lastMove) { return false; }
+  if (Math.abs(event.clientX - lastMove.x) > 0.5 || Math.abs(event.clientY - lastMove.y) > 0.5) { return true; }
+  return Math.abs(event.timeStamp - lastMove.t) < 1;
+}
+
+/* This only notes where the mouse is. The one time it does more is when a trigger slid under a
+   resting mouse (stillOver): the first real move over it opens its card as a normal rest would. */
+function onPointerMove(event) {
+  if (event.pointerType === 'touch') { return; }
+  lastMove = { x: event.clientX, y: event.clientY, t: event.timeStamp };
+  if (!stillOver) { return; }
+  if (Math.abs(event.clientX - stillOver.x) <= 0.5 && Math.abs(event.clientY - stillOver.y) <= 0.5) { return; }
+  var shows = stillOver.shows;
+  stillOver = null;
+  if (hovered !== shows.el || isGone(shows.el) || (current && current.trigger === shows.el)) { return; }
   startPending(shows, { x: event.clientX, y: event.clientY });
 }
 
@@ -1243,6 +1385,7 @@ function onPointerOut(event) {
   if (event.relatedTarget) { return; }                /* it went to another element: onPointerOver sees that */
   /* The mouse left the page altogether. */
   hovered = null;
+  stillOver = null;
   cancelPending();
   if (current && current.hover) {
     current.hover = false;
@@ -1253,7 +1396,9 @@ function onPointerOut(event) {
 function onPointerDown(event) {
   lastPointerType = event.pointerType || 'mouse';
   keyboardMode = false;
+  stillOver = null;
   cancelPending();                                    /* a press is not a rest */
+  watchHintSpots();                                   /* the reader is using the page */
   var target = elementOf(event.target);
   pressInBox = !!current && !!target && current.box.contains(target);
   if (!current || !target || pressInBox) { return; }
@@ -1321,6 +1466,7 @@ function stopKey(event) {
    underneath stays open and focus does not move. With nothing of ours open, Escape is left
    entirely alone (a hint is dismissed along the way, without stopping the key). */
 function onKeyDown(event) {
+  watchHintSpots();                                   /* the reader is using the page */
   var isEscape = event.key === 'Escape' || event.key === 'Esc';
   if (!isEscape) {
     keyboardMode = true;
@@ -1382,6 +1528,7 @@ function primeTerms() {
 function start() {
   doc.addEventListener('pointerover', onPointerOver);
   doc.addEventListener('pointerout', onPointerOut);
+  doc.addEventListener('pointermove', onPointerMove, { passive: true });
   doc.addEventListener('pointerdown', onPointerDown);
   doc.addEventListener('focusin', onFocusIn);
   doc.addEventListener('focusout', onFocusOut);

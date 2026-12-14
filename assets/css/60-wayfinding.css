@@ -324,17 +324,21 @@
   background: var(--bg);
   box-shadow: var(--shadow-pop);
 }
-.trail[open] .trail__panel { animation: sheet-in var(--t-med) var(--ease-out) both; }
+/* One entrance at every width, only the side it comes in from changes: so a window resized across
+   the width with the panel open does not play the entrance a second time. */
+.trail__panel { --trail-from: translateY(100%); }
+.trail[open] .trail__panel { animation: trail-in var(--t-med) var(--ease-out) both; }
 .trail[open]::backdrop { animation: fade-in var(--t-med) ease both; }
+@keyframes trail-in { from { transform: var(--trail-from); } to { transform: none; } }
 @media (min-width: 48rem) {
   .trail__panel {
+    --trail-from: translateX(100%);
     inset: 0 0 0 auto;
     width: min(26rem, 100%);
     max-height: none;
     padding: 0.75rem 1.75rem 1.75rem;
     border-radius: var(--r-card) 0 0 var(--r-card);
   }
-  .trail[open] .trail__panel { animation-name: drawer-in; }
 }
 .trail__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; }
 .trail__title { font-size: var(--step-2); }
@@ -366,6 +370,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  /* as wide as its words: placed at the middle, it would otherwise be held to the half of the
+     window right of that point, and cut every section name short */
+  width: max-content;
   max-width: calc(100vw - 1.5rem);
   min-height: 2.9rem;
   padding: 0.35rem 0.8rem 0.35rem 0.9rem;
@@ -406,8 +413,11 @@
 }
 .pill__icon { display: grid; color: var(--ink-2); }
 .pill__icon .icon { width: 1.1rem; height: 1.1rem; }
-/* out of the way while someone is typing in the form */
-body:has(.form :focus-visible) .pill { opacity: 0; pointer-events: none; }
+/* Out of the way while the keyboard is in the page or the footer, so it never covers what has the
+   focus, and while the form is in use. For the form, any focus inside it counts: a button pressed
+   with a finger or the mouse takes the focus without showing it, and if the pill came back between
+   the press and the release, the press would land on the pill and be lost. */
+body:has(main :focus-visible, footer :focus-visible, .form:focus-within) .pill { opacity: 0; pointer-events: none; }
 
 /* ---------- motion off ----------
    The motion stylesheet stills the whole page when it is there. These lines still this module's

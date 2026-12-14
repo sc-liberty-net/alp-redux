@@ -43,20 +43,20 @@
 })();
 </script>
 <link rel="stylesheet" href="{{root}}assets/site.css?v={{asset_ver}}">
-<script src="{{root}}assets/site.js?v={{asset_ver}}" defer></script>
+<script src="{{root}}assets/site.js?v={{asset_ver}}" defer onerror="var c=document.documentElement.classList;c.remove('js','anim');c.add('no-js')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip To Content</a>
 {{logo_sprite}}
 <p id="note-new-tab" hidden>Opens in a new tab.</p>
 
-<div class="ribbon" role="note" aria-label="About this site">
+<div class="ribbon" role="note" aria-label="About This Site">
   <p class="container ribbon__text"><strong>Unofficial Redesign Concept.</strong> The official site is <a data-ext="official" data-preview="off">{{official_host}}</a>.</p>
 </div>
 
 <header class="site-header" data-header>
   <div class="container site-header__bar">
-    <a class="brand" href="{{home_url}}" aria-label="{{site_name}}, home">
+    <a class="brand" href="{{home_url}}" aria-label="{{site_name}}, Home">
       {{logo}}
       <span class="brand__name" aria-hidden="true">American Liberty Party</span>
     </a>
@@ -94,7 +94,7 @@
 <footer class="site-footer on-panel">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <a class="brand brand--lg" href="{{home_url}}" aria-label="{{site_name}}, home">
+      <a class="brand brand--lg" href="{{home_url}}" aria-label="{{site_name}}, Home">
         {{logo}}
         <span class="brand__name" aria-hidden="true">American Liberty Party</span>
       </a>
@@ -117,7 +117,7 @@
   <div class="container site-footer__legal">
     <p>On the official site: {{disclaimer}}. {{address}}.</p>
     <p>Type: Baskervville and Archivo, SIL Open Font License. Icons: Phosphor, MIT License.</p>
-    <p class="site-footer__motion"><button class="text-btn" type="button" data-motion-toggle aria-pressed="false"><span class="motion-btn__pause">{{icon_pause}}</span><span class="motion-btn__play">{{icon_play}}</span><span data-motion-label>Pause Motion</span></button></p>
+    <p class="site-footer__motion"><button class="text-btn" type="button" data-motion-toggle><span class="motion-btn__pause">{{icon_pause}}</span><span class="motion-btn__play">{{icon_play}}</span><span data-motion-label>Pause Motion</span></button></p>
   </div>
 </footer>
 
@@ -133,7 +133,7 @@
       </button>
       <button class="icon-btn" type="button" data-menu-close aria-label="Close Menu">{{icon_close}}</button>
     </header>
-    <nav aria-label="All pages">
+    <nav aria-label="All Pages">
       <ul class="menu__list">{{menu_items}}</ul>
     </nav>
     <div class="menu__actions">
@@ -150,7 +150,7 @@
     <span class="pill__section" data-pill-section></span>
   </span>
   <span class="pill__icon" aria-hidden="true">{{icon_list}}</span>
-  <span class="visually-hidden">Open your route and this page's sections</span>
+  <span class="visually-hidden">Open Your Route &amp; This Page's Sections</span>
 </button>
 </body>
 </html>
