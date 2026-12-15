@@ -9,6 +9,23 @@
   border-radius: var(--r-card);
   background: var(--surface);
 }
+/* Join card: semi-transparent and lightly frosted so the panel and its photo show through; set by eye with the slider panel (2026-12-15). */
+.join__panel .form {
+  background: color-mix(in srgb, var(--surface) calc(var(--form-bg-o, 0.16) * 100%), transparent);
+  isolation: isolate;
+}
+/* The frost sits on a layer behind the card rather than on the card itself: on the card, Firefox
+   lost the smooth scroll that brings a field back into view. */
+.join__panel .form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(var(--form-blur, 2.5px));
+  backdrop-filter: blur(var(--form-blur, 2.5px));
+  pointer-events: none;
+}
 .form__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
 .form__title { font-size: var(--step-2); }
 
@@ -23,7 +40,7 @@
      form was finished from its lower half.
    All of these are taken out of the running. What is left for the browser to hold still is the
    box the form sits in, and its top corner stays where it is while the form changes. */
-.join__mark, .join__copy, .form { overflow-anchor: none; }
+.join__copy, .form { overflow-anchor: none; }
 
 /* progress: three bars, the current one in red */
 .form__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }
@@ -65,7 +82,9 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
 @keyframes step-in-back { from { opacity: 0; transform: translateX(-1.5rem); } }
 
 .form__row { display: grid; gap: 0 1rem; }
-@media (min-width: 30rem) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The name fields sit side by side when the card itself is wide enough, so they reflow as the card is resized. */
+.form { container-type: inline-size; }
+@container (min-width: 24rem) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .field { display: grid; gap: 0.4rem; margin-bottom: 1rem; align-content: start; }
 .field__label { font-size: 0.94rem; font-weight: 620; line-height: 1.3; }

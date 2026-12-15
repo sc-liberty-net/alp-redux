@@ -1131,6 +1131,10 @@ a.xref[target="_blank"]::after {
   white-space: nowrap;
 }
 .ticker__track .icon { width: 0.72em; height: 0.72em; color: var(--accent-text); }
+/* Each priority links to its card on Our Principles. */
+.ticker__link { display: inline-flex; align-items: center; min-height: 24px; gap: inherit; color: inherit; text-decoration: none; }
+.ticker__link span { text-decoration: underline 1px transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--t-fast, 0.2s) ease; }
+.ticker__link:hover span, .ticker__link:focus-visible span { text-decoration-color: currentColor; }
 .ticker__viewport > [aria-hidden="true"] { display: none; }
 /* Moving (html.anim is only present while motion is wanted and running): one line, edges faded. */
 html.anim .ticker__viewport {
@@ -1183,7 +1187,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   .trio__row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 3.25rem; padding: 2rem 1rem; }
 }
 .trio__word {
-  font-size: clamp(2.5rem, 1.2rem + 5.2vw, 5.5rem);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.028em;
@@ -1206,7 +1210,8 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 .trio__go { justify-self: end; }
 @media (max-width: 55.99rem) { .trio__go { display: none; } }
 @media (hover: hover) {
-  .trio__row:hover .trio__word { transform: translateX(0.75rem); color: var(--accent-text); }
+  .trio__row:hover .trio__word { color: var(--accent-text); }
+  .trio__row:hover .trio__text { transform: translateX(0.75rem); }
   .trio__row:hover .trio__go, .bento__cell:hover .bento__go {
     background: var(--accent);
     border-color: var(--accent);
@@ -1373,20 +1378,19 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   box-shadow: var(--shadow-2);
 }
 @media (min-width: 62rem) {
-  .join__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 4rem; align-items: center; }
-}
-.join__mark {
-  position: absolute;
-  left: -4.5rem; bottom: -5.5rem;
-  z-index: -1;
-  width: 26rem;
-  opacity: 0.07;
-  pointer-events: none;
+  .join__panel { grid-template-columns: minmax(0, 1fr) minmax(0, var(--join-form-w, 547px)); gap: 4rem; align-items: center; }
+  /* Card width and sideways nudge set by eye with the slider panel (2026-12-15). */
+  .join__form { translate: var(--join-form-x, -8px) 0; }
+  /* Nudged by eye with the slider panel (2026-12-15). */
+  .join__copy { align-self: start; margin-top: 11px; margin-left: 5px; }
+  /* Drop the heading so its first line sits level with the form's "Join The ALP" (baselines match at every desktop width). */
+  .join__title { margin-top: calc(1.87rem - 0.408em); }
 }
 .join__title { font-size: clamp(2rem, 1.3rem + 2.7vw, 3.6rem); max-width: 13em; }
 .join__lede { max-width: 30rem; margin: 1rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
-.join__points { display: grid; gap: 0.6rem; margin-top: 1.6rem; }
-.join__points li { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--ink-2); }
+.join__points { display: grid; gap: 7.5px; margin-top: 1.6rem; }
+.join__points li { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--ink-2); font-size: calc(var(--step-1) * 0.905); line-height: 1.45; }
+.join__lede:empty { display: none; }
 .join__points .icon { margin-top: 0.22em; color: var(--accent-text); }
 .join__form { min-width: 0; }
 .js .join__nojs, .no-js .join__form .form { display: none; }
@@ -1451,6 +1455,26 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   line-height: 1.26;
   color: var(--ink);
 }
+
+/* Our ten priorities: numbered cards, two across on wider screens. */
+.prio { padding-block: var(--section); }
+.prio__list { display: grid; gap: 1rem; margin-top: clamp(1.75rem, 1rem + 2vw, 3rem); counter-reset: none; }
+@media (min-width: 48rem) { .prio__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+.prio__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  align-content: start;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  scroll-margin-top: 6rem;
+}
+.prio__n { min-width: 1.6em; font-family: var(--font-display); font-size: var(--step-2); font-variant-numeric: lining-nums tabular-nums; line-height: 1.1; color: var(--accent-text); }
+.prio__h { font-size: var(--step-1); line-height: 1.25; }
+.prio__card p { grid-column: 1 / -1; margin: 0; color: var(--ink-2); }
+@media (min-width: 48rem) { .prio__n { grid-row: span 2; } .prio__card p { grid-column: 2; } }
 
 /* =====================================================================
    THE PLAN: four steps down a line that fills as you go
@@ -1939,7 +1963,18 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 /* ---------- duo (navy panels) ---------- */
 .ph--duo { opacity: var(--ph-o, var(--ph-duo-o)); mix-blend-mode: luminosity; }
 .ph--duo .ph__img { filter: grayscale(1) contrast(1.22) brightness(1.06); }
-
+/* Join panel: the Constitution softened a touch so it never competes with the words. */
+.join__panel > .ph .ph__img { filter: grayscale(1) contrast(1.22) brightness(1) blur(1px); }
+/* Set by eye with the slider panel (2026-12-15). Enlarged past the panel's top and bottom, so only the
+   left and right edges need a fade; the panel clips the rest. */
+.join__panel > .ph {
+  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.1) 3%, rgba(0,0,0,.35) 6%, rgba(0,0,0,.65) 9%, rgba(0,0,0,.9) 12%, #000 15%, #000 61%, rgba(0,0,0,.9) 67.8%, rgba(0,0,0,.65) 74.6%, rgba(0,0,0,.35) 81.4%, rgba(0,0,0,.1) 88.2%, transparent 95%);
+  mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.1) 3%, rgba(0,0,0,.35) 6%, rgba(0,0,0,.65) 9%, rgba(0,0,0,.9) 12%, #000 15%, #000 61%, rgba(0,0,0,.9) 67.8%, rgba(0,0,0,.65) 74.6%, rgba(0,0,0,.35) 81.4%, rgba(0,0,0,.1) 88.2%, transparent 95%);
+  transform: translate(-8%, 24.5%) rotate(-11.5deg) scale(1.3); transform-origin: 0 50%;
+  /* Decoration only: the browser must never hold the page still by this photo, or the page jumps
+     when the form beside it grows or shrinks (an error message appearing, say). */
+  overflow-anchor: none;
+}
 /* ---------- reveal (cards) ---------- */
 .ph--reveal {
   opacity: 0;
@@ -2005,17 +2040,71 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 
 /* ---------- where photos sit ---------- */
 .figure.has-ph { overflow: hidden; }
-/* The poster portrait is printed on navy and sits over the flag stripes, so the stripes run behind
-   his head rather than across his face, and show again where the photo fades out. */
+/* The poster portrait is a cutout with no backdrop, so the flag stripes run behind him. It fades
+   out only at the bottom (its --ph-mask), under the lettering. */
 .draft__poster .ph {
   opacity: 1;
   mix-blend-mode: normal;
-  background: var(--panel-bg);
-  -webkit-mask-image: radial-gradient(62% 52% at 50% 30%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(62% 52% at 50% 30%, #000 45%, transparent 100%);
 }
-.draft__poster .ph .ph__img { opacity: 0.85; mix-blend-mode: luminosity; }
+/* The portrait is shown in full colour: no grey filter and no blend with the navy behind it. */
+.draft__poster .ph .ph__img { opacity: 1; mix-blend-mode: normal; filter: none; }
+/* Principle cards: the photo fills the open space beside the big title (left on wide screens,
+   behind the title on phones) and fades out before the text column. */
+.stack__card > .ph {
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 62%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 62%);
+}
+@media (min-width: 56rem) {
+  .stack__card > .ph {
+    right: auto;
+    width: 62%;
+    -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 88%);
+    mask-image: linear-gradient(90deg, #000 20%, transparent 88%);
+  }
+}
 .page-head.has-ph, .paper__sec.has-ph { overflow: clip; }
+
+/* ---------- Plan steps: one photo behind each step, as a colour wash ----------
+   The photo keeps its colour, a notch below full strength. On wide screens it sits behind the right of
+   the step and runs out to the edge of the window: a long soft fade on the left, under the text (each
+   step sets its own length in --wash-fade), and hard edges top, bottom and right. On narrow screens it
+   is a band below the text, fading in from the left and the top. */
+.path__step:has(> .step-wash) { isolation: isolate; container-type: inline-size; }
+/* The wash runs to the window edge; the plan clips it there so the page never gets wider. */
+.path:has(.step-wash) { overflow-x: clip; }
+.step-wash {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 10;
+  margin-right: calc(-1 * var(--gutter));
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(180deg, transparent, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(180deg, transparent, #000 22%);
+  mask-composite: intersect;
+}
+.step-wash > .ph { opacity: 0.6; }
+@media (min-width: 62rem) {
+  .path__step:has(> .step-wash) > :not(.step-wash, .path__node) { position: relative; z-index: 1; }
+  .path__step:has(> .step-wash) > .path__node { z-index: 1; }
+  .path__step > .step-wash {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    bottom: 0;
+    /* From just past the text to the window's right edge (the container's side margin past the step). */
+    left: 62cqw;
+    right: calc((min(100vw - 2 * var(--gutter), var(--container)) - 100vw) / 2);
+    aspect-ratio: auto;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--wash-fade, 42%));
+    mask-image: linear-gradient(90deg, transparent, #000 var(--wash-fade, 42%));
+  }
+}
+@media (min-width: 80rem) {
+  .path__step > .step-wash { left: 50cqw; }
+}
 /* Page heads end in the page colour, never on a hard photo edge. */
 .page-head > .ph {
   -webkit-mask-image: var(--ph-mask, linear-gradient(#000, #000)), linear-gradient(180deg, #000 55%, transparent);
@@ -2137,7 +2226,9 @@ html.anim [data-marquee].is-ready > * {
   justify-content: space-around;
   animation: marquee var(--marquee-duration, 48s) linear infinite;
 }
-html.anim [data-marquee].is-ready:focus-within > * { animation-play-state: paused; }
+/* A keyboard on one of its links holds it still. A tap focuses a link too, but only the keyboard's
+   focus counts, or a tap would leave the strip stopped on a phone. */
+html.anim [data-marquee].is-ready:has(:focus-visible) > * { animation-play-state: paused; }
 /* Resting a mouse on the strip holds it still. A touch screen has no hover to end: a tap would
    leave the strip stopped until the next tap somewhere else, so there it keeps moving. */
 @media (hover: hover) {
@@ -2918,6 +3009,23 @@ html.motion-off .sheet[open] .sheet__panel, html.motion-off .sheet[open]::backdr
   border-radius: var(--r-card);
   background: var(--surface);
 }
+/* Join card: semi-transparent and lightly frosted so the panel and its photo show through; set by eye with the slider panel (2026-12-15). */
+.join__panel .form {
+  background: color-mix(in srgb, var(--surface) calc(var(--form-bg-o, 0.16) * 100%), transparent);
+  isolation: isolate;
+}
+/* The frost sits on a layer behind the card rather than on the card itself: on the card, Firefox
+   lost the smooth scroll that brings a field back into view. */
+.join__panel .form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(var(--form-blur, 2.5px));
+  backdrop-filter: blur(var(--form-blur, 2.5px));
+  pointer-events: none;
+}
 .form__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
 .form__title { font-size: var(--step-2); }
 
@@ -2932,7 +3040,7 @@ html.motion-off .sheet[open] .sheet__panel, html.motion-off .sheet[open]::backdr
      form was finished from its lower half.
    All of these are taken out of the running. What is left for the browser to hold still is the
    box the form sits in, and its top corner stays where it is while the form changes. */
-.join__mark, .join__copy, .form { overflow-anchor: none; }
+.join__copy, .form { overflow-anchor: none; }
 
 /* progress: three bars, the current one in red */
 .form__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }
@@ -2974,7 +3082,9 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
 @keyframes step-in-back { from { opacity: 0; transform: translateX(-1.5rem); } }
 
 .form__row { display: grid; gap: 0 1rem; }
-@media (min-width: 30rem) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The name fields sit side by side when the card itself is wide enough, so they reflow as the card is resized. */
+.form { container-type: inline-size; }
+@container (min-width: 24rem) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .field { display: grid; gap: 0.4rem; margin-bottom: 1rem; align-content: start; }
 .field__label { font-size: 0.94rem; font-weight: 620; line-height: 1.3; }

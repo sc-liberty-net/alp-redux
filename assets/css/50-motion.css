@@ -106,7 +106,9 @@ html.anim [data-marquee].is-ready > * {
   justify-content: space-around;
   animation: marquee var(--marquee-duration, 48s) linear infinite;
 }
-html.anim [data-marquee].is-ready:focus-within > * { animation-play-state: paused; }
+/* A keyboard on one of its links holds it still. A tap focuses a link too, but only the keyboard's
+   focus counts, or a tap would leave the strip stopped on a phone. */
+html.anim [data-marquee].is-ready:has(:focus-visible) > * { animation-play-state: paused; }
 /* Resting a mouse on the strip holds it still. A touch screen has no hover to end: a tap would
    leave the strip stopped until the next tap somewhere else, so there it keeps moving. */
 @media (hover: hover) {

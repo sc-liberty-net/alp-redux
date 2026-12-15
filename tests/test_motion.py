@@ -1212,7 +1212,7 @@ def _(page):
     assert becomes_true(page, MARQUEE_PACED), page.evaluate(MARQUEE)
     state = page.evaluate(MARQUEE)
     assert state["kids"] == 2 and state["ready"] is True, state
-    assert state["firstHidden"] is None and state["copyHidden"] == "true" and state["copyInert"] is True, state
+    assert state["firstHidden"] is None and state["copyHidden"] == "true" and state["copyInert"] is False, state   # not inert: its links still take a click
     assert state["copyIds"] == 0 and state["canFocus"] == 0 and state["sameText"] is True, state
     assert state["unit"] == "s" and 20 <= state["duration"] <= 90, state
     assert state["width"] > 1500 and abs(state["duration"] - state["width"] / 60) <= 0.11, state   # about 60 pixels a second
@@ -1271,6 +1271,8 @@ def _(page):
     scroll_into_view(page, "[data-marquee]")
     spot = page.evaluate(MARQUEE_SPOT)
     assert spot["hovers"] is False and spot["state"] == "running" and 0 < spot["y"] < spot["win"], spot
+    # The priorities are links now: keep the tap from leaving the page, so the strip can be watched.
+    page.evaluate("document.querySelector('[data-marquee]').addEventListener('click', (e) => e.preventDefault())")
     try:
         page.touchscreen.tap(spot["x"], spot["y"])                         # a finger, where the browser can be given one
     except Exception:
@@ -1283,29 +1285,19 @@ def _(page):
     assert becomes_true(page, when(MARQUEE, "s.shift !== was"), moved), "the strip stopped after a tap"
 
 
-def with_ticker_link(html):
-    return html.replace("<span>Free Speech</span>", '<a id="fixture-link" href="./principles/">Free Speech</a>', 1)
-
-
-@suite.test("a link in the marquee can be reached once: its copy is skipped by the keyboard")
+@suite.test("each ticker link can be reached once: its copy is skipped by the keyboard")
 def _(page):
-    serve_changed(page, with_ticker_link)
     assert becomes_true(page, MARQUEE_PACED), page.evaluate(MARQUEE)
     links = page.evaluate("""() => Array.from(document.querySelectorAll('[data-marquee] a')).map((a) => ({
-      id: a.id, tabindex: a.getAttribute('tabindex'), inCopy: !!a.closest('[data-marquee] > [aria-hidden="true"]') }))""")
-    assert links == [{"id": "fixture-link", "tabindex": None, "inCopy": False}, {"id": "", "tabindex": "-1", "inCopy": True}], links
+      tabindex: a.getAttribute('tabindex'), inCopy: !!a.closest('[data-marquee] > [aria-hidden="true"]') }))""")
+    assert len(links) == 20, links
+    assert links[:10] == [{"tabindex": None, "inCopy": False}] * 10, links
+    assert links[10:] == [{"tabindex": "-1", "inCopy": True}] * 10, links
     assert page.evaluate(MARQUEE)["canFocus"] == 0
-    page.locator("#fixture-link").focus()
-    assert page.evaluate("document.activeElement.id") == "fixture-link"
+    page.locator("[data-marquee] > :not([aria-hidden]) a").last.focus()
     page.keyboard.press("Tab")
     after = page.evaluate("({inStrip: !!document.activeElement.closest('[data-marquee]'), tag: document.activeElement.tagName})")
     assert after["inStrip"] is False, after
-    forced = page.evaluate("""() => {
-      const copy = document.querySelector('[data-marquee] > [aria-hidden="true"] a');
-      copy.focus();
-      return document.activeElement === copy;
-    }""")
-    assert forced is False
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1345,7 +1337,8 @@ def _(page):
     assert becomes_true(page, "() => getComputedStyle(document.querySelector('canvas[data-flag]')).opacity === '1'")
 
 
-@suite.test("the ribbons draw in the dark theme, in the dark theme's colours, and move", scheme="dark")
+@suite.test("the ribbons draw in the dark theme, in the dark theme's colours, and move", scheme="dark",
+            storage={"alp:theme": "dark"})                          # light is the default; dark is a visitor's choice
 def _(page):
     assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
     flag = check_ribbons(page, dark=True)

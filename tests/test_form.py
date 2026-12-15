@@ -1897,6 +1897,14 @@ def brought_back_into_view(page):
     def in_view(moment, wanted):
         s = state(page)
         assert s["focus"] == wanted, (moment, s)
+        # The glide can start a few frames late on a slow renderer (headless Firefox takes 300-500 ms
+        # here), after the stillness check has already passed: give it up to 3 s to bring the field in.
+        try:
+            page.wait_for_function("""() => { const e = document.activeElement, r = e.getBoundingClientRect();
+              const hd = document.querySelector('[data-header]'), h = hd ? hd.getBoundingClientRect().bottom : 0;
+              return r.top >= h - 0.5 && r.bottom <= innerHeight + 0.5; }""", timeout=3000)
+        except Exception:
+            pass                                                           # the assertions below report where it stopped
         at = settled_spot(page)
         assert at["focusTop"] >= at["header"] - 0.5, (moment, at)          # not under the header
         assert at["focusBottom"] <= at["height"] + 0.5, (moment, at)       # not below the window

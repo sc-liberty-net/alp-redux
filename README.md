@@ -90,6 +90,6 @@ explains how the scripts are organised.
 - Type: [Baskervville](https://fonts.google.com/specimen/Baskervville) and
   [Archivo](https://fonts.google.com/specimen/Archivo), SIL Open Font License. The licence texts are in `assets/fonts/`.
 - Icons: [Phosphor](https://phosphoricons.com/), MIT License. The licence text is in `assets/img/`.
-- Photos in `assets/photos/`, made by `tools/photos.py`: Adobe Stock (licensed to the project owner); Reno 2022 convention, Calvin Lu, CC BY-SA 4.0; Reno-Sparks Convention Center, Ken Lund, CC BY-SA 2.0; Liberty's torch, Jack Boucher (NPS, HAER), and Rep. Thomas Massie (U.S. House), public domain. All but the Adobe Stock pictures come from Wikimedia Commons.
+- Photos in `assets/photos/`, made by `tools/photos.py`: Adobe Stock (licensed to the project owner); Reno 2022 convention, Calvin Lu, CC BY-SA 4.0; Reno-Sparks Convention Center, Ken Lund, CC BY-SA 2.0; Liberty's torch, Jack Boucher (NPS, HAER), and Rep. Thomas Massie (U.S. House), public domain, from Wikimedia Commons; the flag, eagle and Lady Justice pictures on Our Principles, the party's own, from americanlibertyparty.com; the 2022 convention photos behind the steps of So What's The Plan?, The System Is Down (thesystemisdown.tv).
 - The American Liberty Party name, its words and its positions belong to the party. On the official
   site: Mises Caucus, paid for by Mises PAC.

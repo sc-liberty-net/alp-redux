@@ -158,6 +158,19 @@ class Site:
                 self.index[f"{pid}#{sid}"] = {"kind": "section", "t": a["data-title"], "s": a["data-summary"],
                                               "k": page["label"], "u": f"{page['slug']}#{sid}"}
             self.sections[pid] = secs
+            # A link target inside a section (a card a link elsewhere can land on, with its own preview
+            # card), which is not itself a section: the wayfinding lists and the current-section name skip it.
+            for m in re.finditer(r"<([a-z0-9]+)\b([^>]*\bdata-target\b[^>]*)>", frag):
+                a = {k: html.unescape(v) for k, v in attrs_of(m.group(2)).items()}
+                tid = a.get("id")
+                if not tid or not a.get("data-title") or not a.get("data-summary"):
+                    fail(f"{page['file']}: a data-target needs id, data-title and data-summary ({m.group(0)[:70]})")
+                    continue
+                if tid in seen:
+                    fail(f"{page['file']}: duplicate section id {tid}")
+                seen.add(tid)
+                self.index[f"{pid}#{tid}"] = {"kind": "section", "t": a["data-title"], "s": a["data-summary"],
+                                              "k": page["label"], "u": f"{page['slug']}#{tid}"}
 
     def section_at(self, pid, pos):
         found = None

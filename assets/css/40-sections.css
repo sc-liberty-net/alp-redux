@@ -109,6 +109,10 @@
   white-space: nowrap;
 }
 .ticker__track .icon { width: 0.72em; height: 0.72em; color: var(--accent-text); }
+/* Each priority links to its card on Our Principles. */
+.ticker__link { display: inline-flex; align-items: center; min-height: 24px; gap: inherit; color: inherit; text-decoration: none; }
+.ticker__link span { text-decoration: underline 1px transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--t-fast, 0.2s) ease; }
+.ticker__link:hover span, .ticker__link:focus-visible span { text-decoration-color: currentColor; }
 .ticker__viewport > [aria-hidden="true"] { display: none; }
 /* Moving (html.anim is only present while motion is wanted and running): one line, edges faded. */
 html.anim .ticker__viewport {
@@ -161,7 +165,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   .trio__row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 3.25rem; padding: 2rem 1rem; }
 }
 .trio__word {
-  font-size: clamp(2.5rem, 1.2rem + 5.2vw, 5.5rem);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.028em;
@@ -184,7 +188,8 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 .trio__go { justify-self: end; }
 @media (max-width: 55.99rem) { .trio__go { display: none; } }
 @media (hover: hover) {
-  .trio__row:hover .trio__word { transform: translateX(0.75rem); color: var(--accent-text); }
+  .trio__row:hover .trio__word { color: var(--accent-text); }
+  .trio__row:hover .trio__text { transform: translateX(0.75rem); }
   .trio__row:hover .trio__go, .bento__cell:hover .bento__go {
     background: var(--accent);
     border-color: var(--accent);
@@ -351,20 +356,19 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   box-shadow: var(--shadow-2);
 }
 @media (min-width: 62rem) {
-  .join__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 4rem; align-items: center; }
-}
-.join__mark {
-  position: absolute;
-  left: -4.5rem; bottom: -5.5rem;
-  z-index: -1;
-  width: 26rem;
-  opacity: 0.07;
-  pointer-events: none;
+  .join__panel { grid-template-columns: minmax(0, 1fr) minmax(0, var(--join-form-w, 547px)); gap: 4rem; align-items: center; }
+  /* Card width and sideways nudge set by eye with the slider panel (2026-12-15). */
+  .join__form { translate: var(--join-form-x, -8px) 0; }
+  /* Nudged by eye with the slider panel (2026-12-15). */
+  .join__copy { align-self: start; margin-top: 11px; margin-left: 5px; }
+  /* Drop the heading so its first line sits level with the form's "Join The ALP" (baselines match at every desktop width). */
+  .join__title { margin-top: calc(1.87rem - 0.408em); }
 }
 .join__title { font-size: clamp(2rem, 1.3rem + 2.7vw, 3.6rem); max-width: 13em; }
 .join__lede { max-width: 30rem; margin: 1rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
-.join__points { display: grid; gap: 0.6rem; margin-top: 1.6rem; }
-.join__points li { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--ink-2); }
+.join__points { display: grid; gap: 7.5px; margin-top: 1.6rem; }
+.join__points li { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--ink-2); font-size: calc(var(--step-1) * 0.905); line-height: 1.45; }
+.join__lede:empty { display: none; }
 .join__points .icon { margin-top: 0.22em; color: var(--accent-text); }
 .join__form { min-width: 0; }
 .js .join__nojs, .no-js .join__form .form { display: none; }
@@ -429,6 +433,26 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   line-height: 1.26;
   color: var(--ink);
 }
+
+/* Our ten priorities: numbered cards, two across on wider screens. */
+.prio { padding-block: var(--section); }
+.prio__list { display: grid; gap: 1rem; margin-top: clamp(1.75rem, 1rem + 2vw, 3rem); counter-reset: none; }
+@media (min-width: 48rem) { .prio__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+.prio__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  align-content: start;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  scroll-margin-top: 6rem;
+}
+.prio__n { min-width: 1.6em; font-family: var(--font-display); font-size: var(--step-2); font-variant-numeric: lining-nums tabular-nums; line-height: 1.1; color: var(--accent-text); }
+.prio__h { font-size: var(--step-1); line-height: 1.25; }
+.prio__card p { grid-column: 1 / -1; margin: 0; color: var(--ink-2); }
+@media (min-width: 48rem) { .prio__n { grid-row: span 2; } .prio__card p { grid-column: 2; } }
 
 /* =====================================================================
    THE PLAN: four steps down a line that fills as you go

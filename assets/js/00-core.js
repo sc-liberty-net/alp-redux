@@ -91,15 +91,6 @@ window.addEventListener('pageshow', function (event) {
   if (saved === 'light' || saved === 'dark') { applyTheme(saved, false); }
 });
 
-/* Follow the system while the visitor has not chosen for themselves. */
-if (window.matchMedia) {
-  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  var onScheme = function (event) {
-    if (!store.get('alp:theme')) { applyTheme(event.matches ? 'dark' : 'light', false); }
-  };
-  if (darkQuery.addEventListener) { darkQuery.addEventListener('change', onScheme); }
-}
-
 /* ---------- dialogs: the menu here; other modules reuse openDialog / closeDialog ---------- */
 function openDialog(dialog) {
   if (!dialog || dialog.open) { return; }

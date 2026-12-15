@@ -473,11 +473,11 @@ function stackPiece(stack) {
 /* ---------- the marquee ---------- */
 
 /* The strip moves by sliding two identical copies sideways, so the second copy is there only for
-   the eye. It is hidden from screen readers and cannot take keyboard focus. */
+   the eye. It is hidden from screen readers and cannot take keyboard focus, but its links still
+   answer a click or tap, since half the time it is the copy that sits under the pointer. */
 function makeCopy(original) {
   var copy = original.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
-  copy.setAttribute('inert', '');
   copy.removeAttribute('id');
   ALP.$$('[id]', copy).forEach(function (el) { el.removeAttribute('id'); });
   ALP.$$('a, button, input, select, textarea, summary, [tabindex]', copy).forEach(function (el) {

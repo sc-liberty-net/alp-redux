@@ -1736,7 +1736,7 @@ def _(page):
 
 
 @suite.test("in the dark theme the card and the tooltip are dark-on-light the right way round and easy to read",
-            path="theplan/", scheme="dark", storage=NO_HINTS)
+            path="theplan/", scheme="dark", storage={**NO_HINTS, "alp:theme": "dark"})
 def _(page):
     assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
     point_at(page, 'main a.xref[data-ref="whitepaper#why-not-new"]')

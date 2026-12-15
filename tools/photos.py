@@ -3,6 +3,8 @@
 The sources live outside the repo (the project owner's Adobe Stock folder and downloads from Wikimedia Commons);
 PHOTOS below names each one, where it came from and its licence, so the credits can be checked.
 Run:  python -I tools/photos.py --src-stock <Resources folder> --src-commons <downloads folder>
+      (--src-party and --src-convention for those pictures)
+      add --only <name> to make one photo (then only its folder is needed)
 """
 import argparse
 import os
@@ -14,11 +16,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "photos")
 WIDTHS = (800, 1600)
 
-# name: (folder key, file, crop as fractions (left, top, right, bottom) or None, credit)
+CONV_CREDIT = "The System Is Down (thesystemisdown.tv)"
+
+# name: (folder key, file, crop, credit). crop is None, fractions (left, top, right, bottom),
+# or (width / height, centre x as a fraction) for a full-height cut at that shape.
 PHOTOS = {
     "liberty-torch": ("commons", "liberty-torch.jpg", (0.052, 0.35, 0.97, 0.95),
                       "Jack Boucher, National Park Service (HAER), public domain"),
-    "massie": ("commons", "massie-119.jpg", None, "U.S. House of Representatives, public domain"),
+    # The cutout is massie-119.jpg with the studio backdrop removed (OpenCV GrabCut), so the poster
+    # stripes show behind him.
+    "massie": ("commons", "massie-119-cut.png", None, "U.S. House of Representatives, public domain"),
     "reno-2022": ("commons", "reno2022-mcardle.jpg", None, "Calvin Lu, CC BY-SA 4.0"),
     "reno-venue": ("commons", "reno-sparks.jpg", (0, 0.12, 1, 1), "Ken Lund, CC BY-SA 2.0"),
     "capitol": ("stock", "AdobeStock_165971483.jpeg", None, "Adobe Stock"),
@@ -30,24 +37,46 @@ PHOTOS = {
     "declaration": ("stock", "AdobeStock_42650768.jpeg", None, "Adobe Stock"),
     "quill": ("stock", "AdobeStock_140866518.jpeg", None, "Adobe Stock"),
     "parchment": ("stock", "AdobeStock_96923054.jpeg", None, "Adobe Stock"),
+    # The party's own pictures, saved from americanlibertyparty.com.
+    "america-first-flag": ("party", "america-first-flag.webp", None, "americanlibertyparty.com"),
+    "lady-justice": ("party", "lady-justice.webp", None, "americanlibertyparty.com"),
+    "freedom-eagle": ("party", "freedom-eagle.webp", None, "americanlibertyparty.com"),
+    # Convention photos for the Operational Head-Start background wash on So What's The Plan?, supplied by
+    # the project owner; most carry the thesystemisdown.tv mark.
+    # Clean copies (no watermark) of The System Is Down's 2022 convention photos, used as step washes.
+    "caucus-vote-yes": ("convention", "caucus-vote-yes.jpg", None, CONV_CREDIT),
+    "caucus-stage": ("convention", "caucus-stage.jpg", None, CONV_CREDIT),
+    "caucus-floor-vote": ("convention", "caucus-floor-vote.jpg", None, CONV_CREDIT),
 }
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--src-stock", required=True)
-    ap.add_argument("--src-commons", required=True)
+    ap.add_argument("--src-stock")
+    ap.add_argument("--src-commons")
+    ap.add_argument("--src-party", help="pictures saved from americanlibertyparty.com")
+    ap.add_argument("--src-convention", help="the 2022 convention photos for the plan washes")
+    ap.add_argument("--only", action="append", help="make only this photo (repeatable)")
     a = ap.parse_args()
-    folders = {"stock": a.src_stock, "commons": a.src_commons}
+    folders = {"stock": a.src_stock, "commons": a.src_commons, "party": a.src_party, "convention": a.src_convention}
     os.makedirs(OUT, exist_ok=True)
     for name, (key, fname, crop, _credit) in PHOTOS.items():
+        if a.only and name not in a.only:
+            continue
+        if not folders[key]:
+            sys.exit(f"{name} needs --src-{key}")
         src = os.path.join(folders[key], fname)
         if not os.path.exists(src):
             sys.exit(f"missing source for {name}: {src}")
         im = Image.open(src)
         has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
         im = im.convert("RGBA" if has_alpha else "RGB")
-        if crop:
+        if crop and len(crop) == 2:
+            w, h = im.size
+            cw = min(w, round(h * crop[0]))
+            left = min(max(0, round(crop[1] * w - cw / 2)), w - cw)
+            im = im.crop((left, 0, left + cw, h))
+        elif crop:
             w, h = im.size
             im = im.crop((round(crop[0] * w), round(crop[1] * h), round(crop[2] * w), round(crop[3] * h)))
         for width in WIDTHS:

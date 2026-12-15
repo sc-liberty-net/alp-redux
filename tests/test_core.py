@@ -10,10 +10,11 @@ suite = Suite("core")
 THEME = "document.documentElement.getAttribute('data-theme')"
 
 
-@suite.test("theme follows the system setting on a first visit", scheme="dark")
+@suite.test("a first visit opens in light, even when the system is set to dark", scheme="dark")
 def _(page):
-    assert page.evaluate(THEME) == "dark"
-    assert page.locator(".site-header [data-theme-toggle]").get_attribute("aria-label") == "Switch To Light Theme"
+    assert page.evaluate(THEME) == "light"
+    assert page.locator(".site-header [data-theme-toggle]").is_visible()
+    assert page.locator(".site-header [data-theme-toggle]").get_attribute("aria-label") == "Switch To Dark Theme"
 
 
 @suite.test("theme button switches the theme and remembers it")
