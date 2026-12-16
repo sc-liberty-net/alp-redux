@@ -23,9 +23,9 @@ CONV_CREDIT = "The System Is Down (thesystemisdown.tv)"
 PHOTOS = {
     "liberty-torch": ("commons", "liberty-torch.jpg", (0.052, 0.35, 0.97, 0.95),
                       "Jack Boucher, National Park Service (HAER), public domain"),
-    # The cutout is massie-119.jpg with the studio backdrop removed (OpenCV GrabCut), so the poster
+    # The cutout is massie-119.jpg with the studio backdrop removed (OpenCV GrabCut seeded around the head so the hair is kept whole; v2, 2026-12-16), so the poster
     # stripes show behind him.
-    "massie": ("commons", "massie-119-cut.png", None, "U.S. House of Representatives, public domain"),
+    "massie": ("commons", "massie-119-cut-v2.png", None, "U.S. House of Representatives, public domain"),
     "reno-2022": ("commons", "reno2022-mcardle.jpg", None, "Calvin Lu, CC BY-SA 4.0"),
     "reno-venue": ("commons", "reno-sparks.jpg", (0, 0.12, 1, 1), "Ken Lund, CC BY-SA 2.0"),
     "capitol": ("stock", "AdobeStock_165971483.jpeg", None, "Adobe Stock"),

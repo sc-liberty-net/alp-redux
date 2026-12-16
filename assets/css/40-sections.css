@@ -337,10 +337,10 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   letter-spacing: 0.04em;
   color: var(--ink-2);
 }
-.draft__poster--tall { width: min(100%, 22rem); margin-inline: auto 0; rotate: 2deg; }
+.draft__poster--tall { width: min(100%, 28rem); margin-inline: auto 0; rotate: 2deg; }
 @media (max-width: 55.99rem) {
   .draft__poster { width: min(86%, 20rem); margin-inline: 0 auto; }
-  .draft__poster--tall { width: min(72%, 18rem); }
+  .draft__poster--tall { width: min(80%, 21rem); }
 }
 
 /* ---------- join ---------- */
@@ -356,19 +356,12 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   box-shadow: var(--shadow-2);
 }
 @media (min-width: 62rem) {
-  .join__panel { grid-template-columns: minmax(0, 1fr) minmax(0, var(--join-form-w, 547px)); gap: 4rem; align-items: center; }
-  /* Card width and sideways nudge set by eye with the slider panel (2026-12-15). */
-  .join__form { translate: var(--join-form-x, -8px) 0; }
-  /* Nudged by eye with the slider panel (2026-12-15). */
-  .join__copy { align-self: start; margin-top: 11px; margin-left: 5px; }
-  /* Drop the heading so its first line sits level with the form's "Join The ALP" (baselines match at every desktop width). */
-  .join__title { margin-top: calc(1.87rem - 0.408em); }
+  .join__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 4rem; align-items: center; }
 }
 .join__title { font-size: clamp(2rem, 1.3rem + 2.7vw, 3.6rem); max-width: 13em; }
 .join__lede { max-width: 30rem; margin: 1rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
-.join__points { display: grid; gap: 7.5px; margin-top: 1.6rem; }
-.join__points li { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--ink-2); font-size: calc(var(--step-1) * 0.905); line-height: 1.45; }
-.join__lede:empty { display: none; }
+.join__points { display: grid; gap: 0.6rem; margin-top: 1.6rem; }
+.join__points li { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--ink-2); }
 .join__points .icon { margin-top: 0.22em; color: var(--accent-text); }
 .join__form { min-width: 0; }
 .js .join__nojs, .no-js .join__form .form { display: none; }
