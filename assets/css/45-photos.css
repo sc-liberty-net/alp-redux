@@ -132,8 +132,9 @@
   opacity: 1;
   mix-blend-mode: normal;
 }
-/* The portrait is shown in full colour: no grey filter and no blend with the navy behind it. */
-.draft__poster .ph .ph__img { opacity: 1; mix-blend-mode: normal; filter: none; }
+/* The portrait is shown in full colour (no grey filter, no blend with the navy) and casts a soft
+   shadow onto the stripes behind him. */
+.draft__poster .ph .ph__img { opacity: 1; mix-blend-mode: normal; filter: drop-shadow(0 0.7rem 1.1rem rgb(0 0 0 / 0.5)); }
 /* Principle cards: the photo fills the open space beside the big title (left on wide screens,
    behind the title on phones) and fades out before the text column. */
 .stack__card > .ph {

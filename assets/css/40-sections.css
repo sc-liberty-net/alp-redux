@@ -337,10 +337,10 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   letter-spacing: 0.04em;
   color: var(--ink-2);
 }
-.draft__poster--tall { width: min(100%, 28rem); margin-inline: auto 0; rotate: 2deg; }
+.draft__poster--tall { width: min(100%, 32rem); margin-inline: auto 0; rotate: 2deg; }
 @media (max-width: 55.99rem) {
   .draft__poster { width: min(86%, 20rem); margin-inline: 0 auto; }
-  .draft__poster--tall { width: min(80%, 21rem); }
+  .draft__poster--tall { width: min(88%, 23rem); }
 }
 
 /* ---------- join ---------- */
