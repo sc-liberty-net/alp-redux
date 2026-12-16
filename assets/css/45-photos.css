@@ -135,6 +135,9 @@
 /* The portrait is shown in full colour (no grey filter, no blend with the navy) and casts a soft
    shadow onto the stripes behind him. */
 .draft__poster .ph .ph__img { opacity: 1; mix-blend-mode: normal; filter: drop-shadow(0 0.7rem 1.1rem rgb(0 0 0 / 0.5)); }
+/* On the Massie page's big card he sits right of centre, so "Draft" has open navy beside him
+   (chosen from a side-by-side preview, 2026-12-16). */
+.draft__poster--tall .ph .ph__img { transform: translateX(13%); }
 /* Principle cards: the photo fills the open space beside the big title (left on wide screens,
    behind the title on phones) and fades out before the text column. */
 .stack__card > .ph {
