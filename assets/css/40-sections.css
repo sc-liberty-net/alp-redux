@@ -151,7 +151,8 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 
 /* ---------- trio: three principles as three wide rows ---------- */
 .trio { padding-block: 0 var(--section); }
-.trio__list { margin-top: clamp(1.75rem, 1rem + 2vw, 3rem); border-bottom: 1px solid var(--line-2); }
+/* Every row is as tall as the tallest (America First, whose sentence runs to three lines). */
+.trio__list { display: grid; grid-auto-rows: 1fr; margin-top: clamp(1.75rem, 1rem + 2vw, 3rem); border-bottom: 1px solid var(--line-2); }
 .trio__row {
   position: relative;
   isolation: isolate;
@@ -165,7 +166,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   .trio__row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 3.25rem; padding: 2rem 1rem; }
 }
 .trio__word {
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.5rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.028em;
