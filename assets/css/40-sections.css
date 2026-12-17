@@ -428,6 +428,14 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   border-radius: var(--r-card);
   background: var(--surface);
   scroll-margin-top: 6rem;
+  /* the same pointer light and hover lift as the other cards on the site */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) ease, border-color var(--t-fast) ease;
+}
+@media (hover: hover) {
+  .prio__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); border-color: var(--line-2); }
 }
 .prio__n { min-width: 1.6em; font-family: var(--font-display); font-size: var(--step-2); font-variant-numeric: lining-nums tabular-nums; line-height: 1.1; color: var(--accent-text); }
 .prio__h { font-size: var(--step-1); line-height: 1.25; }
