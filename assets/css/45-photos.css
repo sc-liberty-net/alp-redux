@@ -88,28 +88,19 @@
 }
 
 /* ---------- hero ---------- */
-/* Beside the headline, never under it: a navy panel the photo is printed into, so the gold mark
-   in front of it reads clearly. The left edge and the foot fade into the page. */
-.ph--hero {
-  left: max(62%, 50% + 15rem);
-  background: var(--panel-bg);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%), linear-gradient(180deg, transparent, #000 16%, #000 78%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 24%), linear-gradient(180deg, transparent, #000 16%, #000 78%, transparent);
-  mask-composite: intersect;
+/* The photo fills the whole hero in full colour. A navy wash runs at 45 degrees from the top left,
+   darkest behind the headline, and clears toward the sun under the gold mark at the lower right.
+   The hero is an .on-panel, so its words are light and the navy shows if the photo does not load. */
+.ph--hero .ph__img { opacity: var(--ph-o, 1); }
+.ph--hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(0 22 52 / 0.9) 0%, rgb(0 22 52 / 0.66) 42%, rgb(0 22 52 / 0.16) 68%, rgb(0 22 52 / 0) 86%);
 }
-.ph--hero .ph__img { opacity: var(--ph-o, 0.7); mix-blend-mode: luminosity; filter: contrast(1.12); }
 @media (max-width: 61.99rem) {
-  /* On a phone the headline sits on the photo, so the photo turns into a grey wash behind it. */
-  .ph--hero {
-    left: 0;
-    background: none;
-    opacity: 0.2;
-    mix-blend-mode: var(--ph-wash-blend);
-    -webkit-mask-image: linear-gradient(0deg, transparent, #000 55%);
-    mask-image: linear-gradient(0deg, transparent, #000 55%);
-  }
-  .ph--hero .ph__img { opacity: 1; mix-blend-mode: normal; filter: var(--ph-wash-filter); }
+  /* On a phone the headline spans the photo, so the wash covers it evenly. */
+  .ph--hero::after { background: linear-gradient(180deg, rgb(0 22 52 / 0.82), rgb(0 22 52 / 0.62)); }
 }
 
 /* ---------- drift ---------- */

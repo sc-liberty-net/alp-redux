@@ -21,8 +21,9 @@ CONV_CREDIT = "The System Is Down (thesystemisdown.tv)"
 # name: (folder key, file, crop, credit). crop is None, fractions (left, top, right, bottom),
 # or (width / height, centre x as a fraction) for a full-height cut at that shape.
 PHOTOS = {
-    "liberty-torch": ("commons", "liberty-torch.jpg", (0.052, 0.35, 0.97, 0.95),
-                      "Jack Boucher, National Park Service (HAER), public domain"),
+    # Home hero: "Wheat Fields After a Storm, Ontario Oregon" from Wikimedia Commons, cut from the left so the sun
+    # sits under the gold bird (chosen 2026-12-16).
+    "wheat-storm": ("commons", "wheat-storm.jpg", (0.269, 0, 1, 1), "ItsWolfeh, CC BY-SA 3.0"),
     # The cutout is massie-119.jpg with the studio backdrop removed (OpenCV GrabCut seeded around the head so the hair is kept whole; v2, 2026-12-16), so the poster
     # stripes show behind him.
     "massie": ("commons", "massie-119-cut-v2.png", None, "U.S. House of Representatives, public domain"),

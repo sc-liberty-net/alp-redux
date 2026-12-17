@@ -1,4 +1,4 @@
-"""Browser tests for the motion script: reveals, headline and paragraph effects, the path, the stack, the ticker, the hero ribbons and the Pause Motion button."""
+"""Browser tests for the motion script: reveals, headline and paragraph effects, the path, the stack, the ticker and the Pause Motion button."""
 import os
 import re
 import sys
@@ -10,7 +10,7 @@ from harness import Suite, scroll_to, scroll_into_view  # noqa: E402
 suite = Suite("motion")
 
 PAGES = ["", "principles/", "theplan/", "whitepaper/", "massie/", "404.html"]
-HEADLINE = "The New Home For The America First Movement."
+HEADLINE = "The New Home for the America First Movement."
 
 # ---------------------------------------------------------------------------------------------
 # Questions asked of the page. Each is a JavaScript function run inside the browser.
@@ -56,34 +56,6 @@ TOGGLES = r"""() => Array.from(document.querySelectorAll('[data-motion-toggle]')
 ROOT_CLASSES = "document.documentElement.className.split(/\\s+/)"
 MARQUEE_ANIMATION = "getComputedStyle(document.querySelector('[data-marquee]').firstElementChild).animationName"
 UNLIT = "document.querySelectorAll('.rw:not(.is-lit)').length"
-
-# What is painted on the hero canvas: how much, in which colours, and where. "deep" is the navy of
-# the light theme's brand colour, "white" the near white the brand colour becomes in the dark theme.
-FLAG = r"""() => {
-  const c = document.querySelector('canvas[data-flag]');
-  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-  const out = { w: c.width, h: c.height, cssW: c.clientWidth, cssH: c.clientHeight, dpr: devicePixelRatio,
-                painted: 0, deep: 0, white: 0, red: 0, maxAlpha: 0, sum: 0, left: 0, all: 0 };
-  for (let p = 0; p < c.width * c.height; p += 7) {
-    const i = p * 4;
-    const a = d[i + 3];
-    if (!a) continue;
-    const r = d[i], g = d[i + 1], b = d[i + 2];
-    out.painted += 1;
-    out.all += a;
-    if (p % c.width < c.width / 3) out.left += a;
-    if (a > out.maxAlpha) out.maxAlpha = a;
-    out.sum = (out.sum + (r * 3 + g * 5 + b * 7 + a * 11) * (p % 1013 + 1)) % 2147483647;
-    if (a < 20) continue;                                   // too faint to tell its colour
-    if (r < 25 && b - r > 40) out.deep += 1;
-    else if (r > 225 && g > 225 && b > 225) out.white += 1;
-    else if (r - b > 60 && r - g > 60) out.red += 1;
-  }
-  return out;
-}"""
-
-HAS_FLAG = "() => { const h = document.querySelector('.hero'); return !!h && h.classList.contains('has-flag'); }"
-STRIPES = "getComputedStyle(document.querySelector('.hero'), '::before').content"
 
 # Put in place before the page's own scripts run: notes every listener type, every repeating
 # timer, every entrance animation, and (while counting is switched on) every frame asked for and
@@ -330,7 +302,6 @@ def _(page):
 def _(page):
     record_and_reload(page)
     lines = motion_lines(page)
-    assert becomes_true(page, HAS_FLAG)
     assert frames_asked(page, lines) == 0
     scroll_into_view(page, "[data-read]")
     assert frames_asked(page, lines) == 0
@@ -344,7 +315,6 @@ def _(page):
     assert hidden == [], hidden
     for button in page.evaluate(TOGGLES):
         assert button["label"] == "Play Motion" and button["pressed"] is None, button
-    assert becomes_true(page, HAS_FLAG)
 
 
 @suite.test("a saved Play wins over the system's reduced motion setting", reduced_motion=True, storage={"alp:motion": "on"})
@@ -353,9 +323,7 @@ def _(page):
     assert "anim" in now and "motion-off" not in now, now
     for button in page.evaluate(TOGGLES):
         assert button["label"] == "Pause Motion" and button["pressed"] is None, button
-    assert becomes_true(page, HAS_FLAG)
-    first = page.evaluate(FLAG)["sum"]
-    assert becomes_true(page, when(FLAG, "s.sum !== was"), first), "the ribbons are not moving"
+    assert becomes_true(page, "() => " + MARQUEE_ANIMATION + " === 'marquee'"), page.evaluate(MARQUEE_ANIMATION)
 
 
 @suite.test("a fault while starting takes anim away, says so, and hides nothing", allow_errors=True)
@@ -428,13 +396,10 @@ def _(page):
     assert hidden == [], hidden
     assert page.evaluate(UNLIT) == 0
     assert becomes_true(page, "() => " + MARQUEE_ANIMATION + " === 'marquee'"), page.evaluate(MARQUEE_ANIMATION)
-    assert becomes_true(page, HAS_FLAG)
-    first = page.evaluate(FLAG)["sum"]
-    assert becomes_true(page, when(FLAG, "s.sum !== was"), first), "the ribbons are not moving"
     page.wait_for_timeout(300)
     hidden = hidden_now(page)
     assert hidden == [], hidden
-    # reveal-fade is left out: while the script was awaited the hero's still stripes faded in, as they are meant to
+    # reveal-fade is left out, as it was when the hero's still stripes faded in while the script was awaited
     entered = page.evaluate("window.__rec.entered")
     played = [a for a in entered if a["name"] in ENTRANCES and a["name"] != "reveal-fade" and not a["lead"]]
     assert not played, played                                              # what was already on show did not make an entrance
@@ -668,7 +633,7 @@ def _(page):
         assert becomes_true(page, "() => document.querySelector('[data-split]').classList.contains('is-in')"), path
 
 
-LOWER_SPLIT = '<h2 class="section-title" data-split>The New Home For The <em>America First</em> Movement.</h2>'
+LOWER_SPLIT = '<h2 class="section-title" data-split>The New Home for the <em>America First</em> Movement.</h2>'
 
 
 @suite.test("a split headline further down reads exactly as before, word by word, with its emphasis kept")
@@ -1133,7 +1098,7 @@ def _(page):
 
 
 # ---------------------------------------------------------------------------------------------
-# Motion off removes transitions outright (O1), and the ribbons follow a change of screen density (O7)
+# Motion off removes transitions outright (O1)
 # ---------------------------------------------------------------------------------------------
 
 @suite.test("motion off: no element keeps a transition, even one too short to see", reduced_motion=True)
@@ -1142,37 +1107,6 @@ def _(page):
       .filter((e) => { const s = getComputedStyle(e); return s.transitionProperty !== 'none' && s.transitionDuration !== '0s'; })
       .slice(0, 6).map((e) => { const s = getComputedStyle(e); return e.tagName.toLowerCase() + '.' + String(e.getAttribute('class') || '') + ' ' + s.transitionProperty + ' ' + s.transitionDuration; })""")
     assert kept == [], kept
-
-
-DENSITY = r"""(() => {
-  const real = window.matchMedia.bind(window);
-  const heard = [];
-  let ratio = 1;
-  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => ratio });
-  window.matchMedia = (query) => {
-    if (!/resolution/.test(query)) return real(query);
-    return {
-      media: query, matches: true,
-      addEventListener: (type, fn) => { if (type === 'change') heard.push(fn); },
-      removeEventListener: () => {}, addListener: (fn) => heard.push(fn), removeListener: () => {}
-    };
-  };
-  window.__density = (now) => { ratio = now; const told = heard.splice(0); told.forEach((fn) => fn({ matches: false })); return told.length; };
-})();"""
-
-
-@suite.test("the ribbons are redrawn sharp when the window moves to a screen of another density", width=800, height=600)
-def _(page):
-    page.add_init_script(DENSITY)
-    page.reload(wait_until="load")
-    assert becomes_true(page, HAS_FLAG)
-    before = page.evaluate(FLAG)
-    assert before["dpr"] == 1 and before["w"] == before["cssW"], before
-    assert page.evaluate("window.__density(2)") >= 1                     # the script was listening
-    after = page.evaluate(FLAG)
-    assert after["w"] == before["cssW"] * 2 and after["painted"] > 0, after
-    assert page.evaluate("window.__density(1)") >= 1                     # and listens again for the next change
-    assert page.evaluate(FLAG)["w"] == before["cssW"]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1301,125 +1235,6 @@ def _(page):
 
 
 # ---------------------------------------------------------------------------------------------
-# The hero ribbons
-# ---------------------------------------------------------------------------------------------
-
-def canvas_scale(flag):
-    """Canvas pixels per page pixel the script should have chosen: the screen's, at most 2, within the pixel budget."""
-    ratio = min(flag["dpr"], 2)
-    if flag["cssW"] * flag["cssH"] * ratio * ratio > 2600000:
-        ratio = (2600000 / (flag["cssW"] * flag["cssH"])) ** 0.5
-    return ratio
-
-
-def check_ribbons(page, dark):
-    assert becomes_true(page, HAS_FLAG), "the hero never got has-flag"
-    assert becomes_true(page, when(FLAG, "s.painted > 500")), page.evaluate(FLAG)
-    flag = page.evaluate(FLAG)
-    assert flag["cssW"] > 300 and flag["cssH"] > 150, flag
-    ratio = canvas_scale(flag)
-    assert abs(flag["w"] - flag["cssW"] * ratio) <= 1 and abs(flag["h"] - flag["cssH"] * ratio) <= 1, (flag, ratio)
-    assert flag["red"] > 200, flag
-    if dark:
-        assert flag["white"] > 200 and flag["deep"] < 5, flag            # the brand tone is near white in the dark theme
-    else:
-        assert flag["deep"] > 200 and flag["white"] < 5, flag            # and navy in the light theme
-    assert 25 <= flag["maxAlpha"] <= 128, flag                            # soft, never solid
-    assert flag["left"] / flag["all"] < 0.1, flag                         # gone by the left third
-    return flag
-
-
-@suite.test("the ribbons draw in the light theme, in the brand's colours, and move")
-def _(page):
-    flag = check_ribbons(page, dark=False)
-    assert becomes_true(page, when(FLAG, "s.sum !== was"), flag["sum"]), "the ribbons are not moving"
-    assert page.evaluate(STRIPES) == "none"                               # the still stripes have stepped aside
-    assert becomes_true(page, "() => getComputedStyle(document.querySelector('canvas[data-flag]')).opacity === '1'")
-
-
-@suite.test("the ribbons draw in the dark theme, in the dark theme's colours, and move", scheme="dark",
-            storage={"alp:theme": "dark"})                          # light is the default; dark is a visitor's choice
-def _(page):
-    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
-    flag = check_ribbons(page, dark=True)
-    assert becomes_true(page, when(FLAG, "s.sum !== was"), flag["sum"]), "the ribbons are not moving"
-
-
-@suite.test("the ribbons draw on a phone", width=375, height=812, mobile=True)
-def _(page):
-    check_ribbons(page, dark=False)
-
-
-@suite.test("reduced motion: the ribbons are one still picture", reduced_motion=True)
-def _(page):
-    flag = check_ribbons(page, dark=False)
-    page.wait_for_timeout(600)
-    assert page.evaluate(FLAG)["sum"] == flag["sum"]
-
-
-@suite.test("the ribbons take the new colours when the theme is switched")
-def _(page):
-    check_ribbons(page, dark=False)
-    page.locator(".site-header [data-theme-toggle]").click()
-    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
-    assert becomes_true(page, when(FLAG, "s.white > 200 && s.deep < 5")), page.evaluate(FLAG)
-    page.locator(".site-header [data-theme-toggle]").click()
-    assert becomes_true(page, when(FLAG, "s.deep > 200 && s.white < 5")), page.evaluate(FLAG)
-
-
-SIZE = "() => { const c = document.querySelector('canvas[data-flag]'); return { w: c.width, h: c.height, cssW: c.clientWidth, cssH: c.clientHeight }; }"
-
-
-@suite.test("the ribbons never draw at more than twice the page's size, nor past their pixel budget", width=375, height=812)
-def _(page):
-    page.add_init_script("Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => 3 });")
-    page.reload(wait_until="load")
-    assert becomes_true(page, HAS_FLAG)
-    assert page.evaluate("devicePixelRatio") == 3
-    small = page.evaluate(SIZE)
-    assert abs(small["w"] - small["cssW"] * 2) <= 1 and abs(small["h"] - small["cssH"] * 2) <= 1, small
-    page.set_viewport_size({"width": 1280, "height": 800})
-    assert becomes_true(page, when(SIZE, "s.cssW > 1000 && s.w > 1000 && s.w * s.h <= 2600000 * 1.01")), page.evaluate(SIZE)
-    large = page.evaluate(SIZE)
-    assert large["w"] <= large["cssW"] * 2 + 1 and large["w"] > large["cssW"] * 1.4, large
-    assert becomes_true(page, when(FLAG, "s.painted > 500")), page.evaluate(FLAG)
-
-
-@suite.test("with no drawing surface the still stripes stay and everything else carries on")
-def _(page):
-    page.add_init_script("HTMLCanvasElement.prototype.getContext = function () { return null; };")
-    page.reload(wait_until="load")
-    page.wait_for_timeout(400)
-    assert page.evaluate("window.ALP_READY") is True
-    assert "anim" in classes(page)
-    assert page.evaluate(HAS_FLAG) is False
-    assert page.evaluate(STRIPES) != "none"
-    # with motion wanted the stripes hold back first, so they cannot flash just before ribbons that are about to appear
-    held = page.evaluate("""() => {
-      const s = getComputedStyle(document.querySelector('.hero'), '::before');
-      return [s.animationName, s.animationDelay, s.animationFillMode];
-    }""")
-    assert held == ["reveal-fade", "1.2s", "backwards"], held
-    assert becomes_true(page, "() => getComputedStyle(document.querySelector('.hero'), '::before').opacity === '1'"), "the stripes never showed"
-    assert becomes_true(page, "() => document.querySelector('[data-split]').classList.contains('is-in')")
-    assert page.evaluate(HAS_FLAG) is False
-
-
-@suite.test("a fault while drawing leaves the still stripes and hides nothing", allow_errors=True)
-def _(page):
-    said = []
-    page.on("console", lambda m: said.append(m.text))
-    page.add_init_script("CanvasRenderingContext2D.prototype.fill = function () { throw new Error('test fault'); };")
-    page.reload(wait_until="load")
-    assert becomes_true(page, "() => !document.documentElement.classList.contains('anim')"), classes(page)
-    assert any("motion stopped after a fault" in line for line in said), said
-    assert page.evaluate(HAS_FLAG) is False
-    assert page.evaluate(STRIPES) != "none"
-    hidden = hidden_now(page)
-    assert hidden == [], hidden
-
-
-# ---------------------------------------------------------------------------------------------
 # The Pause Motion button
 # ---------------------------------------------------------------------------------------------
 
@@ -1435,7 +1250,6 @@ PLAYING = [{"pressed": None, "label": "Pause Motion", "tip": "Pause Motion", "te
 @suite.test("Pause Motion stops everything, stays paused after a reload, and Play Motion hides nothing")
 def _(page):
     record_and_reload(page)
-    assert becomes_true(page, HAS_FLAG)
     assert page.evaluate(TOGGLES) == PLAYING
     assert len(page.evaluate(WAITING)) > 5                                 # plenty has not arrived yet
     page.evaluate(LISTEN)
@@ -1451,10 +1265,6 @@ def _(page):
     assert hidden == [], hidden
     assert page.evaluate(UNLIT) == 0
     assert page.evaluate(MARQUEE_ANIMATION) == "none"
-    page.wait_for_timeout(250)
-    frozen = page.evaluate(FLAG)["sum"]
-    page.wait_for_timeout(500)
-    assert page.evaluate(FLAG)["sum"] == frozen, "the ribbons kept moving after Pause Motion"
 
     page.reload(wait_until="load")
     page.wait_for_timeout(300)
@@ -1463,7 +1273,6 @@ def _(page):
     assert page.evaluate(TOGGLES) == PAUSED, page.evaluate(TOGGLES)
     hidden = hidden_now(page)                                              # loaded paused: nothing ever started hidden
     assert hidden == [], hidden
-    assert becomes_true(page, HAS_FLAG)
 
     page.evaluate(LISTEN)
     page.evaluate("window.__rec.animations.length = 0")
@@ -1482,9 +1291,6 @@ def _(page):
     replayed = [name for name in page.evaluate("window.__rec.animations") if name in ENTRANCES]
     assert not replayed, replayed                                          # no entrance plays a second time
     assert page.evaluate(MARQUEE_ANIMATION) == "marquee"
-    scroll_to(page, 0)
-    moving = page.evaluate(FLAG)["sum"]
-    assert becomes_true(page, when(FLAG, "s.sum !== was"), moving), "the ribbons did not start again"
 
     page.reload(wait_until="load")
     page.wait_for_timeout(300)
@@ -1540,24 +1346,8 @@ def _(page):
 @suite.test("Pause Motion cuts every transition and animation on the page short, and Play Motion gives them back")
 def _(page):
     moving = when(LONGEST, "s.transition > 0.1 && s.running.some((name) => name.startsWith('marquee')) && s.repeats.length > 0")
-    assert becomes_true(page, HAS_FLAG)
     assert becomes_true(page, moving), page.evaluate(LONGEST)             # the page does move while motion is on
-    # Start the ribbons' fade-in afresh, so that Pause Motion is pressed with over a second of it still to run.
-    page.evaluate("""() => {
-      const hero = document.querySelector('.hero');
-      const canvas = document.querySelector('canvas[data-flag]');
-      canvas.style.transition = 'none';
-      hero.classList.remove('has-flag');
-      getComputedStyle(canvas).opacity;                     // taken in: the canvas is clear, with no fade
-      canvas.style.transition = '';
-      hero.classList.add('has-flag');
-    }""")
-    rendered(page, 3)
-    fading = [name for name in page.evaluate(LONGEST)["running"] if name.startswith("opacity on canvas")]
-    assert fading, "expected the ribbons to be part-way through fading in when Pause Motion is pressed"
     press_toggle(page)
-    assert becomes_true(page, "() => getComputedStyle(document.querySelector('canvas[data-flag]')).opacity === '1'", timeout=400), \
-        "the ribbons were still fading in after Pause Motion"
     check_nothing_lasts(page)
     press_toggle(page)
     assert becomes_true(page, moving), page.evaluate(LONGEST)
@@ -1662,15 +1452,10 @@ def _(page):
 @suite.test("switching the real system setting on stops motion on an open page", engines=("chromium",))
 def _(page):
     assert "anim" in classes(page)
-    assert becomes_true(page, HAS_FLAG)
     page.emulate_media(reduced_motion="reduce")
     assert becomes_true(page, "() => document.documentElement.classList.contains('motion-off')"), classes(page)
     assert "anim" not in classes(page) and page.evaluate(TOGGLES) == PAUSED
     assert page.evaluate(MARQUEE_ANIMATION) == "none"
-    page.wait_for_timeout(250)
-    frozen = page.evaluate(FLAG)["sum"]
-    page.wait_for_timeout(400)
-    assert page.evaluate(FLAG)["sum"] == frozen, "the ribbons kept moving"
     page.emulate_media(reduced_motion="no-preference")
     assert becomes_true(page, "() => document.documentElement.classList.contains('anim')"), classes(page)
     assert page.evaluate(TOGGLES) == PLAYING
@@ -1823,17 +1608,14 @@ def _(page):
     for name, props in found.items():
         assert props and set(props) <= {"transform", "opacity"}, (name, props)
     assert page.evaluate(KEYFRAMES, ["reveal-clip"]) == {}                 # no wipe: it would have to animate clip-path
-    moving = page.evaluate("""() => ['.rw', '.hero__flag'].map((s) => getComputedStyle(document.querySelector(s)).transitionProperty)""")
-    assert moving == ["opacity", "opacity"], moving
+    moving = page.evaluate("""() => getComputedStyle(document.querySelector('.rw')).transitionProperty""")
+    assert moving == "opacity", moving
 
 
-@suite.test("frames are asked for only while something that moves is on screen, motion is on and the tab is showing")
+@suite.test("frames are asked for only while something that moves is on screen and motion is on")
 def _(page):
     record_and_reload(page)
     lines = motion_lines(page)
-    assert becomes_true(page, HAS_FLAG)
-    assert turning(page, lines)                                   # the hero is on screen: the ribbons fly
-
     scroll_into_view(page, "[data-read]")
     assert turning(page, lines)                                   # the lit paragraph is on screen: the shared loop turns
 
@@ -1854,22 +1636,13 @@ def _(page):
     assert frames_asked(page, lines) == 0
 
     press_toggle(page)
-    page.wait_for_timeout(150)
+    scroll_into_view(page, "[data-read]")
     assert turning(page, lines)
 
-    page.evaluate("""() => {
-      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
-      document.dispatchEvent(new Event('visibilitychange'));
-    }""")
-    page.wait_for_timeout(150)
-    assert frames_asked(page, lines) == 0                                  # a tab in the background draws nothing
-    page.evaluate("() => { delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); }")
-    page.wait_for_timeout(150)
-    assert turning(page, lines)
 
 
 def loop_follows(path, selector, name, height=800):
-    """These pages have no ribbons, so every frame asked for here belongs to the shared loop."""
+    """On these pages every frame asked for here belongs to the shared loop."""
     title = "the loop that follows the scroll turns only while %s is on screen, and measures only when the page moves" % name
 
     @suite.test(title, path=path, height=height)

@@ -1,15 +1,16 @@
-<section class="hero" aria-labelledby="hero-title">
-  {{include photo name="liberty-torch" mode="ph--hero ph--drift" vars="--ph-pos:46% 40%" sizes="(min-width: 62rem) 66vw, 100vw" load="eager"}}
+<section class="hero on-panel" aria-labelledby="hero-title">
+  {{include photo name="wheat-storm" mode="ph--hero ph--drift" vars="--ph-pos:50% 49.6%" sizes="100vw" load="eager"}}
   <div class="container hero__grid">
     <div class="hero__copy">
-      <h1 class="hero__title" id="hero-title" data-split>The New Home For The <em>America First</em> Movement.</h1>
+      <h1 class="hero__title" id="hero-title" data-split data-titlecase="off">The New Home for the <em>America First</em> Movement.</h1>
       <p class="hero__sub" data-reveal data-reveal-delay="380">Promises of change keep coming. So do higher costs, more debt and new wars. We are building what lasts.</p>
       <div class="hero__cta" data-reveal data-reveal-delay="480">
         <a class="btn btn--accent btn--lg" href="#join">Join The ALP{{icon_arrow}}</a>
         <a class="btn btn--ghost btn--lg" data-ref="theplan" data-preview="hover">See The Plan</a>
       </div>
     </div>
-    <div class="hero__mark" data-parallax aria-hidden="true">{{logo}}</div>
+    <!-- The hero's mark alone has its flame filled white: the flame shape from assets/img/mark.svg, drawn under the mark. -->
+    <div class="hero__mark" data-parallax aria-hidden="true"><svg class="mark" viewBox="0 0 400 512" aria-hidden="true" focusable="false"><path class="hero__flame" transform="translate(-34 -76)" d="M164 288 C146 290 132 306 130 330 C128 352 136 372 144 388 C150 400 146 414 134 416 C124 418 118 404 114 390 C111 380 109 372 106 364 C100 380 96 400 98 422 C100 454 112 484 132 504 C140 512 148 516 156 516 C154 502 154 488 162 476 C170 464 178 454 180 438 C186 452 192 464 196 470 C204 456 210 438 212 406 C222 426 228 450 224 472 C220 490 210 506 200 516 C216 508 238 486 250 458 C262 432 258 410 244 392 C228 370 200 354 178 340 C160 328 150 316 152 302 C154 294 158 290 164 288Z"/><use href="#alp-mark"/></svg></div>
   </div>
   <button class="motion-btn" type="button" data-motion-toggle aria-label="Pause Motion" data-tip="Pause Motion">
     <span class="motion-btn__pause">{{icon_pause}}</span>
