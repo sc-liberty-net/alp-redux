@@ -114,7 +114,27 @@
    as much; its picture is drawn at the hero's full width so it lines up with the one under it. */
 .ph__layer--flag { right: 50%; overflow: hidden; transform-origin: 0 0; will-change: transform; }
 .ph__layer--flag .ph__img { width: 200%; }
-.ph__layer--sparkles { opacity: 0.7; will-change: opacity; }
+/* The sparkles show only over the flag side, faint, and fade out toward the middle (chosen 2026-12-17). They ride
+   the flag's sway, and sit in two copies masked into soft diagonal bands that are each other's gaps; with motion on
+   the two copies twinkle out of step, so the shimmer passes from band to band instead of all pulsing at once. */
+.ph__layer--sparkles {
+  right: 50%;
+  overflow: hidden;
+  transform-origin: 0 0;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 92%);
+  mask-image: linear-gradient(90deg, #000 35%, transparent 92%);
+}
+.hero__spark { position: absolute; inset: 0; opacity: 0.3; will-change: opacity; }
+.hero__spark .ph__img { width: 200%; }
+.hero__spark--a {
+  -webkit-mask-image: repeating-linear-gradient(120deg, #000 0, transparent 7rem, #000 14rem);
+  mask-image: repeating-linear-gradient(120deg, #000 0, transparent 7rem, #000 14rem);
+}
+.hero__spark--b {
+  -webkit-mask-image: repeating-linear-gradient(120deg, transparent 0, #000 7rem, transparent 14rem);
+  mask-image: repeating-linear-gradient(120deg, transparent 0, #000 7rem, transparent 14rem);
+}
 .hero__fx {
   --sun-x: 80%;
   --sun-y: 92%;

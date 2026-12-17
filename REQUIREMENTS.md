@@ -48,3 +48,5 @@ and mark the old one "(replaced on <that date>)" just before its check.
 - 2026-12-17 Owner decision: the hero's sun rays no longer turn; three short still rays of different lengths fade out toward their ends and brighten and dim in turn, each to its own strength.  check: ray-glow  in: docs/assets/site.css
 - 2026-12-17 Owner decision: the ticker glides at about 30 pixels a second.  check: MARQUEE_SPEED = 30  in: docs/assets/site.js
 - 2026-12-17 Owner decision: both gold cursors are gold outlines filled white.  check: %3Cpath d=%22M3 3 L25 13.5  in: docs/assets/site.css
+- 2026-12-17 Owner decision: the hero's sparkles show only over the flag side, faint, fading out before the middle; they sway with the flag and twinkle in two diagonal bands out of step.  check: hero__spark--b  in: docs/index.html
+- 2026-12-17 Owner decision: the three sun rays point further left, toward the headline (-176, -160 and -144 degrees).  check: --a:-176deg  in: docs/index.html

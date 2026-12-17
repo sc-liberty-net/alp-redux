@@ -2000,7 +2000,27 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
    as much; its picture is drawn at the hero's full width so it lines up with the one under it. */
 .ph__layer--flag { right: 50%; overflow: hidden; transform-origin: 0 0; will-change: transform; }
 .ph__layer--flag .ph__img { width: 200%; }
-.ph__layer--sparkles { opacity: 0.7; will-change: opacity; }
+/* The sparkles show only over the flag side, faint, and fade out toward the middle (chosen 2026-12-17). They ride
+   the flag's sway, and sit in two copies masked into soft diagonal bands that are each other's gaps; with motion on
+   the two copies twinkle out of step, so the shimmer passes from band to band instead of all pulsing at once. */
+.ph__layer--sparkles {
+  right: 50%;
+  overflow: hidden;
+  transform-origin: 0 0;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 92%);
+  mask-image: linear-gradient(90deg, #000 35%, transparent 92%);
+}
+.hero__spark { position: absolute; inset: 0; opacity: 0.3; will-change: opacity; }
+.hero__spark .ph__img { width: 200%; }
+.hero__spark--a {
+  -webkit-mask-image: repeating-linear-gradient(120deg, #000 0, transparent 7rem, #000 14rem);
+  mask-image: repeating-linear-gradient(120deg, #000 0, transparent 7rem, #000 14rem);
+}
+.hero__spark--b {
+  -webkit-mask-image: repeating-linear-gradient(120deg, transparent 0, #000 7rem, transparent 14rem);
+  mask-image: repeating-linear-gradient(120deg, transparent 0, #000 7rem, transparent 14rem);
+}
 .hero__fx {
   --sun-x: 80%;
   --sun-y: 92%;
@@ -2287,13 +2307,15 @@ html.anim .hero:not(.has-flag)::before { animation: reveal-fade 0.6s 1.2s ease b
    Transform and opacity only. Each runs only with html.anim; motion-off cuts them to their resting
    look in 45-photos.css. */
 /* Only the flag corner moves, hinged at the top left like a flag on its pole; the picture under it stays put. */
-html.anim .ph__layer--flag { animation: flag-sway 7s ease-in-out infinite alternate; }
+html.anim :is(.ph__layer--flag, .ph__layer--sparkles) { animation: flag-sway 7s ease-in-out infinite alternate; }
 @keyframes flag-sway {
   from { transform: translate3d(0, 0, 0) rotate(0deg) skewY(0deg); }
   to   { transform: translate3d(0.5%, -0.3%, 0) rotate(-0.45deg) skewY(0.5deg); }
 }
-html.anim .ph__layer--sparkles { animation: sparkles-twinkle 3.2s ease-in-out infinite alternate; }
-@keyframes sparkles-twinkle { from { opacity: 0.35; } to { opacity: 0.95; } }
+/* The sparkles ride the flag's sway (above); their two banded copies twinkle out of step, faint at most. */
+html.anim .hero__spark { animation: sparkles-twinkle 4.5s ease-in-out infinite alternate; }
+html.anim .hero__spark--b { animation-delay: -4.5s; }
+@keyframes sparkles-twinkle { from { opacity: 0.04; } to { opacity: 0.5; } }
 /* Each sun ray swells twice, to different strengths (its --peak, then about half of it), then rests dark; the
    rays' cycles differ, so they take turns and the light never repeats the same way. Opacity only. */
 html.anim .hero__ray { animation: ray-glow var(--dur, 24s) var(--delay, 0s) ease-in-out infinite; }
@@ -2314,7 +2336,7 @@ html.anim .hero__ember { animation: ember-rise var(--dur, 18s) var(--delay, 0s) 
   100% { transform: translate3d(-6px, -95vh, 0); opacity: 0; }
 }
 /* Held still while the hero is off screen or the tab is hidden (50-motion.js sets .is-idle). */
-.hero.is-idle :is(.hero__fx > *, .ph__layer) { animation-play-state: paused; }
+.hero.is-idle :is(.hero__fx > *, .ph__layer, .hero__spark) { animation-play-state: paused; }
 
 /* ---------- the pointer's place on a card ---------- */
 /* 50-motion.js keeps --mx and --my at the pointer, so a card's .ph--reveal photo shows through around it. The soft
