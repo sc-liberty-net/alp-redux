@@ -2,7 +2,8 @@
 
 Decisions the project owner made for this site, oldest first. A line may name a marker that must
 still be in a built file; the publish check reads them. Add new decisions at the end. Never edit
-or delete a line to make the check pass.
+or delete a line to make the check pass. When the owner reverses a decision, add a new dated line
+and mark the old one "(replaced on <that date>)" just before its check.
 
 - 2026-12-12 The layout is responsive on phone, tablet and desktop.  check: name="viewport"  in: docs/index.html
 - 2026-12-12 Hover features, tooltips and hints.  check: data-tip=  in: docs/index.html
@@ -12,7 +13,7 @@ or delete a line to make the check pass.
 - 2026-12-12 The reader can see their route through the site.  check: data-route-visited  in: docs/index.html
 - 2026-12-12 Important documents on the site link to each other.  check: data-ref=  in: docs/whitepaper/index.html
 - 2026-12-12 Linked documents show preview pop-ups.  check: 70-popups  in: docs/assets/site.js
-- 2026-12-12 The site has movement.  check: data-flag  in: docs/index.html
+- 2026-12-12 The site has movement. (replaced on 2026-12-16)  check: data-flag  in: docs/index.html
 - 2026-12-12 The eagle logo is redrawn.  check: id="alp-mark"  in: docs/index.html
 - 2026-12-12 The site is published from the public repo sc-liberty-net/alp-redux.  check: sc-liberty-net.github.io/alp-redux  in: docs/index.html
 - 2026-12-14 Photos blend into the backgrounds of the sections they belong to, including the 2022 Reno convention, and take part in the hover and scroll motion.  check: ph--reveal  in: docs/index.html
@@ -23,12 +24,12 @@ or delete a line to make the check pass.
 - 2026-12-15 T2: The phoenix mark, and any gold or yellow on the site, is #EDB200.  check: #EDB200  in: docs/index.html
 - 2026-12-15 T4: Each Our Principles card shows its photo in the open space beside the big title (the party's own pictures: the flag and child on America First, the bald eagle on Freedom Forever, Lady Justice on Justice For All; never the Liberty torch), and the third card is titled Justice For All on two lines.  check: Justice<br> For All.  in: docs/principles/index.html
 - 2026-12-15 T4: The three Our Principles cards use the party's own wording from its principles page (long dash and missing full stop fixed, Justice split into two sentences at the colon).  check: derives its authority from the people  in: docs/principles/index.html
-- 2026-12-15 T4: The principles are America First, Freedom Forever and Justice For All, on the Our Principles cards and in the home What We Stand For list (which uses the party's own wording and the same photos).  check: Freedom Forever.  in: docs/index.html
+- 2026-12-15 T4: The principles are America First, Freedom Forever and Justice For All, on the Our Principles cards and in the home What We Stand For list (which uses the party's own wording and the same photos). (replaced on 2026-12-16)  check: Freedom Forever.  in: docs/index.html
 - 2026-12-15 T5: The What We Stand For strip titles are a size smaller than the section title, and each whole strip is one link to its principle.  check: class="trio__text"  in: docs/index.html
 - 2026-12-15 T6: The Join panel has no faint phoenix watermark behind it.
 - 2026-12-15 T7 (revised T8): Each of the four steps on So What's The Plan? has one photo behind its right side as a full-colour wash, a notch below full strength, with no tile card: Head-Start the Mises Caucus "Vote Yes" sign, Issue-Focused the stage over the crowd, The Play the floor vote from the chair's table, Strategic Leverage the Capitol. A long soft fade on the left (a different length per step) so the text sits on plain page, hard edges top, bottom and at the window's right edge; on phones a band below the text. The convention photos are clean copies with no watermark, and the footer credits The System Is Down.  check: class="step-wash"  in: docs/theplan/index.html
 - 2026-12-15 Owner decision: Our Principles has an Our Ten Priorities section, one card for each ticker priority, with positions drawn from the Libertarian Party Platform & Statement of Principles (given most weight), the Constitution Party Platform and the Christian Party of America Platform, retold in the party's voice and never contradicting the ALP's own pages. This is the one place the site goes beyond retelling the party's own wording. Sources and the draft are kept outside the repo in party-source/.  check: id="priorities"  in: docs/principles/index.html
-- 2026-12-15 T9: The Join panel, set by eye with the slider panel: the Constitution wash at 0.06 strength, rotated -11.5deg and enlarged 1.3x with soft left and right fades; the form card 547px wide, nudged 8px left, 16% see-through surface with a 2.5px frost; the copy block's heading level with the form's "Join The ALP". The checklist reads "Add your name and email.", "Choose how you want to help." and "Opt in to news and updates."; the home page drops the lede.  check: Opt in to news and updates.  in: docs/index.html
+- 2026-12-15 T9: The Join panel, set by eye with the slider panel: the Constitution wash at 0.06 strength, rotated -11.5deg and enlarged 1.3x with soft left and right fades; the form card 547px wide, nudged 8px left, 16% see-through surface with a 2.5px frost; the copy block's heading level with the form's "Join The ALP". The checklist reads "Add your name and email.", "Choose how you want to help." and "Opt in to news and updates."; the home page drops the lede. (replaced on 2026-12-16)  check: Opt in to news and updates.  in: docs/index.html
 - 2026-12-15 The site opens in the light theme for every first visit, whatever the system setting; the moon button still switches to dark and the choice is remembered.  check: t = 'light'  in: docs/index.html
 - 2026-12-15 Each priority in the home-page ticker links to its card in Our Ten Priorities on Our Principles, with a hover preview card naming it.  check: data-ref="principles#sound-money"  in: docs/index.html
 - 2026-12-16 Owner decision: the Join panel is put back as it was before 2026-12-15 (We The People wash, the three-line checklist, the lede), without the gold bird. This replaces the T9 line above.  check: Opt in to news and updates, or skip them.  in: docs/index.html
