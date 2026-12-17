@@ -20,7 +20,7 @@
   line-height: 1.2;
   white-space: nowrap;
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cursor-hand);
   transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease,
     transform var(--t-fast) ease, box-shadow var(--t-med) ease;
 }

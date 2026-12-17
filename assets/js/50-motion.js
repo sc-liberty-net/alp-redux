@@ -36,9 +36,9 @@ var READ_FROM = 0.85;       /* a paragraph starts to light when its top is this 
 var READ_TO = 0.45;         /* and is fully lit when its bottom has climbed to here */
 var PATH_LINE = 0.55;       /* the reading line the plan's path is measured against */
 
-var MARQUEE_SPEED = 60;     /* pixels a second */
+var MARQUEE_SPEED = 30;     /* pixels a second (slowed from 60, then 40, on 2026-12-17, to glide calmly) */
 var MARQUEE_SHORTEST = 20;  /* seconds for one pass, at least */
-var MARQUEE_LONGEST = 90;   /* and at most */
+var MARQUEE_LONGEST = 150;  /* and at most */
 
 /* The ribbons, listed from the top of the hero to the bottom:
    tone   the colour token it takes
@@ -882,6 +882,20 @@ function watchSystemSetting() {
 
 /* ---------- start ---------- */
 
+/* The hero's light layers run on the stylesheet alone. They are held still (.is-idle on the hero)
+   while the hero is off screen or the tab is hidden, so they cost nothing while you read on. */
+function watchHeroLight() {
+  var hero = ALP.$('.hero');
+  if (!hero || !ALP.$('.hero__fx', hero)) { return; }
+  var inView = true;
+  function refresh() { hero.classList.toggle('is-idle', !inView || doc.hidden); }
+  new IntersectionObserver(guarded(function (entries) {
+    inView = entries[entries.length - 1].isIntersecting;
+    refresh();
+  })).observe(hero);
+  doc.addEventListener('visibilitychange', guarded(refresh));
+}
+
 function startMotion() {
   ALP.$$('[data-marquee]').forEach(setUpMarquee);
   /* The headline at the top of a page makes its entrance from the stylesheet alone, so it shows
@@ -909,6 +923,7 @@ function startMotion() {
   watchPieces();
   watchPointer();
   setUpFlags();
+  watchHeroLight();
   watchMotionButtons();
   watchSystemSetting();
 }

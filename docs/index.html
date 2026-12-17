@@ -41,8 +41,8 @@
   setTimeout(function () { if (!window.ALP_READY) { d.classList.remove('anim'); } }, 2500);
 })();
 </script>
-<link rel="stylesheet" href="./assets/site.css?v=5384616fc0">
-<script src="./assets/site.js?v=5384616fc0" defer onerror="var c=document.documentElement.classList;c.remove('js','anim');c.add('no-js')"></script>
+<link rel="stylesheet" href="./assets/site.css?v=ba9fb0a99c">
+<script src="./assets/site.js?v=ba9fb0a99c" defer onerror="var c=document.documentElement.classList;c.remove('js','anim');c.add('no-js')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip To Content</a>
@@ -87,7 +87,14 @@
 
 <main id="main" tabindex="-1">
 <section class="hero on-panel" aria-labelledby="hero-title">
-  <span class="ph ph--hero ph--drift" aria-hidden="true" style="--ph-pos:50% 49.6%"><img class="ph__img" src="./assets/photos/wheat-storm-800.webp" srcset="./assets/photos/wheat-storm-800.webp 800w, ./assets/photos/wheat-storm-1600.webp 1600w" sizes="100vw" alt="" loading="eager" decoding="async"></span>
+  <!-- The hero picture in three layers made by tools/hero_bake.py: the sunrise with the flag baked in, the flag
+       corner alone (it sways) and the flag photo's sparkles alone (they twinkle). All three share one framing. -->
+  <span class="ph ph--hero ph--drift" aria-hidden="true" style="--ph-pos:50% 49.6%">
+    <img class="ph__img" src="./assets/photos/hero-baked-800.webp" srcset="./assets/photos/hero-baked-800.webp 800w, ./assets/photos/hero-baked-1600.webp 1600w" sizes="100vw" alt="" loading="eager" decoding="async">
+    <span class="ph__layer ph__layer--flag"><img class="ph__img" src="./assets/photos/hero-flag-corner-800.webp" srcset="./assets/photos/hero-flag-corner-800.webp 800w, ./assets/photos/hero-flag-corner-1600.webp 1600w" sizes="100vw" alt="" loading="eager" decoding="async"></span>
+    <span class="ph__layer ph__layer--sparkles"><img class="ph__img" src="./assets/photos/hero-sparkles-800.webp" srcset="./assets/photos/hero-sparkles-800.webp 800w, ./assets/photos/hero-sparkles-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></span>
+  </span>
+  <span class="hero__fx" aria-hidden="true"><span class="hero__rays"></span><span class="hero__ray" style="--a:-158deg;--len:20vmax;--peak:0.7;--dur:23s;--delay:-3s"></span><span class="hero__ray" style="--a:-127deg;--len:32vmax;--peak:1;--dur:31s;--delay:-17s"></span><span class="hero__ray" style="--a:-103deg;--len:14vmax;--peak:0.5;--dur:37s;--delay:-29s"></span><span class="hero__ember" style="--x:58%;--dur:17s;--delay:-2s"></span><span class="hero__ember" style="--x:71%;--dur:21s;--delay:-9s"></span><span class="hero__ember" style="--x:84%;--dur:15s;--delay:-5s"></span><span class="hero__ember" style="--x:93%;--dur:23s;--delay:-14s"></span><span class="hero__ember" style="--x:46%;--dur:25s;--delay:-19s"></span><span class="hero__ember" style="--x:77%;--dur:19s;--delay:-12s"></span></span>
   <div class="container hero__grid">
     <div class="hero__copy">
       <h1 class="hero__title" id="hero-title" data-split data-titlecase="off">The New Home for the <em>America First</em> Movement.</h1>
@@ -167,14 +174,14 @@
     </div>
     <ol class="bento" data-stagger>
       <li class="bento__cell bento__cell--a" data-spotlight data-preview-anchor>
-        <span class="ph ph--wash" aria-hidden="true" style="--ph-pos:50% 30%;--ph-o:0.2;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)"><img class="ph__img" src="./assets/photos/reno-2022-800.webp" srcset="./assets/photos/reno-2022-800.webp 800w, ./assets/photos/reno-2022-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="" loading="lazy" decoding="async"></span>
+        <span class="ph ph--wash" aria-hidden="true" style="--ph-pos:50% 40%;--ph-o:0.25;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)"><img class="ph__img" src="./assets/photos/plan-stage-800.webp" srcset="./assets/photos/plan-stage-800.webp 800w, ./assets/photos/plan-stage-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="" loading="lazy" decoding="async"></span>
         <span class="bento__n" aria-hidden="true">1</span>
         <h3 class="bento__title"><a class="stretched" href="./theplan/#head-start" data-ref="theplan#head-start" data-preview="off" data-backlink="off">The Operational Head-Start</a></h3>
         <p class="bento__text">In 2022 the Mises Caucus won every leadership post in the Libertarian Party. It has kept its organization, money, training and command of the rules.</p>
         <span class="bento__go" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span>
       </li>
       <li class="bento__cell bento__cell--b" data-spotlight data-preview-anchor>
-        <span class="ph ph--reveal" aria-hidden="true" style="--ph-pos:60% 50%"><img class="ph__img" src="./assets/photos/flag-wave-800.webp" srcset="./assets/photos/flag-wave-800.webp 800w, ./assets/photos/flag-wave-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="" loading="lazy" decoding="async"></span>
+        <span class="ph ph--wash" aria-hidden="true" style="--ph-pos:50% 40%;--ph-o:0.25;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)"><img class="ph__img" src="./assets/photos/rally-flag-800.webp" srcset="./assets/photos/rally-flag-800.webp 800w, ./assets/photos/rally-flag-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="" loading="lazy" decoding="async"></span>
         <span class="bento__n" aria-hidden="true">2</span>
         <h3 class="bento__title"><a class="stretched" href="./theplan/#issue-focused" data-ref="theplan#issue-focused" data-preview="off" data-backlink="off">Issue-Focused</a></h3>
         <p class="bento__text">Built on what the 2024 coalition was promised.</p>
@@ -187,7 +194,7 @@
         <span class="bento__go" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span>
       </li>
       <li class="bento__cell bento__cell--c on-panel" data-spotlight data-preview-anchor>
-        <span class="ph ph--duo" aria-hidden="true" style="--ph-pos:55% 50%;--ph-o:0.4;--ph-mask:linear-gradient(0deg,#000 15%,transparent 80%)"><img class="ph__img" src="./assets/photos/reno-venue-800.webp" srcset="./assets/photos/reno-venue-800.webp 800w, ./assets/photos/reno-venue-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="" loading="lazy" decoding="async"></span>
+        <span class="ph ph--duo" aria-hidden="true" style="--ph-pos:50% 60%;--ph-o:0.4;--ph-mask:linear-gradient(0deg,#000 15%,transparent 80%)"><img class="ph__img" src="./assets/photos/el-paso-dusk-800.webp" srcset="./assets/photos/el-paso-dusk-800.webp 800w, ./assets/photos/el-paso-dusk-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="" loading="lazy" decoding="async"></span>
         <span class="bento__n" aria-hidden="true">3</span>
         <h3 class="bento__title"><a class="stretched" href="./theplan/#the-play" data-ref="theplan#the-play" data-preview="off" data-backlink="off">The Play</a></h3>
         <p class="bento__text">Take over the Libertarian Party, then rename and rebuild it at its 2028 convention in El Paso.</p>
@@ -196,10 +203,10 @@
         <span class="bento__go" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span>
       </li>
       <li class="bento__cell bento__cell--d" data-spotlight data-preview-anchor>
+        <span class="ph ph--wash" aria-hidden="true" style="--ph-pos:50% 50%;--ph-o:0.25;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)"><img class="ph__img" src="./assets/photos/chess-dark-800.webp" srcset="./assets/photos/chess-dark-800.webp 800w, ./assets/photos/chess-dark-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="" loading="lazy" decoding="async"></span>
         <span class="bento__n" aria-hidden="true">4</span>
         <h3 class="bento__title"><a class="stretched" href="./theplan/#leverage" data-ref="theplan#leverage" data-preview="off" data-backlink="off">Strategic Leverage</a></h3>
         <p class="bento__text">Endorse, run or hold back, race by race. Leverage comes before electoral power.</p>
-        <span class="bento__art" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg></span>
         <span class="bento__go" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span>
       </li>
     </ol>
@@ -233,7 +240,7 @@
 <section class="join" id="join" data-section data-title="Join The ALP" data-summary="The sign-up form in three short steps. In this concept it checks your entries and sends nothing.">
   <div class="container">
     <div class="join__panel on-panel" data-spotlight>
-      <span class="ph ph--duo" aria-hidden="true" style="--ph-pos:30% 50%;--ph-o:0.3;--ph-mask:linear-gradient(90deg,#000 10%,transparent 65%)"><img class="ph__img" src="./assets/photos/we-the-people-800.webp" srcset="./assets/photos/we-the-people-800.webp 800w, ./assets/photos/we-the-people-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></span>
+      <span class="ph ph--duo" aria-hidden="true" style="--ph-pos:30% 50%;--ph-o:0.18;--ph-mask:linear-gradient(90deg,#000 10%,transparent 65%)"><img class="ph__img" src="./assets/photos/we-the-people-800.webp" srcset="./assets/photos/we-the-people-800.webp 800w, ./assets/photos/we-the-people-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></span>
 
       <div class="join__copy">
         <h2 class="join__title" data-reveal>Forged By The Constitution. Powered By You.</h2>
@@ -379,7 +386,7 @@
   <div class="container site-footer__legal">
     <p>On the official site: Mises Caucus · Paid for by Mises PAC. 7450 Maynardville Pike, Unit 70873, Knoxville, TN 37938-9998.</p>
     <p>Type: Baskervville and Archivo, SIL Open Font License. Icons: Phosphor, MIT License.</p>
-    <p>Photos: Adobe Stock. Reno 2022 convention by Calvin Lu, CC BY-SA 4.0. Reno-Sparks Convention Center by Ken Lund, CC BY-SA 2.0. Rep. Thomas Massie, U.S. House of Representatives, public domain. Wheat fields after a storm (home page) by ItsWolfeh, CC BY-SA 3.0. The flag, eagle and Lady Justice pictures on Our Principles are the party's own, from americanlibertyparty.com. The convention photos on So What's The Plan? are by The System Is Down (thesystemisdown.tv).</p>
+    <p>Photos: Adobe Stock. Reno 2022 convention by Calvin Lu, CC BY-SA 4.0. Reno-Sparks Convention Center by Ken Lund, CC BY-SA 2.0. Rep. Thomas Massie, U.S. House of Representatives, public domain. Wheat fields after a storm (home page) by ItsWolfeh, CC BY-SA 3.0. The flag, eagle and Lady Justice pictures on Our Principles are the party's own, from americanlibertyparty.com. The convention photos on So What's The Plan? are by The System Is Down (thesystemisdown.tv). The convention stage on the home page is from the 2024 Libertarian National Convention.</p>
     <p class="site-footer__motion"><button class="text-btn" type="button" data-motion-toggle><span class="motion-btn__pause"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><span class="motion-btn__play"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span data-motion-label>Pause Motion</span></button></p>
   </div>
 </footer>

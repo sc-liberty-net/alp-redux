@@ -135,25 +135,43 @@ html.anim .path__step:not(.is-reached) .path__node {
    If the ribbons never come, the stripes fade in after that moment and stay. */
 html.anim .hero:not(.has-flag)::before { animation: reveal-fade 0.6s 1.2s ease backwards; }
 
-/* ---------- a soft light that follows the pointer across a card ---------- */
+/* ---------- the hero's light: flag, rays, sparkles (2026-12-17) ----------
+   Transform and opacity only. Each runs only with html.anim; motion-off cuts them to their resting
+   look in 45-photos.css. */
+/* Only the flag corner moves, hinged at the top left like a flag on its pole; the picture under it stays put. */
+html.anim .ph__layer--flag { animation: flag-sway 7s ease-in-out infinite alternate; }
+@keyframes flag-sway {
+  from { transform: translate3d(0, 0, 0) rotate(0deg) skewY(0deg); }
+  to   { transform: translate3d(0.5%, -0.3%, 0) rotate(-0.45deg) skewY(0.5deg); }
+}
+html.anim .ph__layer--sparkles { animation: sparkles-twinkle 3.2s ease-in-out infinite alternate; }
+@keyframes sparkles-twinkle { from { opacity: 0.35; } to { opacity: 0.95; } }
+/* Each sun ray swells twice, to different strengths (its --peak, then about half of it), then rests dark; the
+   rays' cycles differ, so they take turns and the light never repeats the same way. Opacity only. */
+html.anim .hero__ray { animation: ray-glow var(--dur, 24s) var(--delay, 0s) ease-in-out infinite; }
+@keyframes ray-glow {
+  0%, 14%   { opacity: 0; }
+  30%       { opacity: var(--peak, 1); }
+  42%       { opacity: calc(var(--peak, 1) * 0.2); }
+  56%       { opacity: calc(var(--peak, 1) * 0.55); }
+  72%, 100% { opacity: 0; }
+}
+html.anim .hero__ember { animation: ember-rise var(--dur, 18s) var(--delay, 0s) linear infinite; }
+@keyframes ember-rise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%  { opacity: 0.9; }
+  30%  { transform: translate3d(-14px, -28vh, 0); opacity: 0.5; }
+  50%  { opacity: 0.85; }
+  70%  { transform: translate3d(10px, -60vh, 0); opacity: 0.45; }
+  100% { transform: translate3d(-6px, -95vh, 0); opacity: 0; }
+}
+/* Held still while the hero is off screen or the tab is hidden (50-motion.js sets .is-idle). */
+.hero.is-idle :is(.hero__fx > *, .ph__layer) { animation-play-state: paused; }
+
+/* ---------- the pointer's place on a card ---------- */
+/* 50-motion.js keeps --mx and --my at the pointer, so a card's .ph--reveal photo shows through around it. The soft
+   light that once followed the pointer was replaced by the gold cursor on 2026-12-17 (00-tokens.css). */
 [data-spotlight] { --mx: 50%; --my: 50%; }
-[data-spotlight]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(24rem circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 9%, transparent), transparent 66%);
-  transition: opacity var(--t-med) ease;
-}
-.on-panel[data-spotlight]::after {
-  background: radial-gradient(28rem circle at var(--mx) var(--my), rgb(255 255 255 / 0.1), transparent 66%);
-}
-@media (hover: hover) {
-  [data-spotlight]:hover::after { opacity: 1; }
-}
 
 /* ---------- page-to-page transitions, where the browser offers them ---------- */
 @media (prefers-reduced-motion: no-preference) {

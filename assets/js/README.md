@@ -67,7 +67,7 @@ from `<html>` so nothing stays hidden (core does the same when this module is mi
 | `[data-stack]` | Gets `.is-stackable` only while every `.stack__card` fits in the window below the header; each card then gets `--stack-p` (0 to 1) as the next card covers it |
 | `[data-spotlight]` | `--mx` and `--my` (pixels from the element's corner) follow the pointer, on hover devices only |
 | `[data-parallax]` | `--px` and `--py` (-1 to 1) follow the pointer across the hero, on hover devices only |
-| `[data-marquee]` | Its first child is cloned once (the copy is `aria-hidden` and unfocusable), `--marquee-duration` is set from the width (about 60px a second), and it gets `.is-ready` |
+| `[data-marquee]` | Its first child is cloned once (the copy is `aria-hidden` and unfocusable), `--marquee-duration` is set from the width (about 30px a second), and it gets `.is-ready` |
 | `canvas[data-flag]` | The hero ribbons. Draws while the hero is on screen and the tab is visible; one still frame when motion is off. Adds `.has-flag` to the nearest `.hero` after the first frame. Colours come from the theme tokens and follow `alp:theme` |
 | `[data-motion-toggle]` | Button. Toggles motion for the whole site, saves `alp:motion` (`on` or `off`), removes any `aria-pressed` (the name changes instead, so a pressed state would contradict it), keeps `aria-label`, `data-tip` and any `[data-motion-label]` text at "Pause Motion" or "Play Motion", and fires `alp:motion` |
 

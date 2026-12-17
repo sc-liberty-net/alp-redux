@@ -1138,7 +1138,7 @@ MARQUEE = r"""() => {
   };
 }"""
 
-MARQUEE_PACED = when(MARQUEE, "s.ready && Math.abs(s.duration - Math.min(90, Math.max(20, s.width / 60))) <= 0.11")
+MARQUEE_PACED = when(MARQUEE, "s.ready && Math.abs(s.duration - Math.min(150, Math.max(20, s.width / 30))) <= 0.11")
 
 
 @suite.test("the marquee has one hidden, unfocusable copy and a pace set from its width")
@@ -1148,8 +1148,8 @@ def _(page):
     assert state["kids"] == 2 and state["ready"] is True, state
     assert state["firstHidden"] is None and state["copyHidden"] == "true" and state["copyInert"] is False, state   # not inert: its links still take a click
     assert state["copyIds"] == 0 and state["canFocus"] == 0 and state["sameText"] is True, state
-    assert state["unit"] == "s" and 20 <= state["duration"] <= 90, state
-    assert state["width"] > 1500 and abs(state["duration"] - state["width"] / 60) <= 0.11, state   # about 60 pixels a second
+    assert state["unit"] == "s" and 20 <= state["duration"] <= 150, state
+    assert state["width"] > 1500 and abs(state["duration"] - state["width"] / 30) <= 0.11, state   # about 30 pixels a second
     assert state["animation"] == "marquee" and abs(state["runsFor"] - state["duration"]) < 0.01, state
     assert becomes_true(page, when(MARQUEE, "s.shift < was - 2"), state["shift"]), "the strip is not moving"
 
@@ -1489,7 +1489,7 @@ MARK = r"""() => {
 }"""
 
 
-@suite.test("the light on a card follows the pointer, measured from the card's corner", path="massie/")
+@suite.test("a card keeps the pointer's place (for its reveal photo), measured from the card's corner", path="massie/")
 def _(page):
     assert page.evaluate("ALP.canHover()") is True
     scroll_into_view(page, SPOT)

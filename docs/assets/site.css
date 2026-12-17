@@ -36,6 +36,10 @@
 :root {
   color-scheme: light;
 
+  /* the gold cursor (chosen 2026-12-17): a slim arrowhead and a Phosphor hand (MIT), gold outlines filled white, over anything to click */
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M3 3 L25 13.5 L15 15.5 L12.5 26 Z%22 fill=%22%23fff%22 stroke=%22%23c8960a%22 stroke-width=%221.6%22 stroke-linejoin=%22miter%22/%3E%3C/svg%3E") 3 3, auto;
+  --cursor-hand: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 256 256%22%3E%3Cpath d=%22M210,152a74.09,74.09,0,0,1-74,74c-38.8,0-50-19.83-83.42-78.69L47.89,139l0,0A14,14,0,0,1,53,119.88,13.87,13.87,0,0,1,60,118a14,14,0,0,1,12.15,7l.1.17,18.68,30A6,6,0,0,0,102,152V44a14,14,0,0,1,28,0v68a6,6,0,0,0,12,0V100a14,14,0,0,1,28,0v20a6,6,0,0,0,12,0v-4a14,14,0,0,1,28,0Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196,90a25.87,25.87,0,0,0-14.59,4.49A26,26,0,0,0,142,78.1V44a26,26,0,0,0-52,0v87l-7.53-12.1a26,26,0,0,0-45,26.07l4.67,8.25c34,60,48.07,84.77,93.86,84.77a86.1,86.1,0,0,0,86-86V116A26,26,0,0,0,196,90Zm14,62a74.09,74.09,0,0,1-74,74c-38.8,0-50-19.83-83.42-78.69L47.89,139l0,0A14,14,0,0,1,53,119.88,13.87,13.87,0,0,1,60,118a14,14,0,0,1,12.15,7l.1.17,18.68,30A6,6,0,0,0,102,152V44a14,14,0,0,1,28,0v68a6,6,0,0,0,12,0V100a14,14,0,0,1,28,0v20a6,6,0,0,0,12,0v-4a14,14,0,0,1,28,0Z%22 fill=%22%23c8960a%22/%3E%3C/svg%3E") 13 1, pointer;
+
   /* surfaces */
   --bg: #f3f5f9;
   --bg-2: #e8ecf4;
@@ -288,7 +292,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 strong, b { font-weight: 650; }
 em { font-style: italic; }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
+/* The gold cursor on a mouse: the arrowhead everywhere, the hand over anything to click, the text bar in fields. */
+html { cursor: var(--cursor-arrow); }
+a[href], button, summary, label[for], [role="button"] { cursor: var(--cursor-hand); }
+input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea { cursor: text; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; }
 [hidden] { display: none !important; }
@@ -700,7 +707,7 @@ html.motion-off .menu[open] .menu__panel, html.motion-off .menu[open]::backdrop 
   line-height: 1.2;
   white-space: nowrap;
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cursor-hand);
   transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease,
     transform var(--t-fast) ease, box-shadow var(--t-med) ease;
 }
@@ -1116,7 +1123,7 @@ a.xref[target="_blank"]::after {
   line-height: 1.2;
   white-space: nowrap;
 }
-.ticker__track .icon { width: 0.72em; height: 0.72em; color: var(--accent-text); }
+.ticker__track .icon { width: 0.72em; height: 0.72em; color: #fff; /* white stars (chosen 2026-12-17) */ }
 /* Each priority links to its card on Our Principles. */
 .ticker__link { display: inline-flex; align-items: center; min-height: 24px; gap: inherit; color: inherit; text-decoration: none; }
 .ticker__link span { text-decoration: underline 1px transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--t-fast, 0.2s) ease; }
@@ -1244,18 +1251,6 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 .bento__text { max-width: 30rem; margin: 0; color: var(--ink-2); }
 .bento__go { margin-top: auto; align-self: flex-end; }
 .bento__tags { margin-top: 0.25rem; }
-/* a: the stripes again, quietly, in the corner */
-.bento__cell--a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-linear-gradient(-28deg,
-    transparent 0 1.1rem,
-    color-mix(in srgb, var(--brand) 9%, transparent) 1.1rem 2.2rem);
-  -webkit-mask-image: radial-gradient(75% 95% at 100% 100%, #000 0%, transparent 70%);
-  mask-image: radial-gradient(75% 95% at 100% 100%, #000 0%, transparent 70%);
-}
 .bento__cell--b { background: var(--bg-2); }
 .bento__cell--c { border-color: transparent; }
 .bento__figure {
@@ -1324,7 +1319,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
   font-size: 1.6rem;
   font-size: 8.6cqi;
   letter-spacing: 0.02em;
-  color: var(--accent-text);
+  color: #edb200; /* the gold of the mark, as in the hero (chosen 2026-12-17) */
 }
 .draft__poster-name {
   margin-block: 0.06em 0.12em;
@@ -1371,7 +1366,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 .join__lede { max-width: 30rem; margin: 1rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
 .join__points { display: grid; gap: 0.6rem; margin-top: 1.6rem; }
 .join__points li { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--ink-2); }
-.join__points .icon { margin-top: 0.22em; color: var(--accent-text); }
+.join__points .icon { margin-top: 0.22em; color: var(--accent); }
 .join__form { min-width: 0; }
 .js .join__nojs, .no-js .join__form .form { display: none; }
 .join__nojs {
@@ -1983,15 +1978,76 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
    darkest behind the headline, and clears toward the sun under the gold mark at the lower right.
    The hero is an .on-panel, so its words are light and the navy shows if the photo does not load. */
 .ph--hero .ph__img { opacity: var(--ph-o, 1); }
-.ph--hero::after {
-  content: "";
+/* On a wide screen that wash is baked into the picture, under the flag (tools/hero_bake.py lays out
+   linear-gradient(135deg, rgb(0 22 52 / 0.9) 0%, / 0.66 42%, / 0.16 68%, / 0 86%) as a 1440 x 592 hero frames it). */
+@media (max-width: 61.99rem) {
+  /* On a phone the headline spans the photo, so a wash covers it evenly. */
+  .ph--hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 22 52 / 0.7), rgb(0 22 52 / 0.5));
+  }
+}
+
+/* The hero picture is the sunrise with the starry flag baked in (chosen 2026-12-17; tools/hero_bake.py), so the
+   browser draws one photo instead of blending two. Two layers share its framing: the flag corner alone, which
+   sways a little so only the flag seems to move, and the flag photo's sparkles alone, which twinkle. Over them,
+   .hero__fx holds the sun's glow, three still sun rays that brighten and fade in turn, and a few embers rising. All of it moves only
+   with motion on (50-motion.css); still, the picture looks as baked. */
+.ph__layer { position: absolute; inset: 0; }
+/* The flag corner layer covers only the left half (its picture is clear beyond that), so the browser moves half
+   as much; its picture is drawn at the hero's full width so it lines up with the one under it. */
+.ph__layer--flag { right: 50%; overflow: hidden; transform-origin: 0 0; will-change: transform; }
+.ph__layer--flag .ph__img { width: 200%; }
+.ph__layer--sparkles { opacity: 0.7; will-change: opacity; }
+.hero__fx {
+  --sun-x: 80%;
+  --sun-y: 92%;
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgb(0 22 52 / 0.9) 0%, rgb(0 22 52 / 0.66) 42%, rgb(0 22 52 / 0.16) 68%, rgb(0 22 52 / 0) 86%);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
 }
-@media (max-width: 61.99rem) {
-  /* On a phone the headline spans the photo, so the wash covers it evenly. */
-  .ph--hero::after { background: linear-gradient(180deg, rgb(0 22 52 / 0.82), rgb(0 22 52 / 0.62)); }
+.hero__fx > * { position: absolute; }
+.hero__rays {
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 50vmax;
+  height: 50vmax;
+  margin: -25vmax 0 0 -25vmax;
+  opacity: 0.5;
+  background: radial-gradient(closest-side, rgb(255 226 160 / 0.55), rgb(255 200 120 / 0.18) 30%, transparent 75%);
+}
+/* A sun ray: a narrow wedge of light from the sun, pointing out at its own angle (--a), as long as its --len, and
+   fading out well before its end. It never moves; with motion on it brightens and fades now and then, each to its
+   own strength (--peak, 50-motion.css). Still, it is not shown. */
+.hero__ray {
+  --len: 24vmax;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: var(--len);
+  height: calc(var(--len) * 0.22);
+  margin-top: calc(var(--len) * -0.11);
+  transform-origin: 0 50%;
+  transform: rotate(var(--a));
+  opacity: 0;
+  will-change: opacity;
+  background: conic-gradient(from 84deg at 0 50%, rgb(255 236 196 / 0) 0deg, rgb(255 238 200 / 0.7) 6deg, rgb(255 236 196 / 0) 12deg);
+  -webkit-mask-image: linear-gradient(90deg, #000 5%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.15) 70%, transparent);
+  mask-image: linear-gradient(90deg, #000 5%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.15) 70%, transparent);
+}
+/* Embers: six tiny glowing points, each its own small layer, rising from the sunrise and fading.
+   A few separate dots cost far less to move than full-width sheets of dots (measured 2026-12-17). */
+.hero__ember {
+  left: var(--x);
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6dc 0 35%, rgb(255 200 110 / 0.5) 60%, transparent 72%);
+  opacity: 0;
 }
 
 /* ---------- drift ---------- */
@@ -2086,7 +2142,7 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 }
 
 @media print {
-  .ph { display: none; }
+  .ph, .hero__fx { display: none; }
 }
 
 /* 50-motion.css */
@@ -2227,25 +2283,43 @@ html.anim .path__step:not(.is-reached) .path__node {
    If the ribbons never come, the stripes fade in after that moment and stay. */
 html.anim .hero:not(.has-flag)::before { animation: reveal-fade 0.6s 1.2s ease backwards; }
 
-/* ---------- a soft light that follows the pointer across a card ---------- */
+/* ---------- the hero's light: flag, rays, sparkles (2026-12-17) ----------
+   Transform and opacity only. Each runs only with html.anim; motion-off cuts them to their resting
+   look in 45-photos.css. */
+/* Only the flag corner moves, hinged at the top left like a flag on its pole; the picture under it stays put. */
+html.anim .ph__layer--flag { animation: flag-sway 7s ease-in-out infinite alternate; }
+@keyframes flag-sway {
+  from { transform: translate3d(0, 0, 0) rotate(0deg) skewY(0deg); }
+  to   { transform: translate3d(0.5%, -0.3%, 0) rotate(-0.45deg) skewY(0.5deg); }
+}
+html.anim .ph__layer--sparkles { animation: sparkles-twinkle 3.2s ease-in-out infinite alternate; }
+@keyframes sparkles-twinkle { from { opacity: 0.35; } to { opacity: 0.95; } }
+/* Each sun ray swells twice, to different strengths (its --peak, then about half of it), then rests dark; the
+   rays' cycles differ, so they take turns and the light never repeats the same way. Opacity only. */
+html.anim .hero__ray { animation: ray-glow var(--dur, 24s) var(--delay, 0s) ease-in-out infinite; }
+@keyframes ray-glow {
+  0%, 14%   { opacity: 0; }
+  30%       { opacity: var(--peak, 1); }
+  42%       { opacity: calc(var(--peak, 1) * 0.2); }
+  56%       { opacity: calc(var(--peak, 1) * 0.55); }
+  72%, 100% { opacity: 0; }
+}
+html.anim .hero__ember { animation: ember-rise var(--dur, 18s) var(--delay, 0s) linear infinite; }
+@keyframes ember-rise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%  { opacity: 0.9; }
+  30%  { transform: translate3d(-14px, -28vh, 0); opacity: 0.5; }
+  50%  { opacity: 0.85; }
+  70%  { transform: translate3d(10px, -60vh, 0); opacity: 0.45; }
+  100% { transform: translate3d(-6px, -95vh, 0); opacity: 0; }
+}
+/* Held still while the hero is off screen or the tab is hidden (50-motion.js sets .is-idle). */
+.hero.is-idle :is(.hero__fx > *, .ph__layer) { animation-play-state: paused; }
+
+/* ---------- the pointer's place on a card ---------- */
+/* 50-motion.js keeps --mx and --my at the pointer, so a card's .ph--reveal photo shows through around it. The soft
+   light that once followed the pointer was replaced by the gold cursor on 2026-12-17 (00-tokens.css). */
 [data-spotlight] { --mx: 50%; --my: 50%; }
-[data-spotlight]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(24rem circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 9%, transparent), transparent 66%);
-  transition: opacity var(--t-med) ease;
-}
-.on-panel[data-spotlight]::after {
-  background: radial-gradient(28rem circle at var(--mx) var(--my), rgb(255 255 255 / 0.1), transparent 66%);
-}
-@media (hover: hover) {
-  [data-spotlight]:hover::after { opacity: 1; }
-}
 
 /* ---------- page-to-page transitions, where the browser offers them ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -3058,7 +3132,7 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
 .field__input:hover { border-color: var(--ink-2); }
 .field__input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--ink); border-radius: var(--r-control); }
 .field__select { position: relative; }
-.field__select select { appearance: none; padding-right: 2.6rem; cursor: pointer; }
+.field__select select { appearance: none; padding-right: 2.6rem; cursor: var(--cursor-hand); }
 .field__select .icon { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--ink-2); }
 .field.is-invalid .field__input { border-color: var(--accent-text); background: var(--accent-soft); }
 .field__error {
@@ -3070,8 +3144,8 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
 }
 
 /* checkbox */
-.check { position: relative; display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; cursor: pointer; font-weight: 580; line-height: 1.3; }
-.check__input { position: absolute; left: 0; top: 50%; width: 1.5rem; height: 1.5rem; margin: 0; translate: 0 -50%; opacity: 0; cursor: pointer; }
+.check { position: relative; display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; cursor: var(--cursor-hand); font-weight: 580; line-height: 1.3; }
+.check__input { position: absolute; left: 0; top: 50%; width: 1.5rem; height: 1.5rem; margin: 0; translate: 0 -50%; opacity: 0; cursor: var(--cursor-hand); }
 .check__box {
   flex: none;
   display: grid;
@@ -3090,11 +3164,11 @@ html:not(.motion-off) .form__step.is-back { animation: step-in-back 0.45s var(--
 
 /* chips: pick any number */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip { position: relative; display: inline-flex; cursor: pointer; }
+.chip { position: relative; display: inline-flex; cursor: var(--cursor-hand); }
 /* The real tick box lies invisibly over the whole chip. It is kept on top (z-index) because the
    chip shrinks a little while pressed, and a shrinking element would otherwise rise above the
    tick box mid-press, so the press would begin on one thing and end on another. */
-.chip input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: var(--cursor-hand); }
 .chip span {
   display: inline-flex;
   align-items: center;

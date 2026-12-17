@@ -48,7 +48,21 @@ PHOTOS = {
     "caucus-vote-yes": ("convention", "caucus-vote-yes.jpg", None, CONV_CREDIT),
     "caucus-stage": ("convention", "caucus-stage.jpg", None, CONV_CREDIT),
     "caucus-floor-vote": ("convention", "caucus-floor-vote.jpg", None, CONV_CREDIT),
+    # Home page plan tiles (chosen 2026-12-17): the 2024 convention stage from the owner's own convention folder,
+    # and three Adobe Stock photos licensed that day.
+    "plan-stage": ("lpn", "2024 LPN Convention/LP_DC_9.PNG", None, "2024 Libertarian National Convention"),
+    "rally-flag": ("stock", "AdobeStock_129846495.jpeg", None, "Adobe Stock"),
+    "el-paso-dusk": ("stock", "AdobeStock_306572578.jpeg", None, "Adobe Stock"),
+    "chess-dark": ("stock", "AdobeStock_444683235.jpeg", None, "Adobe Stock"),
+    # The home hero (2026-12-17): the sunrise with the Adobe Stock starry flag baked in, the flag corner alone (it
+    # sways) and the flag photo's sparkles alone (they twinkle). Made by tools/hero_bake.py.
+    "hero-baked": ("derived", "hero-baked.png", None, "ItsWolfeh, CC BY-SA 3.0, with Adobe Stock"),
+    "hero-flag-corner": ("derived", "hero-flag-corner.png", None, "ItsWolfeh, CC BY-SA 3.0, with Adobe Stock"),
+    "hero-sparkles": ("derived", "hero-sparkles.png", None, "Adobe Stock"),
 }
+
+# Photos mirrored left to right before cropping.
+FLIP = {"chess-dark"}
 
 
 def main():
@@ -57,9 +71,12 @@ def main():
     ap.add_argument("--src-commons")
     ap.add_argument("--src-party", help="pictures saved from americanlibertyparty.com")
     ap.add_argument("--src-convention", help="the 2022 convention photos for the plan washes")
+    ap.add_argument("--src-lpn", help="the owner's LP Graphics folder (holds the 2024 and 2026 convention folders)")
+    ap.add_argument("--src-derived", help="pictures made by tools/hero_bake.py")
     ap.add_argument("--only", action="append", help="make only this photo (repeatable)")
     a = ap.parse_args()
-    folders = {"stock": a.src_stock, "commons": a.src_commons, "party": a.src_party, "convention": a.src_convention}
+    folders = {"stock": a.src_stock, "commons": a.src_commons, "party": a.src_party, "convention": a.src_convention,
+               "lpn": a.src_lpn, "derived": a.src_derived}
     os.makedirs(OUT, exist_ok=True)
     for name, (key, fname, crop, _credit) in PHOTOS.items():
         if a.only and name not in a.only:
@@ -72,6 +89,8 @@ def main():
         im = Image.open(src)
         has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
         im = im.convert("RGBA" if has_alpha else "RGB")
+        if name in FLIP:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
         if crop and len(crop) == 2:
             w, h = im.size
             cw = min(w, round(h * crop[0]))

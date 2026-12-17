@@ -92,15 +92,76 @@
    darkest behind the headline, and clears toward the sun under the gold mark at the lower right.
    The hero is an .on-panel, so its words are light and the navy shows if the photo does not load. */
 .ph--hero .ph__img { opacity: var(--ph-o, 1); }
-.ph--hero::after {
-  content: "";
+/* On a wide screen that wash is baked into the picture, under the flag (tools/hero_bake.py lays out
+   linear-gradient(135deg, rgb(0 22 52 / 0.9) 0%, / 0.66 42%, / 0.16 68%, / 0 86%) as a 1440 x 592 hero frames it). */
+@media (max-width: 61.99rem) {
+  /* On a phone the headline spans the photo, so a wash covers it evenly. */
+  .ph--hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 22 52 / 0.7), rgb(0 22 52 / 0.5));
+  }
+}
+
+/* The hero picture is the sunrise with the starry flag baked in (chosen 2026-12-17; tools/hero_bake.py), so the
+   browser draws one photo instead of blending two. Two layers share its framing: the flag corner alone, which
+   sways a little so only the flag seems to move, and the flag photo's sparkles alone, which twinkle. Over them,
+   .hero__fx holds the sun's glow, three still sun rays that brighten and fade in turn, and a few embers rising. All of it moves only
+   with motion on (50-motion.css); still, the picture looks as baked. */
+.ph__layer { position: absolute; inset: 0; }
+/* The flag corner layer covers only the left half (its picture is clear beyond that), so the browser moves half
+   as much; its picture is drawn at the hero's full width so it lines up with the one under it. */
+.ph__layer--flag { right: 50%; overflow: hidden; transform-origin: 0 0; will-change: transform; }
+.ph__layer--flag .ph__img { width: 200%; }
+.ph__layer--sparkles { opacity: 0.7; will-change: opacity; }
+.hero__fx {
+  --sun-x: 80%;
+  --sun-y: 92%;
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgb(0 22 52 / 0.9) 0%, rgb(0 22 52 / 0.66) 42%, rgb(0 22 52 / 0.16) 68%, rgb(0 22 52 / 0) 86%);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
 }
-@media (max-width: 61.99rem) {
-  /* On a phone the headline spans the photo, so the wash covers it evenly. */
-  .ph--hero::after { background: linear-gradient(180deg, rgb(0 22 52 / 0.82), rgb(0 22 52 / 0.62)); }
+.hero__fx > * { position: absolute; }
+.hero__rays {
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 50vmax;
+  height: 50vmax;
+  margin: -25vmax 0 0 -25vmax;
+  opacity: 0.5;
+  background: radial-gradient(closest-side, rgb(255 226 160 / 0.55), rgb(255 200 120 / 0.18) 30%, transparent 75%);
+}
+/* A sun ray: a narrow wedge of light from the sun, pointing out at its own angle (--a), as long as its --len, and
+   fading out well before its end. It never moves; with motion on it brightens and fades now and then, each to its
+   own strength (--peak, 50-motion.css). Still, it is not shown. */
+.hero__ray {
+  --len: 24vmax;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: var(--len);
+  height: calc(var(--len) * 0.22);
+  margin-top: calc(var(--len) * -0.11);
+  transform-origin: 0 50%;
+  transform: rotate(var(--a));
+  opacity: 0;
+  will-change: opacity;
+  background: conic-gradient(from 84deg at 0 50%, rgb(255 236 196 / 0) 0deg, rgb(255 238 200 / 0.7) 6deg, rgb(255 236 196 / 0) 12deg);
+  -webkit-mask-image: linear-gradient(90deg, #000 5%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.15) 70%, transparent);
+  mask-image: linear-gradient(90deg, #000 5%, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.15) 70%, transparent);
+}
+/* Embers: six tiny glowing points, each its own small layer, rising from the sunrise and fading.
+   A few separate dots cost far less to move than full-width sheets of dots (measured 2026-12-17). */
+.hero__ember {
+  left: var(--x);
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6dc 0 35%, rgb(255 200 110 / 0.5) 60%, transparent 72%);
+  opacity: 0;
 }
 
 /* ---------- drift ---------- */
@@ -195,5 +256,5 @@
 }
 
 @media print {
-  .ph { display: none; }
+  .ph, .hero__fx { display: none; }
 }

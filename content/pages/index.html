@@ -1,5 +1,12 @@
 <section class="hero on-panel" aria-labelledby="hero-title">
-  {{include photo name="wheat-storm" mode="ph--hero ph--drift" vars="--ph-pos:50% 49.6%" sizes="100vw" load="eager"}}
+  <!-- The hero picture in three layers made by tools/hero_bake.py: the sunrise with the flag baked in, the flag
+       corner alone (it sways) and the flag photo's sparkles alone (they twinkle). All three share one framing. -->
+  <span class="ph ph--hero ph--drift" aria-hidden="true" style="--ph-pos:50% 49.6%">
+    <img class="ph__img" src="{{root}}assets/photos/hero-baked-800.webp" srcset="{{root}}assets/photos/hero-baked-800.webp 800w, {{root}}assets/photos/hero-baked-1600.webp 1600w" sizes="100vw" alt="" loading="eager" decoding="async">
+    <span class="ph__layer ph__layer--flag"><img class="ph__img" src="{{root}}assets/photos/hero-flag-corner-800.webp" srcset="{{root}}assets/photos/hero-flag-corner-800.webp 800w, {{root}}assets/photos/hero-flag-corner-1600.webp 1600w" sizes="100vw" alt="" loading="eager" decoding="async"></span>
+    <span class="ph__layer ph__layer--sparkles"><img class="ph__img" src="{{root}}assets/photos/hero-sparkles-800.webp" srcset="{{root}}assets/photos/hero-sparkles-800.webp 800w, {{root}}assets/photos/hero-sparkles-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></span>
+  </span>
+  <span class="hero__fx" aria-hidden="true"><span class="hero__rays"></span><span class="hero__ray" style="--a:-158deg;--len:20vmax;--peak:0.7;--dur:23s;--delay:-3s"></span><span class="hero__ray" style="--a:-127deg;--len:32vmax;--peak:1;--dur:31s;--delay:-17s"></span><span class="hero__ray" style="--a:-103deg;--len:14vmax;--peak:0.5;--dur:37s;--delay:-29s"></span><span class="hero__ember" style="--x:58%;--dur:17s;--delay:-2s"></span><span class="hero__ember" style="--x:71%;--dur:21s;--delay:-9s"></span><span class="hero__ember" style="--x:84%;--dur:15s;--delay:-5s"></span><span class="hero__ember" style="--x:93%;--dur:23s;--delay:-14s"></span><span class="hero__ember" style="--x:46%;--dur:25s;--delay:-19s"></span><span class="hero__ember" style="--x:77%;--dur:19s;--delay:-12s"></span></span>
   <div class="container hero__grid">
     <div class="hero__copy">
       <h1 class="hero__title" id="hero-title" data-split data-titlecase="off">The New Home for the <em>America First</em> Movement.</h1>
@@ -79,14 +86,14 @@
     </div>
     <ol class="bento" data-stagger>
       <li class="bento__cell bento__cell--a" data-spotlight data-preview-anchor>
-        {{include photo name="reno-2022" mode="ph--wash" vars="--ph-pos:50% 30%;--ph-o:0.2;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
+        {{include photo name="plan-stage" mode="ph--wash" vars="--ph-pos:50% 40%;--ph-o:0.25;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="bento__n" aria-hidden="true">1</span>
         <h3 class="bento__title"><a class="stretched" data-ref="theplan#head-start" data-preview="off" data-backlink="off">The Operational Head-Start</a></h3>
         <p class="bento__text">In 2022 the Mises Caucus won every leadership post in the Libertarian Party. It has kept its organization, money, training and command of the rules.</p>
         <span class="bento__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
       <li class="bento__cell bento__cell--b" data-spotlight data-preview-anchor>
-        {{include photo name="flag-wave" mode="ph--reveal" vars="--ph-pos:60% 50%" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
+        {{include photo name="rally-flag" mode="ph--wash" vars="--ph-pos:50% 40%;--ph-o:0.25;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="bento__n" aria-hidden="true">2</span>
         <h3 class="bento__title"><a class="stretched" data-ref="theplan#issue-focused" data-preview="off" data-backlink="off">Issue-Focused</a></h3>
         <p class="bento__text">Built on what the 2024 coalition was promised.</p>
@@ -99,7 +106,7 @@
         <span class="bento__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
       <li class="bento__cell bento__cell--c on-panel" data-spotlight data-preview-anchor>
-        {{include photo name="reno-venue" mode="ph--duo" vars="--ph-pos:55% 50%;--ph-o:0.4;--ph-mask:linear-gradient(0deg,#000 15%,transparent 80%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
+        {{include photo name="el-paso-dusk" mode="ph--duo" vars="--ph-pos:50% 60%;--ph-o:0.4;--ph-mask:linear-gradient(0deg,#000 15%,transparent 80%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="bento__n" aria-hidden="true">3</span>
         <h3 class="bento__title"><a class="stretched" data-ref="theplan#the-play" data-preview="off" data-backlink="off">The Play</a></h3>
         <p class="bento__text">Take over the Libertarian Party, then rename and rebuild it at its 2028 convention in El Paso.</p>
@@ -108,10 +115,10 @@
         <span class="bento__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
       <li class="bento__cell bento__cell--d" data-spotlight data-preview-anchor>
+        {{include photo name="chess-dark" mode="ph--wash" vars="--ph-pos:50% 50%;--ph-o:0.25;--ph-mask:linear-gradient(90deg,transparent 25%,#000 85%)" sizes="(min-width: 48rem) 50vw, 100vw" load="lazy"}}
         <span class="bento__n" aria-hidden="true">4</span>
         <h3 class="bento__title"><a class="stretched" data-ref="theplan#leverage" data-preview="off" data-backlink="off">Strategic Leverage</a></h3>
         <p class="bento__text">Endorse, run or hold back, race by race. Leverage comes before electoral power.</p>
-        <span class="bento__art" aria-hidden="true">{{icon_scales}}</span>
         <span class="bento__go" aria-hidden="true">{{icon_arrow}}</span>
       </li>
     </ol>

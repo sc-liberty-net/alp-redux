@@ -68,7 +68,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 strong, b { font-weight: 650; }
 em { font-style: italic; }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
+/* The gold cursor on a mouse: the arrowhead everywhere, the hand over anything to click, the text bar in fields. */
+html { cursor: var(--cursor-arrow); }
+a[href], button, summary, label[for], [role="button"] { cursor: var(--cursor-hand); }
+input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea { cursor: text; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; }
 [hidden] { display: none !important; }
