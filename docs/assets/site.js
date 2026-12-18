@@ -1293,13 +1293,17 @@ var rails = [];
 var pills = [];
 var isDeep = false;        /* the page head has scrolled away (core works this out) */
 var footerInView = false;
+var formsInView = 0;       /* how many sign-up forms are on screen */
+var fieldInUse = false;    /* a form field has the focus (a phone keyboard may be up) */
 
 /* Both are for the middle of the page. At the top the page head already says where you are,
-   and at the foot they would sit on top of the footer. */
+   and at the foot they would sit on top of the footer. The pill also steps aside while a
+   sign-up form is on screen or being filled in, where it would cover the fields (2026-12-17). */
 function showRailAndPill() {
   var show = isDeep && !footerInView;
   rails.forEach(function (rail) { rail.classList.toggle('is-on', show); });
-  pills.forEach(function (pill) { pill.hidden = !show; });
+  var showPill = show && !formsInView && !fieldInUse;
+  pills.forEach(function (pill) { pill.hidden = !showPill; });
 }
 
 function startRailAndPill() {
@@ -1319,6 +1323,28 @@ function startRailAndPill() {
       showRailAndPill();
     }).observe(footer);
   }
+  var forms = $$('.join__form');
+  if (canWatch && forms.length) {
+    var formSeen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting !== !!entry.target._alpSeen) {
+          entry.target._alpSeen = entry.isIntersecting;
+          formsInView += entry.isIntersecting ? 1 : -1;
+        }
+      });
+      showRailAndPill();
+    });
+    forms.forEach(function (form) { formSeen.observe(form); });
+  }
+  doc.addEventListener('focusin', function (event) {
+    var t = event.target;
+    fieldInUse = !!(t && t.matches && t.matches('input, textarea, select'));
+    showRailAndPill();
+  });
+  doc.addEventListener('focusout', function () {
+    fieldInUse = false;
+    showRailAndPill();
+  });
   showRailAndPill();
 }
 

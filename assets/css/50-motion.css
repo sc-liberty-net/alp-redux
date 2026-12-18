@@ -167,6 +167,18 @@ html.anim .hero__ember { animation: ember-rise var(--dur, 18s) var(--delay, 0s) 
   70%  { transform: translate3d(10px, -60vh, 0); opacity: 0.45; }
   100% { transform: translate3d(-6px, -95vh, 0); opacity: 0; }
 }
+/* On a phone the headline fills the hero, so the embers keep to the right and rise only through the lower part,
+   under the buttons (2026-12-17). */
+@media (max-width: 61.99rem) {
+  .hero__ember { left: calc(60% + var(--x) * 0.4); }
+  html.anim .hero__ember { animation-name: ember-rise-low; }
+}
+@keyframes ember-rise-low {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  15%  { opacity: 0.85; }
+  50%  { transform: translate3d(-8px, -9vh, 0); opacity: 0.5; }
+  100% { transform: translate3d(4px, -18vh, 0); opacity: 0; }
+}
 /* Held still while the hero is off screen or the tab is hidden (50-motion.js sets .is-idle). */
 .hero.is-idle :is(.hero__fx > *, .ph__layer, .hero__spark) { animation-play-state: paused; }
 

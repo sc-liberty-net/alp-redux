@@ -58,15 +58,9 @@
 }
 .hero__flame { fill: #fff; }
 @media (max-width: 61.99rem) {
-  /* on a phone the header already carries the mark; here it becomes a watermark */
-  .hero__mark {
-    position: absolute;
-    right: -2.5rem; bottom: -3.25rem;
-    z-index: -1;
-    width: 12rem;
-    opacity: 0.1;
-    filter: none;
-  }
+  /* On a phone the header already carries the mark, so the hero leaves it out (its cut-off watermark sat behind
+     the Pause Motion button; 2026-12-17). */
+  .hero__mark { display: none; }
   .hero__cta .btn { flex: 1 1 auto; }
 }
 
@@ -338,6 +332,12 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
 }
 @media (min-width: 62rem) {
   .join__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 4rem; align-items: center; }
+}
+/* The panel's photo fades out toward the form: sideways on a wide screen, downward on a phone, where the panel is
+   tall and a sideways fade left only a strip at its edge (2026-12-17). */
+.join__panel > .ph { --ph-pos: 30% 50%; --ph-mask: linear-gradient(90deg, #000 10%, transparent 65%); }
+@media (max-width: 61.99rem) {
+  .join__panel > .ph { --ph-pos: 30% 30%; --ph-mask: linear-gradient(180deg, #000 5%, transparent 45%); }
 }
 .join__title { font-size: clamp(2rem, 1.3rem + 2.7vw, 3.6rem); max-width: 13em; }
 .join__lede { max-width: 30rem; margin: 1rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }

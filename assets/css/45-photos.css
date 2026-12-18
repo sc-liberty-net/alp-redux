@@ -85,23 +85,40 @@
 @media (hover: none) {
   .ph--reveal { opacity: calc(var(--ph-o, 0.34) * 0.45); -webkit-mask-image: none; mask-image: none; }
   .ph--reveal .ph__img { transform: none; }
+  /* In the What We Stand For rows the photo keeps to the right and fades out under the words (2026-12-17). */
+  .trio__row .ph--reveal {
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 70%);
+    mask-image: linear-gradient(90deg, transparent 20%, #000 70%);
+  }
 }
 
 /* ---------- hero ---------- */
 /* The photo fills the whole hero in full colour. A navy wash runs at 45 degrees from the top left,
    darkest behind the headline, and clears toward the sun under the gold mark at the lower right.
    The hero is an .on-panel, so its words are light and the navy shows if the photo does not load. */
+.ph--hero { --ph-pos: 50% 49.6%; }
 .ph--hero .ph__img { opacity: var(--ph-o, 1); }
 /* On a wide screen that wash is baked into the picture, under the flag (tools/hero_bake.py lays out
    linear-gradient(135deg, rgb(0 22 52 / 0.9) 0%, / 0.66 42%, / 0.16 68%, / 0 86%) as a 1440 x 592 hero frames it). */
 @media (max-width: 61.99rem) {
-  /* On a phone the headline spans the photo, so a wash covers it evenly. */
+  /* On a phone the headline spans the photo, so a wash covers it; it is lighter at the top, where the photo is
+     framed on the flag's stars, and darkest behind the words (2026-12-17). */
+  .ph--hero { --ph-pos: 22% 49.6%; }
   .ph--hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(0 22 52 / 0.7), rgb(0 22 52 / 0.5));
+    background: linear-gradient(180deg, rgb(0 22 52 / 0.3) 0%, rgb(0 22 52 / 0.7) 36%, rgb(0 22 52 / 0.7) 78%, rgb(0 22 52 / 0.55));
   }
+  /* The phone frame shows only the flag, so the flag layer covers it all, the sparkles stay above the headline,
+     and the sun's glow and rays (the sun is out of frame) are not drawn. */
+  .ph__layer--flag, .ph__layer--sparkles { right: 0; }
+  .ph__layer--flag .ph__img, .hero__spark .ph__img { width: 100%; }
+  .ph__layer--sparkles {
+    -webkit-mask-image: linear-gradient(180deg, #000 8%, transparent 30%);
+    mask-image: linear-gradient(180deg, #000 8%, transparent 30%);
+  }
+  .hero__rays, .hero__ray { display: none; }
 }
 
 /* The hero picture is the sunrise with the starry flag baked in (chosen 2026-12-17; tools/hero_bake.py), so the

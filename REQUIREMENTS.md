@@ -51,3 +51,9 @@ and mark the old one "(replaced on <that date>)" just before its check.
 - 2026-12-17 Owner decision: the hero's sparkles show only over the flag side, faint, fading out before the middle; they sway with the flag and twinkle in two diagonal bands out of step.  check: hero__spark--b  in: docs/index.html
 - 2026-12-17 Owner decision: the three sun rays point further left, toward the headline (-176, -160 and -144 degrees).  check: --a:-176deg  in: docs/index.html
 - 2026-12-17 Owner decision: on a narrow screen the What We Stand For rows run to the screen edges and their words keep the page margin.  check: .trio__list { margin-inline: calc(-1 * var(--gutter)); }  in: docs/assets/site.css
+- 2026-12-17 Owner decision: on a phone the hero is framed on the flag's stars, with a wash lighter at the top.  check: --ph-pos: 22% 49.6%  in: docs/assets/site.css
+- 2026-12-17 Owner decision: on a phone the hero shows no gold bird watermark and no sun rays.  check: .hero__mark { display: none; }  in: docs/assets/site.css
+- 2026-12-17 Owner decision: on a phone the embers rise only low on the right, under the buttons, and the sparkles stay above the headline.  check: ember-rise-low  in: docs/assets/site.css
+- 2026-12-17 Owner decision: on touch screens the What We Stand For photos keep to the right and fade out under the words.  check: .trio__row .ph--reveal  in: docs/assets/site.css
+- 2026-12-17 Owner decision: on a phone the join panel's photo fades downward across the top instead of sideways.  check: --ph-mask: linear-gradient(180deg, #000 5%, transparent 45%)  in: docs/assets/site.css
+- 2026-12-17 Owner decision: the phone pill steps aside while a sign-up form is on screen or a field is in use.  check: formsInView  in: docs/assets/site.js

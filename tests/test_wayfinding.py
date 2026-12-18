@@ -112,6 +112,7 @@ WATCH_LISTS = """() => {
 HEAD_BOTTOM = "(() => { const head = document.querySelector('.hero, .page-head, .lost'); return head.getBoundingClientRect().bottom + window.scrollY; })()"
 FOOTER_TOP = "(document.querySelector('.site-footer').getBoundingClientRect().top + window.scrollY)"
 RAIL_ON = "on => { const rails = Array.from(document.querySelectorAll('.rail')); return rails.length > 0 && rails.every(r => r.classList.contains('is-on') === on); }"
+FORM_ON_SCREEN = "Array.from(document.querySelectorAll('.join__form')).some(f => { const r = f.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })"
 PILL_HIDDEN = "hidden => { const pills = Array.from(document.querySelectorAll('[data-pill]')); return pills.length > 0 && pills.every(p => p.hidden === hidden); }"
 
 # True when the pill draws no "/" before its section name: the name's holder is not shown, or has no slash.
@@ -632,7 +633,9 @@ def _(page):
     scroll_to(page, footer_edge + 60, settle=60)
     assert holds(page, PILL_HIDDEN, True) and not pill.is_visible(), seen(page)
     scroll_to(page, footer_edge - 60, settle=60)
-    assert holds(page, PILL_HIDDEN, False) and pill.is_visible(), seen(page)
+    # back up from the footer it shows again, unless a sign-up form is on screen there (it steps aside for one)
+    form_near = page.evaluate(FORM_ON_SCREEN)
+    assert holds(page, PILL_HIDDEN, form_near) and pill.is_visible() != form_near, seen(page)
     scroll_to(page, 0, settle=60)
     assert holds(page, PILL_HIDDEN, True) and not pill.is_visible(), seen(page)
 
@@ -1466,31 +1469,28 @@ def _(page):
     assert covered == [], covered
 
 
-@suite.test("phone: a press on a form button lying under the pill reaches the button", width=375, height=667, mobile=True)
+@suite.test("phone: the pill steps aside while the sign-up form is on screen or being filled in, so a press on its button lands",
+            width=375, height=667, mobile=True)
 def _(page):
     button = ".form [data-join-next]"
     assert page.locator(button).count() == 1
     page.evaluate("""s => { window.__hits = 0;
       document.querySelector(s).addEventListener('click', () => { window.__hits += 1; }); }""", button)
-    # the button's middle level with the pill's middle, which sits a fixed way up from the window's foot
+    # mid-page, away from the form, the pill shows
+    section = page.evaluate(SECTION_IDS)[1]
+    scroll_to(page, page.evaluate(AT_LINE, [section, 6]), settle=60)
+    assert not page.evaluate(FORM_ON_SCREEN) and holds(page, PILL_HIDDEN, False), seen(page)
+    # the form's button at the window's foot, where the pill would sit: the pill has stepped aside
     page.evaluate("s => document.querySelector(s).scrollIntoView({block: 'end', behavior: 'instant'})", button)
     page.evaluate(SETTLED)
-    assert holds(page, PILL_HIDDEN, False), seen(page)
-    pill = page.locator("[data-pill]").bounding_box()
-    box = page.locator(button).bounding_box()
-    page.evaluate("dy => window.scrollBy({top: dy, behavior: 'instant'})",
-                  (box["y"] + box["height"] / 2) - (pill["y"] + pill["height"] / 2))
-    page.evaluate(SETTLED)
-    assert holds(page, PILL_HIDDEN, False), seen(page)
-    pill = page.locator("[data-pill]").bounding_box()
-    box = page.locator(button).bounding_box()
-    x = box["x"] + min(box["width"] - 4, max(4, pill["x"] + pill["width"] / 2 - box["x"]))
-    y = pill["y"] + pill["height"] / 2
-    assert box["y"] < y < box["y"] + box["height"] and pill["x"] < x < pill["x"] + pill["width"], (box, pill)
-    # someone filling in the form: a field has the keyboard
+    assert holds(page, PILL_HIDDEN, True), seen(page)
+    # someone filling in the form: a field has the keyboard, and the press reaches the button
     field = page.locator(".form input:visible").first
     field.focus()
     page.keyboard.type("A")
+    assert holds(page, PILL_HIDDEN, True), seen(page)
+    box = page.locator(button).bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
     page.mouse.move(x, y)
     page.mouse.down()
     page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
