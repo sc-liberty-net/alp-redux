@@ -432,7 +432,7 @@ class Site:
             "description": esc(page["summary"]),
             # The not-found page has the home page's empty slug; it must not claim the home address.
             "canonical": esc(cfg["base_url"] + ("404.html" if page["id"] == "notfound" else page["slug"])),
-            "og_image": esc(cfg["base_url"] + "assets/img/og.png"),
+            "og_image": esc(cfg["base_url"] + "assets/img/share-card.jpg"),
             "asset_ver": asset_ver,
             "nav_items": self.nav_html(page),
             "rail": self.rail_html(page),

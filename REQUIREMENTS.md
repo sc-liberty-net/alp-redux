@@ -58,3 +58,4 @@ and mark the old one "(replaced on <that date>)" just before its check.
 - 2026-12-17 Owner decision: on a phone the join panel's photo fades downward across the top instead of sideways. (replaced on 2026-12-18)  check: --ph-mask: linear-gradient(180deg, #000 5%, transparent 45%)  in: docs/assets/site.css
 - 2026-12-17 Owner decision: the phone pill steps aside while a sign-up form is on screen or a field is in use.  check: formsInView  in: docs/assets/site.js
 - 2026-12-18 Owner decision: on a phone the join panel's photo shows whole and centred across the top at its own proportions, fading out at its foot; desktop is unchanged.  check: aspect-ratio: 800 / 532  in: docs/assets/site.css
+- 2026-12-18 Owner decision: the link-share card looks like the home hero (the flag and sunrise photo, the gold bird with its white flame), with the party's name largest and the headline under it.  check: assets/img/share-card.jpg  in: docs/index.html
