@@ -50,3 +50,4 @@ and mark the old one "(replaced on <that date>)" just before its check.
 - 2026-12-17 Owner decision: both gold cursors are gold outlines filled white.  check: %3Cpath d=%22M3 3 L25 13.5  in: docs/assets/site.css
 - 2026-12-17 Owner decision: the hero's sparkles show only over the flag side, faint, fading out before the middle; they sway with the flag and twinkle in two diagonal bands out of step.  check: hero__spark--b  in: docs/index.html
 - 2026-12-17 Owner decision: the three sun rays point further left, toward the headline (-176, -160 and -144 degrees).  check: --a:-176deg  in: docs/index.html
+- 2026-12-17 Owner decision: on a narrow screen the What We Stand For rows run to the screen edges and their words keep the page margin.  check: .trio__list { margin-inline: calc(-1 * var(--gutter)); }  in: docs/assets/site.css
