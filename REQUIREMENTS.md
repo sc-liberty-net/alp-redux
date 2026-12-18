@@ -55,5 +55,6 @@ and mark the old one "(replaced on <that date>)" just before its check.
 - 2026-12-17 Owner decision: on a phone the hero shows no gold bird watermark and no sun rays.  check: .hero__mark { display: none; }  in: docs/assets/site.css
 - 2026-12-17 Owner decision: on a phone the embers rise only low on the right, under the buttons, and the sparkles stay above the headline.  check: ember-rise-low  in: docs/assets/site.css
 - 2026-12-17 Owner decision: on touch screens the What We Stand For photos keep to the right and fade out under the words.  check: .trio__row .ph--reveal  in: docs/assets/site.css
-- 2026-12-17 Owner decision: on a phone the join panel's photo fades downward across the top instead of sideways.  check: --ph-mask: linear-gradient(180deg, #000 5%, transparent 45%)  in: docs/assets/site.css
+- 2026-12-17 Owner decision: on a phone the join panel's photo fades downward across the top instead of sideways. (replaced on 2026-12-18)  check: --ph-mask: linear-gradient(180deg, #000 5%, transparent 45%)  in: docs/assets/site.css
 - 2026-12-17 Owner decision: the phone pill steps aside while a sign-up form is on screen or a field is in use.  check: formsInView  in: docs/assets/site.js
+- 2026-12-18 Owner decision: on a phone the join panel's photo shows whole and centred across the top at its own proportions, fading out at its foot; desktop is unchanged.  check: aspect-ratio: 800 / 532  in: docs/assets/site.css

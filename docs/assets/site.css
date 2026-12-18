@@ -1366,7 +1366,14 @@ html.anim .ticker__viewport > [aria-hidden="true"] { display: flex; }
    tall and a sideways fade left only a strip at its edge (2026-12-17). */
 .join__panel > .ph { --ph-pos: 30% 50%; --ph-mask: linear-gradient(90deg, #000 10%, transparent 65%); }
 @media (max-width: 61.99rem) {
-  .join__panel > .ph { --ph-pos: 30% 30%; --ph-mask: linear-gradient(180deg, #000 5%, transparent 45%); }
+  /* The whole photo, centred, as wide as the panel at its own proportions, fading out at its foot (it was
+     blown up to the tall panel's height; 2026-12-17). */
+  .join__panel > .ph {
+    bottom: auto;
+    aspect-ratio: 800 / 532;
+    --ph-pos: 50% 50%;
+    --ph-mask: linear-gradient(180deg, #000 45%, transparent);
+  }
 }
 .join__title { font-size: clamp(2rem, 1.3rem + 2.7vw, 3.6rem); max-width: 13em; }
 .join__lede { max-width: 30rem; margin: 1rem 0 0; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
